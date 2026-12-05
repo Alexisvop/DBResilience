@@ -106,14 +106,17 @@ Phases 1 and 2 are implemented with the limits above. The Phase 2 baseline is pu
 `3808f786dd3f790e74ede5bd6e869cf9c7e0ab93`. The [audit remediation](phase2-audit-remediation.md)
 starts from that unchanged HEAD; its working-tree changes require separate Git approval.
 Stage 3A authorizes the architecture and safe foundations described above. Phase 3 and 4
-runtime operations ran on 2026-12-05 with explicit operator authorization; Phase 5
-publication still requires it.
+runtime operations and the Phase 5 publication ran on 2026-12-05 with explicit operator
+authorization.
 
 Phase 5: the static portfolio is built in `portfolio/` and the repository is licensed under
 MIT. The public repository is a single-commit snapshot; the earlier development history,
 which includes a file with personal data, stays private. On 2026-12-05 the fresh
 Phase 1 lab and the Stage C container, network and image were removed; the Stage C volumes
-remain. Still open: deployment of the portfolio site, which needs explicit authorization.
+remain. The site is deployed on Cloudflare Pages at <https://dbresilience.pages.dev>,
+rebuilt from `main` on every push. It is static: it shows recorded results and runs no
+PostgreSQL, so nothing on it is live telemetry. `portfolio/public/_headers` sets a strict
+Content-Security-Policy (self-hosted scripts, styles and fonts only; no framing).
 
 The results JSON reproduces the documented verdicts; it does not add new measurements.
 

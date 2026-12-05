@@ -8,6 +8,9 @@ demonstrates and measures four things:
 - physical backup and point-in-time recovery with pgBackRest (Phase 3);
 - streaming replication with fenced manual failover (Phase 4).
 
+**Portfolio site:** <https://dbresilience.pages.dev> (English and Spanish). It shows every
+scenario's verdict with links to its evidence in this repository.
+
 PostgreSQL supplies ACID and WAL. Python supplies transfer validation, idempotency, the
 experiment controllers and integrity checks. Every published number comes from a
 recorded run, and anything unmeasured is marked **Not measured** or **NOT VERIFIED**. The
@@ -21,7 +24,7 @@ recorded run, and anything unmeasured is marked **Not measured** or **NOT VERIFI
 | 2 — WAL and crash consistency | Implemented with bounded experimental evidence. The corrected crash/recovery path, sustained load at failure and a fresh corrected Phase 2 bootstrap remain NOT VERIFIED. See the [closure](docs/phase2-closure.md) and [audit remediation](docs/phase2-audit-remediation.md). |
 | 3 — Backup and PITR | Verified once each on 2026-12-05 in `dbresilience_pitr`: real WAL archiving, full backup + `verify`, BK-01, PITR-01, PITR-02 and a visible archive failure. See [backup and PITR](docs/backup-and-pitr.md). The first, gated controller was retired (tag `phase3-gated-controller`, [archive](docs/archive/phase3/README.md)). |
 | 4 — Replication and controlled failover | Verified once each on 2026-12-05 in the isolated `dbresilience_repl` lab: asynchronous streaming standby with measured byte lag (REPL-01), primary SIGKILL under load, then fencing, guarded promotion to timeline 2 and a single writer (REPL-02), and promotion refused while the primary is alive (REPL-03). See [replication and failover](docs/replication-and-failover.md) and the [evidence](docs/evidence/replication/README.md). |
-| 5 — Quality and showcase | In progress. CI runs unit tests, Ruff, the results check and gitleaks; results are normalized in [`results/`](results/). The static portfolio is built in [`portfolio/`](portfolio/); deploying the site needs explicit authorization. |
+| 5 — Quality and showcase | Done on 2026-12-05. CI runs unit tests, Ruff, the results check, gitleaks and the portfolio build; results are normalized in [`results/`](results/). The static portfolio in [`portfolio/`](portfolio/) is deployed on Cloudflare Pages at <https://dbresilience.pages.dev>. |
 
 ## Results
 
@@ -220,12 +223,13 @@ private history; the hashed evidence files under `docs/evidence/` are unchanged.
 
 1. ~~**Phases 3 and 4.** Backup/PITR and replication experiments~~ (done 2026-12-05, one run
    each).
-2. **Phase 5, in progress.**
-   - Done: CI with gitleaks, normalized results, the documentation map, the static
+2. ~~**Phase 5.**~~ (done 2026-12-05)
+   - CI with gitleaks, normalized results, the documentation map, the static
      React/TypeScript/Vite portfolio in [`portfolio/`](portfolio/) and the MIT license.
-   - Done: the public single-commit repository and, on 2026-12-05, removal of the
-     validated fresh Phase 1 lab and of the retired Stage C container, network and image.
-   - Pending: deploying the portfolio site, which needs explicit authorization.
+   - The public single-commit repository and removal of the validated fresh Phase 1 lab
+     and of the retired Stage C container, network and image.
+   - Deployment on Cloudflare Pages, connected to this repository: every push to `main`
+     rebuilds <https://dbresilience.pages.dev>.
 
 Phase 3 control simplification: the signed-permit, TTY-challenge and multi-gate controller
 proved disproportionate for a local synthetic lab and stalled the backup work. The current
