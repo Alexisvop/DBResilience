@@ -1,0 +1,71 @@
+B905 `zip()` without an explicit `strict=` parameter
+  --> scripts/bootstrap_phase2.py:47:27
+   |
+45 |     with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w") as stream:
+46 |         stream.write(f"DBR_PHASE=2\nDBR_PROJECT={PROJECT}\nDBR_PORT={PORT}\n")
+47 |         for key, value in zip(("DBR_APP_PASSWORD", "DBR_ADMIN_PASSWORD", "DBR_LAB_TOKEN"), values):
+   |                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+48 |             stream.write(f"{key}={value}\n")
+49 |     config = Config.load(path)
+   |
+help: Add explicit value for parameter `strict=`
+   |
+46 |         stream.write(f"DBR_PHASE=2\nDBR_PROJECT={PROJECT}\nDBR_PORT={PORT}\n")
+   -         for key, value in zip(("DBR_APP_PASSWORD", "DBR_ADMIN_PASSWORD", "DBR_LAB_TOKEN"), values):
+47 +         for key, value in zip(("DBR_APP_PASSWORD", "DBR_ADMIN_PASSWORD", "DBR_LAB_TOKEN"), values, strict=False):
+48 |             stream.write(f"{key}={value}\n")
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+F401 [*] `pathlib.Path` imported but unused
+ --> src/dbresilience/crash_safety.py:6:21
+  |
+4 | import re
+5 | import subprocess
+6 | from pathlib import Path
+  |                     ^^^^
+7 |
+8 | from dbresilience.config import ConfigurationError
+  |
+help: Remove unused import: `pathlib.Path`
+  |
+5 | import subprocess
+  - from pathlib import Path
+6 |
+  |
+
+E501 Line too long (101 > 100)
+   --> src/dbresilience/crash_safety.py:180:101
+    |
+178 |         settings = conn.execute("SELECT current_setting('fsync') AS fsync, "
+179 |                                 "current_setting('synchronous_commit') AS synchronous_commit, "
+180 |                                 "current_setting('full_page_writes') AS full_page_writes").fetchone()
+    |                                                                                                     ^
+181 |     require(all(value == "on" for value in settings.values()), "Durability settings unsafe.")
+182 |     return {"target": target, "integrity": result, "settings": settings,
+    |
+
+E501 Line too long (102 > 100)
+  --> src/dbresilience/wal.py:44:101
+   |
+42 |             "pg_stat_wal": conn.execute("SELECT * FROM pg_stat_wal").fetchone(),
+43 |             "pg_stat_checkpointer": conn.execute("SELECT * FROM pg_stat_checkpointer").fetchone(),
+44 |             "pg_control_checkpoint": conn.execute("SELECT * FROM pg_control_checkpoint()").fetchone(),
+   |                                                                                                     ^^
+45 |             "pg_control_recovery": conn.execute("SELECT * FROM pg_control_recovery()").fetchone(),
+46 |             "limitations": ["Cluster-wide counters may lag; no statistics reset or forced checkpoint.",
+   |
+
+E501 Line too long (103 > 100)
+  --> src/dbresilience/wal.py:46:101
+   |
+44 |             "pg_control_checkpoint": conn.execute("SELECT * FROM pg_control_checkpoint()").fetchone(),
+45 |             "pg_control_recovery": conn.execute("SELECT * FROM pg_control_recovery()").fetchone(),
+46 |             "limitations": ["Cluster-wide counters may lag; no statistics reset or forced checkpoint.",
+   |                                                                                                     ^^^
+47 |                             "LSN samples are successive observations, not an atomic WAL snapshot.",
+48 |                             "Background writes prevent exact per-transfer WAL attribution."],
+   |
+
+Found 5 errors.
+[*] 1 fixable with `--fix` (1 unsafe fix available with `--fix --unsafe-fixes`).

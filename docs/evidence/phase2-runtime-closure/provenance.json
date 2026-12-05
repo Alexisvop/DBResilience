@@ -1,0 +1,14 @@
+{
+  "summary": {
+    "derivative_sha256": "199034cd2200b738f1527a1105adebde7a30ca19fe6407be91f70b19773e0481",
+    "source_result": ".local/phase2-runtime-validation/runtime-probes-76e4d80bdb6144608a8395231cd4697a/result.json",
+    "source_sha256": "aa4e1d2fc9f5556d5b26dcd3d96320834a7797ac93959677bd820228ac65aa9e",
+    "transformation": "Whitelisted structured observations; baseline/preservation and safe-test records added with original/current status separated"
+  },
+  "unit_output": {
+    "derivative_sha256": "396eb51a15fa4ee96e307c3c8fca98b3f8e5b5d08fe619fea075d699107c4b62",
+    "source": ".local/phase2-runtime-validation/post-reboot-20261026T025436Z-edd997c915e444f3aa49cf506464f973/unit.stdout.txt",
+    "source_sha256": "396eb51a15fa4ee96e307c3c8fca98b3f8e5b5d08fe619fea075d699107c4b62",
+    "transformation": "Known-secret and personal path sanitization; result/count/timing unchanged"
+  }
+}

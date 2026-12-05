@@ -1,0 +1,72 @@
+{
+  "artifacts": [
+    {
+      "path": "docs/evidence/pitr/bk01-1-restore.txt",
+      "sha256": "7201bb7b0123473d9a7dc3288560f6fd9b5e8f3e1f48de8826808f979457cb2b"
+    },
+    {
+      "path": "docs/evidence/pitr/bk01-1.json",
+      "sha256": "a710ac49b0ad5393203f403db906fb62dcc4fc783021f435c63a23fcc94579ac"
+    }
+  ],
+  "checks": {},
+  "failure_method": null,
+  "finished_at_utc": "2026-12-05T15:27:16.880384Z",
+  "integrity_checks": {},
+  "measurements": [
+    {
+      "definition": "full backup duration",
+      "name": "backup_seconds",
+      "unit": "s",
+      "value": 4.259
+    },
+    {
+      "definition": "database size reported by pgBackRest",
+      "name": "backup_size",
+      "unit": "bytes",
+      "value": 48434030
+    },
+    {
+      "definition": "compressed size in repo",
+      "name": "repository_size",
+      "unit": "bytes",
+      "value": 3765666
+    },
+    {
+      "definition": "pgBackRest restore duration",
+      "name": "restore_seconds",
+      "unit": "s",
+      "value": null
+    },
+    {
+      "definition": "server start until replay paused at the target",
+      "name": "startup_seconds",
+      "unit": "s",
+      "value": null
+    },
+    {
+      "definition": "recovery decision until validated integrity (monotonic)",
+      "name": "total_rto_seconds",
+      "unit": "s",
+      "value": null
+    }
+  ],
+  "notes": [
+    "run from an uncommitted working tree; evidence committed in ce3548b63167238058e1ba1bdce33a23a50a0093"
+  ],
+  "phase": 3,
+  "postgres_version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+  "run_id": "20261205T152715Z-bk01-9b4493",
+  "scenario_id": "BK-01",
+  "schema_version": 1,
+  "source_commit": null,
+  "started_at_utc": "2026-12-05T15:27:15.620924Z",
+  "status": "failed",
+  "status_reason": "pgbackrest-restore_failed_exit_31",
+  "target": "backup 20261205-152708F, --type=immediate",
+  "tooling": {
+    "image": "dbresilience-pitr:pg18.6-pgbackrest2.60.0",
+    "pgbackrest": "2.60.0"
+  },
+  "working_tree_dirty": true
+}

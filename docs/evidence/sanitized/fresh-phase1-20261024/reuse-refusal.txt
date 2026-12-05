@@ -1,0 +1,38 @@
+# Sanitized historical derivative S26; not unmodified raw execution output. Original input: docs/evidence/fresh-phase1-20261024/reuse-refusal.txt. See the provenance catalog in docs/evidence/sanitized/. Personal paths are project-relative or <USER_HOME>; unrelated resources/ports use stable placeholders. Commands assume the project root; statuses, timestamps, counts, lab identities and money are preserved.
+
+{"utc": "2026-10-24T07:07:16.072008+00:00", "argv": ["docker", "ps", "--all", "--format", "{{.Names}}"], "exit_code": 0, "expected_exit_code": 0, "output": "containers-before.txt"}
+dbresilience_fresh_phase1_20261024-postgres-1
+dbresilience_lab-postgres-1
+UNRELATED_CONTAINER_01
+UNRELATED_CONTAINER_02
+UNRELATED_CONTAINER_03
+UNRELATED_CONTAINER_04
+{"utc": "2026-10-24T07:07:16.132204+00:00", "argv": ["docker", "ps", "--all", "--filter", "label=com.docker.compose.project=dbresilience_fresh_phase1_20261024", "--format", "{{.ID}}"], "exit_code": 0, "expected_exit_code": 0, "output": "project-before.txt"}
+d28803f46f60
+{"utc": "2026-10-24T07:07:16.168341+00:00", "argv": ["docker", "volume", "ls", "--format", "{{.Name}}"], "exit_code": 0, "expected_exit_code": 0, "output": "volumes-before.txt"}
+dbresilience_fresh_phase1_20261024_pgdata
+dbresilience_lab_pgdata
+UNRELATED_VOLUME_01
+{"utc": "2026-10-24T07:07:16.207065+00:00", "argv": ["docker", "network", "ls", "--format", "{{.Name}}"], "exit_code": 0, "expected_exit_code": 0, "output": "networks-before.txt"}
+UNRELATED_NETWORK_01
+bridge
+dbresilience_fresh_phase1_20261024_lab
+dbresilience_lab_lab
+host
+none
+Traceback (most recent call last):
+  File "./scripts/validate_fresh_install.py", line 351, in <module>
+    main()
+    ~~~~^^
+  File "./scripts/validate_fresh_install.py", line 118, in main
+    require(
+    ~~~~~~~^
+        not any(n.startswith(fresh.project + "-") for n in containers.splitlines()),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "A container already exists for the proposed fresh identity.",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "./scripts/validate_fresh_install.py", line 22, in require
+    raise ConfigurationError(message)
+dbresilience.config.ConfigurationError: A container already exists for the proposed fresh identity.

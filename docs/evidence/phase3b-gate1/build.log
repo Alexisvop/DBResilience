@@ -1,0 +1,121 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load remote build context
+#1 DONE 0.0s
+
+#2 copy /context /
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/postgres:18.6-bookworm@sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc
+#3 DONE 0.0s
+
+#4 [1/6] FROM docker.io/library/postgres:18.6-bookworm@sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc
+#4 resolve docker.io/library/postgres:18.6-bookworm@sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc 0.0s done
+#4 DONE 0.2s
+
+#4 [1/6] FROM docker.io/library/postgres:18.6-bookworm@sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc
+#4 extracting sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26
+#4 extracting sha256:11422d7ca1a44390a32bd8d8d9dc5946b4d053b3bbd9507d682e35584ba84a26 0.5s done
+#4 DONE 0.6s
+
+#4 [1/6] FROM docker.io/library/postgres:18.6-bookworm@sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc
+#4 extracting sha256:c521588a20e47bd4fc77f05d4f6b18811b7332de3aa62ac28333a02615280ab6 done
+#4 extracting sha256:8ae674a5799defdb0f9481eea66502f2a9a4916926e9ad1b7dd90b54c03b45f1 0.1s done
+#4 extracting sha256:5394b61f3adbd5fbbe48c68950a286ee0d515caba415a919fc38591fd8b7ed3b 0.0s done
+#4 extracting sha256:e548ddf2aec167cd114acdb83946c8dbcd81239a780649e9869c89f71e0f7f94 0.1s done
+#4 DONE 0.8s
+
+#4 [1/6] FROM docker.io/library/postgres:18.6-bookworm@sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc
+#4 extracting sha256:53caabbf07ef9085fc7dac1953dc09f866a5ac9d36dcf2ee36e699212256ef45 0.0s done
+#4 extracting sha256:5b7f9cdd3a5eba5c4f444c37e592a449bafd3ed79315bfeb1ad55f6d3e863a56 done
+#4 extracting sha256:0eff413432fe630a2acdff40de9ad0da49a590174e1099e69aa7a0aa6db5026a done
+#4 extracting sha256:f3bbebe5f69a9c120d7cf25c5ba11c62d9c8c5c2a169f2dccb34521faee605b5
+#4 extracting sha256:f3bbebe5f69a9c120d7cf25c5ba11c62d9c8c5c2a169f2dccb34521faee605b5 1.4s done
+#4 extracting sha256:7ccda48b8c8db2605fbf7856dc5f218c35c5286bdf8d90859ee9ac151d3f5196
+#4 extracting sha256:7ccda48b8c8db2605fbf7856dc5f218c35c5286bdf8d90859ee9ac151d3f5196 done
+#4 extracting sha256:522fb51536535f7b1e6c6b9cfe722918666abc724b873f0c508eb1982a2b4801 done
+#4 extracting sha256:666690849feb3622b1c4c5beedfaa45c6b99bf6088ab900d772c183c8f7af674 done
+#4 extracting sha256:c34d64930ea080b3b6f716638062dd7625b0f422a7b2adb8264f8fbd2fae7198 done
+#4 DONE 2.3s
+
+#5 [2/6] RUN apt-get update     && apt-get install --yes --no-install-recommends pgbackrest=2.60.0-1.pgdg12+1     && test "$(pgbackrest version)" = 'pgBackRest 2.60.0'     && rm -rf /var/lib/apt/lists/*
+#5 0.325 Get:1 http://apt.postgresql.org/pub/repos/apt bookworm-pgdg InRelease [189 kB]
+#5 0.329 Get:2 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#5 0.490 Get:3 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#5 0.500 Get:4 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#5 0.518 Get:5 http://deb.debian.org/debian bookworm/main amd64 Packages [8,790 kB]
+#5 0.587 Get:6 http://apt.postgresql.org/pub/repos/apt bookworm-pgdg/main amd64 Packages [910 kB]
+#5 2.358 Get:7 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6,924 B]
+#5 2.359 Get:8 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [358 kB]
+#5 3.050 Fetched 10.5 MB in 3s (3,795 kB/s)
+#5 3.050 Reading package lists...
+#5 3.400 Reading package lists...
+#5 3.747 Building dependency tree...
+#5 3.832 Reading state information...
+#5 3.921 The following additional packages will be installed:
+#5 3.921   libssh2-1
+#5 3.922 Suggested packages:
+#5 3.922   pgbackrest-doc check-pgbackrest
+#5 3.935 The following NEW packages will be installed:
+#5 3.935   libssh2-1 pgbackrest
+#5 3.990 0 upgraded, 2 newly installed, 0 to remove and 3 not upgraded.
+#5 3.990 Need to get 677 kB of archives.
+#5 3.990 After this operation, 1,666 kB of additional disk space will be used.
+#5 3.990 Get:1 http://apt.postgresql.org/pub/repos/apt bookworm-pgdg/main amd64 pgbackrest amd64 2.60.0-1.pgdg12+1 [501 kB]
+#5 3.994 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 libssh2-1 amd64 1.10.0-3+deb12u1 [176 kB]
+#5 4.161 debconf: delaying package configuration, since apt-utils is not installed
+#5 4.177 Fetched 677 kB in 0s (4,808 kB/s)
+#5 4.190 Selecting previously unselected package libssh2-1:amd64.
+#5 4.190 (Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 12163 files and directories currently installed.)
+#5 4.196 Preparing to unpack .../libssh2-1_1.10.0-3+deb12u1_amd64.deb ...
+#5 4.198 Unpacking libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+#5 4.222 Selecting previously unselected package pgbackrest.
+#5 4.224 Preparing to unpack .../pgbackrest_2.60.0-1.pgdg12+1_amd64.deb ...
+#5 4.225 Unpacking pgbackrest (2.60.0-1.pgdg12+1) ...
+#5 4.271 Setting up libssh2-1:amd64 (1.10.0-3+deb12u1) ...
+#5 4.274 Setting up pgbackrest (2.60.0-1.pgdg12+1) ...
+#5 4.339 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#5 DONE 4.4s
+
+#6 [3/6] COPY infra/pgbackrest/pgbackrest.conf infra/pgbackrest/recovery.conf /etc/pgbackrest/
+#6 DONE 0.0s
+
+#7 [4/6] COPY infra/pgbackrest/postgresql.conf /etc/postgresql/phase3.conf
+#7 DONE 0.0s
+
+#8 [5/6] COPY infra/pgbackrest/pg_hba.conf infra/pgbackrest/pg_ident.conf /etc/postgresql/
+#8 DONE 0.0s
+
+#9 [6/6] COPY infra/pgbackrest/stage3a-lock.sh /opt/dbresilience/stage3a-lock.sh
+#9 DONE 0.0s
+
+#10 exporting to image
+#10 exporting layers 0.1s done
+#10 exporting manifest sha256:28e64ee1cc7bbe69011cd1a58f2426625b48e02b2be57b6b33de7bdff39195bd done
+#10 exporting config sha256:0a40aa6a24d087587271da548d3a8b7e3150919a696c62a6fdd8b7483e4a85d4 done
+#10 exporting attestation manifest sha256:3ff8e425b7fcdea91aefc00795bc96cc86f008acb05bbbc8bc615b03d852943e 0.0s done
+#10 exporting manifest list sha256:4719a8c7563c0d9b949809589710046cec0da3bfce7a29ba665c57c848f4701a done
+#10 naming to docker.io/library/dbresilience-phase3:pg18.6-pgbackrest2.60.0-3a done
+#10 unpacking to docker.io/library/dbresilience-phase3:pg18.6-pgbackrest2.60.0-3a 0.1s done
+#10 DONE 0.2s

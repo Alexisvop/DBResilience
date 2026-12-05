@@ -1,0 +1,17 @@
+{
+  "argv": [
+    ".venv/bin/ruff",
+    "check",
+    "src",
+    "scripts",
+    "tests"
+  ],
+  "started_at_utc": "2026-10-25T02:32:42.467011+00:00",
+  "finished_at_utc": "2026-10-25T02:32:42.484708+00:00",
+  "exit_code": 1,
+  "raw_sha256": "cda62bebb54c942dd4a81978d8f9bd882bd3471521b066421ff3887ab395965c",
+  "public_sha256": "cda62bebb54c942dd4a81978d8f9bd882bd3471521b066421ff3887ab395965c",
+  "derivative": true,
+  "redactions": "Project/home paths replaced; configured secrets and prefixes suppressed.",
+  "private_original": ".local/phase2/commands/ruff-precrash-c739eedc-e29b-4818-a05f-d2bec98203bd/output.txt"
+}

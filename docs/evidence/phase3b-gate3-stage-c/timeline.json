@@ -1,0 +1,30 @@
+[
+  {
+    "event": "gate3-authorization",
+    "utc": "2026-10-29T02:38:40.583723+00:00"
+  },
+  {
+    "event": "post-recovery-transition",
+    "utc": "2026-10-29T02:38:41.226318+00:00"
+  },
+  {
+    "event": "created-primary",
+    "utc": "2026-10-29T02:38:41.880022+00:00"
+  },
+  {
+    "event": "primary-start-result",
+    "utc": "2026-10-29T02:38:43.062276+00:00"
+  },
+  {
+    "event": "bootstrap-failure",
+    "utc": "2026-10-29T02:38:43.140538+00:00"
+  },
+  {
+    "event": "shutdown-request",
+    "utc": "2026-10-29T02:38:43.187495+00:00"
+  },
+  {
+    "event": "shutdown-failure",
+    "utc": "2026-10-29T02:39:13.192662+00:00"
+  }
+]

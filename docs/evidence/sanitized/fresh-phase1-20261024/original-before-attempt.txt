@@ -1,0 +1,10 @@
+# Sanitized historical derivative S24; not unmodified raw execution output. Original input: docs/evidence/fresh-phase1-20261024/original-before-attempt.txt. See the provenance catalog in docs/evidence/sanitized/. Personal paths are project-relative or <USER_HOME>; unrelated resources/ports use stable placeholders. Commands assume the project root; statuses, timestamps, counts, lab identities and money are preserved.
+
+Traceback (most recent call last):
+  File "./.local/fresh_original.py", line 12, in <module>
+    container=assert_container(cfg)
+  File "./src/dbresilience/safety.py", line 28, in assert_container
+    container = docker_output([*COMPOSE, "ps", "--all", "--quiet", "postgres"])
+  File "./src/dbresilience/safety.py", line 23, in docker_output
+    raise ConfigurationError("Docker lab identity check failed; no mutation allowed.")
+dbresilience.config.ConfigurationError: Docker lab identity check failed; no mutation allowed.

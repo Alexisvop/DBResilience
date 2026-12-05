@@ -1,0 +1,617 @@
+{
+  "commands": [
+    {
+      "label": "new-tests",
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        ".local/phase3b-preparation/run-e817ec15e38e42469a12e538913c27b1/pytest-new",
+        "tests/unit/test_phase3_capacity.py",
+        "tests/unit/test_phase3_process.py",
+        "tests/unit/test_phase3_runtime.py",
+        "-q"
+      ],
+      "started_utc": "2026-10-27T01:56:33.754852+00:00",
+      "finished_utc": "2026-10-27T01:56:34.604554+00:00",
+      "exit_code": 0,
+      "sha256": "63e5f444733322777e3da57b0e6a124c4ac26e80b9142a50ca34e6566cb9e31d"
+    },
+    {
+      "label": "protected-before",
+      "argv": [
+        "docker",
+        "container",
+        "inspect",
+        "--format",
+        "{{json .Id}}\t{{json .Name}}\t{{json .Image}}\t{{json .Config.Labels}}\t{{json .HostConfig.RestartPolicy}}\t{{json .Mounts}}\t{{json .State}}",
+        "dbresilience_lab-postgres-1",
+        "dbresilience_fresh_phase1_20261024-postgres-1",
+        "dbresilience_phase2_crash-postgres-1"
+      ],
+      "started_utc": "2026-10-27T01:57:00.967698+00:00",
+      "finished_utc": "2026-10-27T01:57:00.991551+00:00",
+      "exit_code": 1,
+      "sha256": "39ca3f3fc15dd2bb271577a4b7300ed6579f6b052f134dd9e0c5f5b606fc2cac"
+    },
+    {
+      "label": "protected-before-approved",
+      "argv": [
+        "docker",
+        "container",
+        "inspect",
+        "--format",
+        "{{json .Id}}\t{{json .Name}}\t{{json .Image}}\t{{json .Config.Labels}}\t{{json .HostConfig.RestartPolicy}}\t{{json .Mounts}}\t{{json .State}}",
+        "dbresilience_lab-postgres-1",
+        "dbresilience_fresh_phase1_20261024-postgres-1",
+        "dbresilience_phase2_crash-postgres-1"
+      ],
+      "started_utc": "2026-10-27T01:57:09.242390+00:00",
+      "finished_utc": "2026-10-27T01:57:09.274210+00:00",
+      "exit_code": 0,
+      "sha256": "634ae5dcec262b9afd52f5b67a5cbed9c4d70d7664706f50af9bb624a552887b"
+    },
+    {
+      "label": "format-new",
+      "argv": [
+        ".venv/bin/ruff",
+        "format",
+        "--no-cache",
+        "src/dbresilience/backup_capacity.py",
+        "src/dbresilience/backup_process.py",
+        "src/dbresilience/backup_runtime.py",
+        "tests/unit/test_phase3_capacity.py",
+        "tests/unit/test_phase3_process.py",
+        "tests/unit/test_phase3_runtime.py"
+      ],
+      "started_utc": "2026-10-27T01:57:15.148277+00:00",
+      "finished_utc": "2026-10-27T01:57:15.160106+00:00",
+      "exit_code": 0,
+      "sha256": "64b57d9f2544a5993857b0914d3e040e29d2dc5320f25edc94b0d442a21207d6"
+    },
+    {
+      "label": "lint-initial",
+      "argv": [
+        ".venv/bin/ruff",
+        "check",
+        "--no-cache",
+        "."
+      ],
+      "started_utc": "2026-10-27T01:57:15.223505+00:00",
+      "finished_utc": "2026-10-27T01:57:15.258335+00:00",
+      "exit_code": 1,
+      "sha256": "8c30655dbe7b3ea740ce613c29bf2aa89d25af11c290fd4e571f1de346707413"
+    },
+    {
+      "label": "compose-model",
+      "argv": [
+        "docker",
+        "compose",
+        "--env-file",
+        "/dev/null",
+        "--file",
+        "compose.phase3.yaml",
+        "--profile",
+        "inspection",
+        "--profile",
+        "recovery",
+        "config",
+        "--format",
+        "json",
+        "--no-path-resolution"
+      ],
+      "started_utc": "2026-10-27T01:58:55.074494+00:00",
+      "finished_utc": "2026-10-27T01:58:55.208544+00:00",
+      "exit_code": 0,
+      "sha256": "7596534c5a059e45d7085361f99578f5c5126c0f7f49f3b8fe73afc817f425fd"
+    },
+    {
+      "label": "config-initial",
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "scripts/check_phase3_configuration.py",
+        ".local/phase3b-preparation/run-e817ec15e38e42469a12e538913c27b1/compose-model.txt"
+      ],
+      "started_utc": "2026-10-27T01:59:17.883168+00:00",
+      "finished_utc": "2026-10-27T01:59:17.951028+00:00",
+      "exit_code": 0,
+      "sha256": "1138876d2c5392ad48598f2fc7decdea07c48ea0566bf44e949a1eae18bdbc42"
+    },
+    {
+      "label": "docker-info",
+      "argv": [
+        "docker",
+        "info",
+        "--format",
+        "{{json .ID}}\n{{json .DockerRootDir}}\n{{json .Driver}}\n{{json .ServerVersion}}"
+      ],
+      "started_utc": "2026-10-27T02:00:02.586416+00:00",
+      "finished_utc": "2026-10-27T02:00:02.682673+00:00",
+      "exit_code": 0,
+      "sha256": "ff353ca7db216e5bb2cf07821ab2c42054cb4bf3d44f9af4c6bf09de849e414b"
+    },
+    {
+      "label": "docker-inventory",
+      "argv": [
+        "docker",
+        "container",
+        "ls",
+        "--all",
+        "--no-trunc",
+        "--format",
+        "{{json .}}"
+      ],
+      "started_utc": "2026-10-27T02:00:02.751072+00:00",
+      "finished_utc": "2026-10-27T02:00:02.891613+00:00",
+      "exit_code": 0,
+      "sha256": "66eaf539dc2b2f3d677f2ecd2bb872b796768b951c0ff4234209efae366914c4"
+    },
+    {
+      "label": "docker-volumes",
+      "argv": [
+        "docker",
+        "volume",
+        "ls",
+        "--format",
+        "{{json .}}"
+      ],
+      "started_utc": "2026-10-27T02:00:02.966509+00:00",
+      "finished_utc": "2026-10-27T02:00:03.000443+00:00",
+      "exit_code": 0,
+      "sha256": "2d12fbc1a82a0ec2d4ec913fa7fd64f6e083db216d979355daca63589479ed15"
+    },
+    {
+      "label": "docker-networks",
+      "argv": [
+        "docker",
+        "network",
+        "ls",
+        "--no-trunc",
+        "--format",
+        "{{json .}}"
+      ],
+      "started_utc": "2026-10-27T02:00:03.068770+00:00",
+      "finished_utc": "2026-10-27T02:00:03.101429+00:00",
+      "exit_code": 0,
+      "sha256": "e76bb46befd0aaef69c0758f7661c09b62d5c3e9e3f1d8928afc700f8a919fae"
+    },
+    {
+      "label": "base-image",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "--format",
+        "{{json .Id}}\n{{json .RepoDigests}}\n{{json .Config.Entrypoint}}\n{{json .Config.Volumes}}\n{{json (index .Config \"User\")}}",
+        "postgres:18.6-bookworm@sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc"
+      ],
+      "started_utc": "2026-10-27T02:00:03.170669+00:00",
+      "finished_utc": "2026-10-27T02:00:03.263058+00:00",
+      "exit_code": 0,
+      "sha256": "6a425eee030d5b83efb3a03e08f587a66ef4a3c3567ab8de42b4118ad4984dc3"
+    },
+    {
+      "label": "format-new-final",
+      "argv": [
+        ".venv/bin/ruff",
+        "format",
+        "--no-cache",
+        "src/dbresilience/backup_capacity.py",
+        "src/dbresilience/backup_process.py",
+        "src/dbresilience/backup_runtime.py",
+        "scripts/check_phase3_configuration.py",
+        "tests/unit/test_phase3_capacity.py",
+        "tests/unit/test_phase3_process.py",
+        "tests/unit/test_phase3_runtime.py",
+        "tests/unit/test_phase3_configuration.py"
+      ],
+      "started_utc": "2026-10-27T02:03:06.679095+00:00",
+      "finished_utc": "2026-10-27T02:03:06.691455+00:00",
+      "exit_code": 0,
+      "sha256": "e5817cad76bb3e2b57b1839dccbcecdf6d8881cc948f67ed964194162c6b0758"
+    },
+    {
+      "label": "lint-second",
+      "argv": [
+        ".venv/bin/ruff",
+        "check",
+        "--no-cache",
+        "."
+      ],
+      "started_utc": "2026-10-27T02:03:06.760465+00:00",
+      "finished_utc": "2026-10-27T02:03:06.791677+00:00",
+      "exit_code": 1,
+      "sha256": "b4ca0679eb080ede9846ab6c9245fbd1a20f62f6ca689f2cdf968c278c209012"
+    },
+    {
+      "label": "unit-all",
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/unit",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        ".local/phase3b-preparation/run-e817ec15e38e42469a12e538913c27b1/pytest-all",
+        "-q"
+      ],
+      "started_utc": "2026-10-27T02:03:21.094872+00:00",
+      "finished_utc": "2026-10-27T02:03:24.354585+00:00",
+      "exit_code": 0,
+      "sha256": "26b7d37cddc036fb4093d97f85f022c170b8e5601d9978d5c04ddc93d73026a0"
+    },
+    {
+      "label": "capacity",
+      "argv": [
+        "df",
+        "-B1",
+        ".",
+        "/var/lib/docker",
+        "/var/lib/containerd"
+      ],
+      "started_utc": "2026-10-27T02:04:54.263140+00:00",
+      "finished_utc": "2026-10-27T02:04:54.266106+00:00",
+      "exit_code": 0,
+      "sha256": "d7b35d1c89478bc944ec611b93898cba825e4a46730376485549663c99375b2b"
+    },
+    {
+      "label": "filesystem-devices",
+      "argv": [
+        "stat",
+        "--format",
+        "%d %m %a",
+        ".",
+        "/var/lib/docker",
+        "/var/lib/containerd"
+      ],
+      "started_utc": "2026-10-27T02:04:54.321703+00:00",
+      "finished_utc": "2026-10-27T02:04:54.331537+00:00",
+      "exit_code": 1,
+      "sha256": "99f7993e7224939f66b2f37bd03bd45abe83d54c996ab7281021b15965c52847"
+    },
+    {
+      "label": "memory",
+      "argv": [
+        "free",
+        "-b"
+      ],
+      "started_utc": "2026-10-27T02:04:54.394888+00:00",
+      "finished_utc": "2026-10-27T02:04:54.397565+00:00",
+      "exit_code": 0,
+      "sha256": "c5689a84e43aa5242ebc930a48801dcc16d799fb5ede1b77b754f199d2054179"
+    },
+    {
+      "label": "engine-state",
+      "argv": [
+        "systemctl",
+        "is-active",
+        "docker"
+      ],
+      "started_utc": "2026-10-27T02:04:54.465375+00:00",
+      "finished_utc": "2026-10-27T02:04:54.470152+00:00",
+      "exit_code": 0,
+      "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659"
+    },
+    {
+      "label": "filesystem-device-ids",
+      "argv": [
+        "stat",
+        "--format",
+        "%d %a",
+        ".",
+        "/var/lib/docker",
+        "/var/lib/containerd"
+      ],
+      "started_utc": "2026-10-27T02:05:17.086948+00:00",
+      "finished_utc": "2026-10-27T02:05:17.089321+00:00",
+      "exit_code": 0,
+      "sha256": "b27e69ec8e0bfaa8d6a08d516b5dcc609ae11f8edee034fd6be73f56f4ca5447"
+    },
+    {
+      "label": "ports",
+      "argv": [
+        "ss",
+        "-ltn",
+        "( sport = :55435 or sport = :55436 )"
+      ],
+      "started_utc": "2026-10-27T02:05:17.163697+00:00",
+      "finished_utc": "2026-10-27T02:05:17.177509+00:00",
+      "exit_code": 0,
+      "sha256": "67fe65e8127e740e25a54c6ce29a1b088b5533a114864d31df5fd7229cf07a73"
+    },
+    {
+      "label": "lint-final",
+      "argv": [
+        ".venv/bin/ruff",
+        "check",
+        "--no-cache",
+        "."
+      ],
+      "started_utc": "2026-10-27T02:05:17.242680+00:00",
+      "finished_utc": "2026-10-27T02:05:17.266240+00:00",
+      "exit_code": 0,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "label": "format-final",
+      "argv": [
+        ".venv/bin/ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "."
+      ],
+      "started_utc": "2026-10-27T02:05:17.338489+00:00",
+      "finished_utc": "2026-10-27T02:05:17.387527+00:00",
+      "exit_code": 1,
+      "sha256": "11af5b9ffbabcc4da66bc358bbfc721014c54fd6569b848731895401c3800a62"
+    },
+    {
+      "label": "planner-refusal",
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "scripts/phase3_plan.py",
+        "full",
+        "--execute"
+      ],
+      "started_utc": "2026-10-27T02:05:17.450589+00:00",
+      "finished_utc": "2026-10-27T02:05:17.678490+00:00",
+      "exit_code": 2,
+      "sha256": "815be68c08e3babbf6ddf1a30f33efc431cf02ab5ed5320e9642bd50f9e19b59"
+    },
+    {
+      "label": "entrypoint-refusal",
+      "argv": [
+        "/bin/sh",
+        "infra/pgbackrest/stage3a-lock.sh"
+      ],
+      "started_utc": "2026-10-27T02:05:17.723555+00:00",
+      "finished_utc": "2026-10-27T02:05:17.725700+00:00",
+      "exit_code": 78,
+      "sha256": "48428b030eb25475d210d838cf1ce3714839b1086f557dfc7385e9d24aba603c"
+    },
+    {
+      "label": "ports-approved",
+      "argv": [
+        "ss",
+        "-ltn",
+        "( sport = :55435 or sport = :55436 )"
+      ],
+      "started_utc": "2026-10-27T02:05:36.793493+00:00",
+      "finished_utc": "2026-10-27T02:05:36.845480+00:00",
+      "exit_code": 0,
+      "sha256": "cd3de20d9b2b540509c5472957e6ab48cec5145438823bdda559e33f71f8c543"
+    },
+    {
+      "label": "format-python",
+      "argv": [
+        ".venv/bin/ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "started_utc": "2026-10-27T02:05:37.017185+00:00",
+      "finished_utc": "2026-10-27T02:05:37.036193+00:00",
+      "exit_code": 0,
+      "sha256": "67cca57c8096c7b0f6763ed13c5b7c3a1194d2853ed367fb1800e9bfbe7442ad"
+    },
+    {
+      "label": "configuration-final",
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "scripts/check_phase3_configuration.py",
+        ".local/phase3b-preparation/run-e817ec15e38e42469a12e538913c27b1/compose-model.txt"
+      ],
+      "started_utc": "2026-10-27T02:05:37.111035+00:00",
+      "finished_utc": "2026-10-27T02:05:37.170862+00:00",
+      "exit_code": 0,
+      "sha256": "1138876d2c5392ad48598f2fc7decdea07c48ea0566bf44e949a1eae18bdbc42"
+    },
+    {
+      "label": "stopped-network",
+      "argv": [
+        "docker",
+        "network",
+        "inspect",
+        "--format",
+        "{{json .Containers}}",
+        "dbresilience_phase2_crash_lab"
+      ],
+      "started_utc": "2026-10-27T02:07:02.769243+00:00",
+      "finished_utc": "2026-10-27T02:07:02.803909+00:00",
+      "exit_code": 0,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "label": "format-adjustment",
+      "argv": [
+        ".venv/bin/ruff",
+        "format",
+        "--no-cache",
+        "src/dbresilience/backup_runtime.py",
+        "tests/unit/test_phase3_runtime.py"
+      ],
+      "started_utc": "2026-10-27T02:07:33.601104+00:00",
+      "finished_utc": "2026-10-27T02:07:33.612943+00:00",
+      "exit_code": 0,
+      "sha256": "10869b88a75066aa23546ef1f95fcd4678c3fb92a56ed46ef91688052b67976a"
+    },
+    {
+      "label": "unit-final",
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/unit",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        ".local/phase3b-preparation/run-e817ec15e38e42469a12e538913c27b1/pytest-final",
+        "-q"
+      ],
+      "started_utc": "2026-10-27T02:07:33.663821+00:00",
+      "finished_utc": "2026-10-27T02:07:37.003805+00:00",
+      "exit_code": 0,
+      "sha256": "7da1281cffed89026c73ebe5306925806beabeb5577ac58ac29e12e6dc2917c6"
+    },
+    {
+      "label": "protected-after-approved",
+      "argv": [
+        "docker",
+        "container",
+        "inspect",
+        "--format",
+        "{{json .Id}}\t{{json .Name}}\t{{json .Image}}\t{{json .Config.Labels}}\t{{json .HostConfig.RestartPolicy}}\t{{json .Mounts}}\t{{json .State}}",
+        "dbresilience_lab-postgres-1",
+        "dbresilience_fresh_phase1_20261024-postgres-1",
+        "dbresilience_phase2_crash-postgres-1"
+      ],
+      "started_utc": "2026-10-27T02:14:43.458480+00:00",
+      "finished_utc": "2026-10-27T02:14:43.493584+00:00",
+      "exit_code": 0,
+      "sha256": "634ae5dcec262b9afd52f5b67a5cbed9c4d70d7664706f50af9bb624a552887b"
+    },
+    {
+      "label": "docker-volumes-after",
+      "argv": [
+        "docker",
+        "volume",
+        "ls",
+        "--format",
+        "{{json .}}"
+      ],
+      "started_utc": "2026-10-27T02:14:43.552925+00:00",
+      "finished_utc": "2026-10-27T02:14:43.573645+00:00",
+      "exit_code": 0,
+      "sha256": "2d12fbc1a82a0ec2d4ec913fa7fd64f6e083db216d979355daca63589479ed15"
+    },
+    {
+      "label": "docker-networks-after",
+      "argv": [
+        "docker",
+        "network",
+        "ls",
+        "--no-trunc",
+        "--format",
+        "{{json .}}"
+      ],
+      "started_utc": "2026-10-27T02:14:43.629848+00:00",
+      "finished_utc": "2026-10-27T02:14:43.653025+00:00",
+      "exit_code": 0,
+      "sha256": "e76bb46befd0aaef69c0758f7661c09b62d5c3e9e3f1d8928afc700f8a919fae"
+    },
+    {
+      "label": "static-first",
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        ".local/phase3b-preparation/run-e817ec15e38e42469a12e538913c27b1/static_checks.py"
+      ],
+      "started_utc": "2026-10-27T02:17:34.966321+00:00",
+      "finished_utc": "2026-10-27T02:17:35.232852+00:00",
+      "exit_code": 0,
+      "sha256": "5629e39062088e470e9c8fd8ae5b7d27e452162a1d3a632f899d8874a4a76fce"
+    },
+    {
+      "label": "ruff-final",
+      "argv": [
+        ".venv/bin/ruff",
+        "check",
+        "--no-cache",
+        "."
+      ],
+      "started_utc": "2026-10-27T02:18:45.150311+00:00",
+      "finished_utc": "2026-10-27T02:18:45.175013+00:00",
+      "exit_code": 0,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "label": "python-format-final",
+      "argv": [
+        ".venv/bin/ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "started_utc": "2026-10-27T02:18:45.226662+00:00",
+      "finished_utc": "2026-10-27T02:18:45.248095+00:00",
+      "exit_code": 0,
+      "sha256": "67cca57c8096c7b0f6763ed13c5b7c3a1194d2853ed367fb1800e9bfbe7442ad"
+    },
+    {
+      "label": "diff-check",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "diff",
+        "--check",
+        "4d278e6cd3b76d6f8c1c34e0a744cbf2ebff069f"
+      ],
+      "started_utc": "2026-10-27T02:18:45.312810+00:00",
+      "finished_utc": "2026-10-27T02:18:45.321826+00:00",
+      "exit_code": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "git-final",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "status",
+        "--short",
+        "--branch",
+        "--untracked-files=all"
+      ],
+      "started_utc": "2026-10-27T02:18:45.373660+00:00",
+      "finished_utc": "2026-10-27T02:18:45.379719+00:00",
+      "exit_code": 0,
+      "sha256": "a8bfddb6f424dd70c4640c233dd7540d9d79830434b14a6d56ed634d34833fc3"
+    },
+    {
+      "label": "static-final",
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        ".local/phase3b-preparation/run-e817ec15e38e42469a12e538913c27b1/static_checks.py"
+      ],
+      "started_utc": "2026-10-27T02:21:06.410835+00:00",
+      "finished_utc": "2026-10-27T02:21:06.667701+00:00",
+      "exit_code": 0,
+      "sha256": "5629e39062088e470e9c8fd8ae5b7d27e452162a1d3a632f899d8874a4a76fce"
+    }
+  ],
+  "private_helpers": {
+    "record.py": "79985a330442f74173da884e60ef88b166b7ea415d232e2cec29afccd59eac5e",
+    "static_checks.py": "c6b85188f08fd956ddad25e7655309cec9aadace242a778876e3807551fdfc1e",
+    "publish.py": "89192cb6f25339d7e7aeb4d02582259ee6cf5bf584255eac946da318321892f6"
+  },
+  "uncaptured_inspection": [
+    "pwd",
+    "git branch --show-current",
+    "git rev-parse HEAD origin/main origin/Fase_3 main",
+    "git status --short --branch",
+    "git diff --cached --stat",
+    "git log -4 --oneline",
+    "Read master specification, Phase 3 reports, architecture, source/configuration and tests; relevant Phase 2 closure/remediation",
+    "Read ponytail SKILL.md; no skill requested approval",
+    "cat /etc/os-release; uname -r; .venv/bin/python -B --version; df -B1 .; free -b",
+    "Inspect missing merge/rebase/cherry-pick state paths; expected ls exit 2 for absent paths"
+  ],
+  "scope": "Recorded verification commands have full original outputs, exits and UTC stamps; initial reads/local edits are not retroactively presented as captured outputs. No prompt transcript is included."
+}

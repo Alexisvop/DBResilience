@@ -1,0 +1,221 @@
+{
+  "container": [
+    "dd402dfe6fce5d8e43662d8a93dededf6ba5d9ac5bc7587a7ddf3bceede56b87",
+    "2026-10-24T02:43:05.729798625Z",
+    0
+  ],
+  "databases": {
+    "dbresilience": {
+      "accounts": [
+        {
+          "account_id": 1,
+          "balance_cents": 87655,
+          "created_at": "2026-10-24 01:42:37.955808+00:00",
+          "initial_balance_cents": 100000,
+          "owner_label": "Synthetic owner 1",
+          "updated_at": "2026-10-24 01:42:38.124570+00:00"
+        },
+        {
+          "account_id": 2,
+          "balance_cents": 112345,
+          "created_at": "2026-10-24 01:42:37.955808+00:00",
+          "initial_balance_cents": 100000,
+          "owner_label": "Synthetic owner 2",
+          "updated_at": "2026-10-24 01:42:38.124691+00:00"
+        },
+        {
+          "account_id": 3,
+          "balance_cents": 100000,
+          "created_at": "2026-10-24 01:42:37.955808+00:00",
+          "initial_balance_cents": 100000,
+          "owner_label": "Synthetic owner 3",
+          "updated_at": "2026-10-24 01:42:37.955808+00:00"
+        },
+        {
+          "account_id": 4,
+          "balance_cents": 100000,
+          "created_at": "2026-10-24 01:42:37.955808+00:00",
+          "initial_balance_cents": 100000,
+          "owner_label": "Synthetic owner 4",
+          "updated_at": "2026-10-24 01:42:37.955808+00:00"
+        },
+        {
+          "account_id": 5,
+          "balance_cents": 100000,
+          "created_at": "2026-10-24 01:42:37.955808+00:00",
+          "initial_balance_cents": 100000,
+          "owner_label": "Synthetic owner 5",
+          "updated_at": "2026-10-24 01:42:37.955808+00:00"
+        },
+        {
+          "account_id": 6,
+          "balance_cents": 100000,
+          "created_at": "2026-10-24 01:42:37.955808+00:00",
+          "initial_balance_cents": 100000,
+          "owner_label": "Synthetic owner 6",
+          "updated_at": "2026-10-24 01:42:37.955808+00:00"
+        },
+        {
+          "account_id": 7,
+          "balance_cents": 100000,
+          "created_at": "2026-10-24 01:42:37.955808+00:00",
+          "initial_balance_cents": 100000,
+          "owner_label": "Synthetic owner 7",
+          "updated_at": "2026-10-24 01:42:37.955808+00:00"
+        },
+        {
+          "account_id": 8,
+          "balance_cents": 100000,
+          "created_at": "2026-10-24 01:42:37.955808+00:00",
+          "initial_balance_cents": 100000,
+          "owner_label": "Synthetic owner 8",
+          "updated_at": "2026-10-24 01:42:37.955808+00:00"
+        },
+        {
+          "account_id": 9,
+          "balance_cents": 100000,
+          "created_at": "2026-10-24 01:42:37.955808+00:00",
+          "initial_balance_cents": 100000,
+          "owner_label": "Synthetic owner 9",
+          "updated_at": "2026-10-24 01:42:37.955808+00:00"
+        },
+        {
+          "account_id": 10,
+          "balance_cents": 100000,
+          "created_at": "2026-10-24 01:42:37.955808+00:00",
+          "initial_balance_cents": 100000,
+          "owner_label": "Synthetic owner 10",
+          "updated_at": "2026-10-24 01:42:37.955808+00:00"
+        }
+      ],
+      "ledger_entries": [
+        {
+          "account_id": 1,
+          "delta_cents": -12345,
+          "transfer_id": "11111111-1111-4111-8111-111111111111"
+        },
+        {
+          "account_id": 2,
+          "delta_cents": 12345,
+          "transfer_id": "11111111-1111-4111-8111-111111111111"
+        }
+      ],
+      "transfers": [
+        {
+          "amount_cents": 12345,
+          "confirmed_at": "2026-10-24 01:42:38.121160+00:00",
+          "from_account": 1,
+          "state": "confirmed",
+          "to_account": 2,
+          "transfer_id": "11111111-1111-4111-8111-111111111111"
+        }
+      ]
+    },
+    "dbresilience_test": {
+      "accounts": [
+        {
+          "account_id": 1,
+          "balance_cents": 95679,
+          "created_at": "2026-10-24 02:43:04.517271+00:00",
+          "initial_balance_cents": 100000,
+          "owner_label": "Synthetic owner 1",
+          "updated_at": "2026-10-24 02:43:04.741268+00:00"
+        },
+        {
+          "account_id": 2,
+          "balance_cents": 104321,
+          "created_at": "2026-10-24 02:43:04.517271+00:00",
+          "initial_balance_cents": 100000,
+          "owner_label": "Synthetic owner 2",
+          "updated_at": "2026-10-24 02:43:04.741417+00:00"
+        },
+        {
+          "account_id": 3,
+          "balance_cents": 100000,
+          "created_at": "2026-10-24 02:43:04.517271+00:00",
+          "initial_balance_cents": 100000,
+          "owner_label": "Synthetic owner 3",
+          "updated_at": "2026-10-24 02:43:04.517271+00:00"
+        },
+        {
+          "account_id": 4,
+          "balance_cents": 100000,
+          "created_at": "2026-10-24 02:43:04.517271+00:00",
+          "initial_balance_cents": 100000,
+          "owner_label": "Synthetic owner 4",
+          "updated_at": "2026-10-24 02:43:04.517271+00:00"
+        },
+        {
+          "account_id": 5,
+          "balance_cents": 100000,
+          "created_at": "2026-10-24 02:43:04.517271+00:00",
+          "initial_balance_cents": 100000,
+          "owner_label": "Synthetic owner 5",
+          "updated_at": "2026-10-24 02:43:04.517271+00:00"
+        },
+        {
+          "account_id": 6,
+          "balance_cents": 100000,
+          "created_at": "2026-10-24 02:43:04.517271+00:00",
+          "initial_balance_cents": 100000,
+          "owner_label": "Synthetic owner 6",
+          "updated_at": "2026-10-24 02:43:04.517271+00:00"
+        },
+        {
+          "account_id": 7,
+          "balance_cents": 100000,
+          "created_at": "2026-10-24 02:43:04.517271+00:00",
+          "initial_balance_cents": 100000,
+          "owner_label": "Synthetic owner 7",
+          "updated_at": "2026-10-24 02:43:04.517271+00:00"
+        },
+        {
+          "account_id": 8,
+          "balance_cents": 100000,
+          "created_at": "2026-10-24 02:43:04.517271+00:00",
+          "initial_balance_cents": 100000,
+          "owner_label": "Synthetic owner 8",
+          "updated_at": "2026-10-24 02:43:04.517271+00:00"
+        },
+        {
+          "account_id": 9,
+          "balance_cents": 100000,
+          "created_at": "2026-10-24 02:43:04.517271+00:00",
+          "initial_balance_cents": 100000,
+          "owner_label": "Synthetic owner 9",
+          "updated_at": "2026-10-24 02:43:04.517271+00:00"
+        },
+        {
+          "account_id": 10,
+          "balance_cents": 100000,
+          "created_at": "2026-10-24 02:43:04.517271+00:00",
+          "initial_balance_cents": 100000,
+          "owner_label": "Synthetic owner 10",
+          "updated_at": "2026-10-24 02:43:04.517271+00:00"
+        }
+      ],
+      "ledger_entries": [
+        {
+          "account_id": 1,
+          "delta_cents": -4321,
+          "transfer_id": "10000000-0000-0000-0000-000000000001"
+        },
+        {
+          "account_id": 2,
+          "delta_cents": 4321,
+          "transfer_id": "10000000-0000-0000-0000-000000000001"
+        }
+      ],
+      "transfers": [
+        {
+          "amount_cents": 4321,
+          "confirmed_at": "2026-10-24 02:43:04.736143+00:00",
+          "from_account": 1,
+          "state": "confirmed",
+          "to_account": 2,
+          "transfer_id": "10000000-0000-0000-0000-000000000001"
+        }
+      ]
+    }
+  }
+}

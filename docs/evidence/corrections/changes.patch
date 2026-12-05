@@ -1,0 +1,1047 @@
+--- before/README.md
++++ after/README.md
+@@ -7,7 +7,9 @@
+ 
+ ## Prerequisites
+ 
+-Arch Linux, Bash, Python 3.12+, Docker Engine and the `docker compose` plugin interface.
++Arch Linux, Bash, Docker Engine and the `docker compose` plugin interface.
++The specification and package metadata target Python 3.12+; the reproducible setup below
++requires **CPython 3.14 on Linux x86_64**, the runtime actually validated here.
+ The measured host uses Python 3.14.8, Docker 29.9.2 and Compose 5.6.1. The hash lock
+ targets **Linux x86_64 / CPython 3.14**; other Python versions are not tested.
+ Allow approximately 1 GiB of disk for the image/environment and 512 MiB for PostgreSQL,
+@@ -20,7 +22,7 @@
+ ## Local setup (Bash, from this directory)
+ 
+ ```bash
+-python -m venv .venv
++python3.14 -m venv .venv
+ .venv/bin/python -m pip install --only-binary=:all: --require-hashes -r requirements.lock
+ .venv/bin/python -m pip install --no-deps --no-build-isolation -e .
+ python scripts/setup_env.py
+@@ -39,6 +41,13 @@
+ Schema initialization runs only against an empty named volume. Changing `.env`
+ passwords alone does not rotate credentials in an existing cluster.
+ Never delete a volume to repair initialization; inspect the failure first.
++The healthcheck probes TCP `127.0.0.1:5432` inside the container. Each application connection
++also authenticates and checks the lab marker; a healthy port alone is not schema readiness.
++
++`requirements.lock` is not a portable Python 3.12/3.13 lock: its psycopg binary wheel is
++CPython 3.14-specific, and Python 3.12 additionally needs psycopg's conditional
++`typing-extensions` dependency. Those runtimes are unverified, not claimed compatible by
++the measured results. No dependency upgrades are required for the corrective changes.
+ 
+ ## CLI examples
+ 
+@@ -66,6 +75,9 @@
+ `not_observed` is an observation, not proof of rollback: an earlier transaction may still
+ be running. Retry **the same UUID and parameters** to serialize with it and reconcile.
+ Never issue a replacement UUID to compensate for an uncertain result.
++SQLSTATE `40003`, `08007`, connection loss, and Ctrl-C during COMMIT produce exit code `3`
++with the original `transfer_id`. Ctrl-C before COMMIT requests rollback and propagates the
++interrupt. The application never automatically retries an uncertain transfer.
+ 
+ ## Tests and safe shutdown
+ 
+@@ -85,6 +97,9 @@
+ `dbresilience_test`. Restart tests briefly interrupt both lab databases because they
+ share the same PostgreSQL process. Without the explicit flags, integration/restart tests
+ are skipped and are not counted as passes. Run one integration suite at a time.
++An opted-out restart test is skipped before requesting any database fixture. Other selected
++integration tests still reset their test data; omitting restart does not make the entire suite
++read-only. Review and authorize those effects before execution.
+ 
+ Stopping uses an unlimited graceful timeout to avoid forced termination. It retains
+ `dbresilience_lab_pgdata`, mounted at `/var/lib/postgresql`; actual PGDATA is
+@@ -99,3 +114,5 @@
+ [transaction model](docs/transaction-model.md), [engineering log](docs/engineering-log.md)
+ and [limitations](docs/limitations.md). No API server, custom WAL, crash experiments,
+ backups, replication or portfolio infrastructure is included.
++See the [Phase 1 corrective report](docs/phase1-corrective-report.md) for the audit fixes,
++new execution evidence, and remaining Python/Git limitations.
+--- before/compose.yaml
++++ after/compose.yaml
+@@ -16,7 +16,7 @@
+       - ./infra/postgres/001-bootstrap.sh:/docker-entrypoint-initdb.d/001-bootstrap.sh:ro
+       - ./sql:/opt/dbresilience/sql:ro
+     healthcheck:
+-      test: [CMD-SHELL, "pg_isready -U dbresilience_admin -d dbresilience"]
++      test: [CMD-SHELL, "pg_isready -h 127.0.0.1 -p 5432 -U dbresilience_admin -d dbresilience"]
+       interval: 2s
+       timeout: 3s
+       retries: 30
+--- before/docs/engineering-log.md
++++ after/docs/engineering-log.md
+@@ -50,3 +50,39 @@
+     checks, filesystem secret scan and unchanged master-spec verification. Left the lab
+     healthy with its volume retained. Phase 1 implementation/testing is complete; Git
+     index/diff verification is incomplete, and external advisor/user acceptance is pending.
++
++## 2026-10-24 UTC — Independent audit corrections (Phase 1 only)
++
++1. Re-read the complete master specification; retained its original hash. Confirmed the
++   invalid Git directory and took a local filesystem baseline without initializing Git.
++2. Kept READ COMMITTED, UUID advisory locking and ordered account locks unchanged.
++   Replaced broad class-40 COMMIT classification with known aborts (class 23, 40001,
++   40P01); all other driver failures remain uncertain, including 40003 and 08007.
++3. Restricted interrupt handling to KeyboardInterrupt during the COMMIT attempt. Added
++   original UUID to uncertain CLI output, preserved pre-COMMIT interrupt propagation and
++   SystemExit behavior. Added a clearly labeled in-memory ACK-loss/replay regression.
++4. Moved restart opt-out to a skip marker before fixtures and added a subprocess regression
++   that forbids database fixture setup. Strengthened fixture checks for actual role/endpoint.
++5. Changed healthcheck to loopback TCP port 5432. Added observed-blocker concurrency cases
++   and independent temporary-table integrity states; removed persistent ledger corruption.
++6. Initial new unit suite passed 63 cases; Ruff passed. The first read-only runtime preflight
++   failed on sandbox Docker access. An approved external-sandbox retry verified both DBs,
++   roles, volume and current snapshots. This was an environment failure, not a test pass.
++7. Inspected installed dependency metadata: only Python 3.14 is available; psycopg requires
++   typing-extensions below 3.13. Kept pinned versions, clarified the lock's scope and selected
++   python3.14 in the quickstart. Offline hash-locked dry-run and pip check passed; no packages
++   were installed or upgraded. Pip's unavailable external cache warning required no change.
++8. User explicitly authorized test-table resets and graceful container replacement/restart.
++   Before applying them, the opted-out restart test was skipped with both database snapshots
++   and container unchanged. Applied the TCP healthcheck by graceful stop/Compose recreation
++   using the same existing volume; both database snapshots and cluster identity survived.
++9. Final unit suite passed 63 cases in 0.71s. Complete integration passed 42 cases in 18.72s,
++   including five observed-contention cases, independent integrity violations and normal
++   stop/start. Zero failures/skips in the complete suites; the separate opt-out check had
++   one intentional skip and is not counted as a pass.
++10. Final read-only verification showed application data unchanged, both integrity reports
++    healthy, loopback-only publication, TCP healthcheck active and durable defaults on.
++    Test rows were replaced only as authorized. No database/volume was recreated or deleted.
++11. Preserved original evidence and added corrective command/output artifacts, filesystem
++    diff and report. PROJECT_SPEC.md remains unchanged. Git initialization/first commit still
++    need separate approval; Python 3.12/3.13 validation remains partial. No later phase work.
+--- before/docs/limitations.md
++++ after/docs/limitations.md
+@@ -7,10 +7,15 @@
+   storage corruption, host failure and real COMMIT-network interruption are not tested.
+ - COMMIT ambiguity is unit tested with driver doubles. Real interruption belongs outside
+   this phase; unknown outcomes must be reconciled using the same UUID and payload.
++  The lost-ACK/replay regression simulates a stored record in memory; it is not evidence
++  that a real PostgreSQL COMMIT occurred during a network interruption.
+ - The lock covers Linux x86_64/CPython 3.14 wheels. Package metadata allows Python 3.12+;
+   Python 3.12/3.13 and other platforms have not been executed or hash-locked here.
++  Python 3.12 also needs the unpinned conditional typing-extensions dependency. The
++  quickstart explicitly selects Python 3.14; broader reproducibility remains partial.
+ - Integrity scans all lab accounts/transfers/ledger; this is not a large-scale workload
+-  benchmark. Concurrency evidence covers bounded eight-thread tests, not arbitrary load.
++  benchmark. Concurrency tests combine bounded eight-thread workloads and two-requester
++  scenarios that observe actual advisory/account contention, not arbitrary load.
+ - Cross-row ledger completeness is enforced by application protocol and detected by audit,
+   not by deferred SQL triggers. A compromised app credential can bypass Python DML rules.
+ - The private config contains bootstrap credentials on the trusted developer host.
+@@ -18,6 +23,8 @@
+   PostgreSQL traffic is local, without a configured TLS/certificate deployment.
+ - The bridge permits egress and host access; it is not an egress-isolated network.
+ - The healthcheck alone does not prove schema or application-password correctness.
++  TCP probing excludes the socket-only bootstrap server. Bootstrap from a new volume
++  is not repeated during corrections; existing volumes are preserved.
+ - Seeding is fixed to ten accounts and does not reset balances or historical transfers.
+   There are no deposit/withdrawal operations or production schema migration framework.
+ - Integration tests require exclusive access to dbresilience_test and briefly affect both
+--- before/docs/phase1-corrective-report.md
++++ after/docs/phase1-corrective-report.md
+@@ -0,0 +1,174 @@
++# Phase 1 corrective audit report
++
++Executed 2026-10-24 UTC (2026-10-23 America/Mexico_City). Only Phase 1 was authorized.
++The architecture, READ COMMITTED transaction boundary, UUID advisory locks, account lock
++order, data schema, image pin and existing volume were preserved.
++
++## Findings and disposition
++
++### H-01 — FIXED: uncertain COMMIT classification
++
++- Problem/root cause: the old handler treated every SQLSTATE in class 40 as a known
++  rollback, including 40003 (statement completion unknown).
++- Files: `src/dbresilience/transfers.py`, `tests/unit/test_errors.py`.
++- Correction: only class-23 integrity violations, 40001 and 40P01 establish aborts;
++  other driver errors remain uncertain. 40003, 08007, missing SQLSTATE and unknown
++  class-40 values return CommitUnknown. There is no automatic retry or replacement UUID.
++- Tests: explicit known-abort and unknown-state cases, one COMMIT attempt, no subsequent
++  rollback for uncertainty, original UUID inspection and same-payload replay without writes.
++- Evidence: corrective unit output, including named 40003/08007/40001/40P01 cases.
++- Limit: driver doubles simulate errors and a stored record; no real network-interrupted
++  PostgreSQL COMMIT is claimed.
++
++### M-03 — FIXED: interrupt during COMMIT
++
++- Problem/root cause: KeyboardInterrupt bypassed the psycopg.Error-only COMMIT handler.
++- Files: `src/dbresilience/transfers.py`, `src/dbresilience/cli.py`,
++  `tests/unit/test_errors.py`.
++- Correction: catch KeyboardInterrupt only within the COMMIT attempt and communicate
++  uncertainty with the original transfer_id and identical-payload reconciliation guidance.
++- Tests: CLI exit 3 and UUID, pre-COMMIT rollback/propagation, SystemExit propagation,
++  and no claimed success or rollback during uncertain COMMIT.
++- Evidence: all corresponding corrective unit cases passed.
++- Limit: a process that exits entirely cannot emit the normal CLI response; the caller
++  must retain its UUID. No real signal/network experiment was performed.
++
++### M-01 — FIXED: skipped restart fixture effects
++
++- Problem/root cause: the skip occurred inside the test body, after the reset fixture.
++- Files: `tests/integration/test_z_restart.py`, `tests/integration/conftest.py`,
++  `tests/unit/test_restart_skip.py`.
++- Correction: module skipif before fixture setup; actual database, role and endpoint
++  checks before test resets, with explicit exceptions instead of a removable assertion.
++- Tests: subprocess guard rejects any database fixture request; selected real restart
++  test with DBR_RESTART=0 leaves both complete snapshots and container ID unchanged.
++- Evidence: unit regression passed; `skipped-restart.txt` records 1 skipped, not 1 passed.
++- Limit: other integration cases intentionally reset their isolated synthetic test tables.
++
++### M-02 — FIXED: TCP healthcheck
++
++- Problem/root cause: socket probing could accept the initialization-only temporary server.
++- File: `compose.yaml`.
++- Correction: `pg_isready -h 127.0.0.1 -p 5432`; existing loopback publication and volume
++  unchanged. Application connections already authenticate and check the lab marker.
++- Verification: rendered configuration, live container healthcheck, direct TCP readiness,
++  restricted application connectivity and complete integration/restart passed.
++- Evidence: `healthcheck-application.txt`, `runtime-after.json`.
++- Operational effect: explicitly authorized graceful stop and container replacement;
++  existing cluster/volume reused, both pre-change snapshots unchanged afterward.
++- Limit: no new-volume bootstrap was performed. A healthy port alone is not schema readiness.
++
++### M-04 — FIXED: demonstrated transaction contention
++
++- Problem/root cause: a barrier before connection establishment did not prove lock overlap.
++- Files: `tests/integration/test_contention.py`, `tests/integration/test_transactions.py`.
++- Correction/tests: hold the first application transaction after its balance, transfer and
++  ledger writes. Observe the second PID blocked by that exact first PID. Same-UUID scenarios
++  additionally require a pending advisory lock. Release only after observing the blocker.
++- Cases: identical UUID replay; first requester rolls back and waiter commits; conflicting
++  payload; opposite directions with different UUIDs; insufficient combined funds.
++- Assertions: exact complete account balances, UUID/payload set, exactly two signed ledger
++  entries per committed transfer, nonnegative balances and total 1000000 cents. Opposing
++  eight-thread workload also checks all eight UUIDs and sixteen exact ledger entries.
++- Evidence: all five CONTENTION cases passed against PostgreSQL, plus the existing TX-05
++  workload and row-lock observation tests. No sleep establishes correctness.
++- Limit: bounded two-requester interleavings and eight-thread workloads, not arbitrary load.
++
++### L-01 — PARTIAL: runtime reproducibility
++
++- Problem/root cause: metadata permits Python 3.12+, but hashes include only the CPython
++  3.14 binary wheel and omit psycopg's conditional typing-extensions dependency below 3.13.
++- Files: `README.md`, `pyproject.toml`, `requirements.lock`, `docs/limitations.md`.
++- Correction: quickstart explicitly selects python3.14; package specification floor remains
++  >=3.12. Lock limitations and missing conditional dependency are explicit. No upgrades.
++- Evidence: installed metadata inspected; only `/usr/bin/python3.14` available; pip check
++  and offline `--require-hashes --dry-run` resolution passed on CPython 3.14.8.
++- Remaining: Python 3.12/3.13 hash locks, installations and execution NOT RUN. This report
++  does not claim broader compatibility or a fresh installation from the dry-run.
++
++## Integrity regressions and persistence
++
++`tests/integration/test_integrity.py` runs actual verification SQL against session-local
++temporary tables in the verified test DB. Independent missing debit/credit, wrong amount,
++swapped accounts, conserved-total balance tampering and negative balance are detected.
++Valid and near-BIGINT states are accepted, including a total larger than BIGINT_MAX.
++These states do not corrupt persistent data. A real CHECK rejection and a successful
++transfer ending at source zero/destination BIGINT_MAX are tested separately.
++
++Both final databases have 10 accounts, 1 transfer, 2 ledger entries, total/initial total
++1000000, zero negative accounts, zero unreconciled accounts and zero unbalanced transfers.
++The application snapshot is unchanged throughout corrective work:
++`81d729ddec247caf0ccb7437a2b73c7738042eee5ebdcb3b8d7ffdf5a2a1007e`.
++The authorized test restart preserved the complete test snapshot:
++`b7d3cbb7bad12c60ebc814a6a00356628dc4ed3d9c4f7e7de2f256d47fe8accf`.
++Cluster identifier: `7700042295218901035`; volume: `dbresilience_lab_pgdata`.
++
++## Executed validation and evidence
++
++| Check | Actual result |
++| --- | --- |
++| Full unit suite | 63 passed in 0.71s; 0 failed, 0 skipped |
++| Full integration suite | 42 passed in 18.72s; 0 failed, 0 skipped |
++| Separate opted-out restart | 1 skipped in 0.05s; both DB snapshots/container unchanged |
++| TX-01 through TX-05 | Passed, included in integration total |
++| Ruff check / format check | Passed / 19 files already formatted |
++| Shell syntax | Exit 0 |
++| pip check / hash-locked offline dry-run | Passed; no installation performed |
++| Runtime identity and integrity | Verified; application unchanged; both integrity reports OK |
++| First sandbox preflight | Failed closed on Docker access; approved retry succeeded |
++| Git status / diff | Unavailable: empty invalid .git; not treated as passes |
++
++The new regression cases are included in the totals above, not counted twice. Unknown
++COMMIT unit simulations are not PostgreSQL integration successes.
++
++Exact argument arrays, UTC timestamps, exit codes and complete output filenames:
++[commands.jsonl](evidence/corrections/commands.jsonl). Readable commands and local probe
++sources: [verification-commands.md](evidence/corrections/verification-commands.md).
++Full [unit output](evidence/corrections/unit-final.txt),
++[integration output](evidence/corrections/integration-final.txt),
++[skip verification](evidence/corrections/skipped-restart.txt),
++[healthcheck application](evidence/corrections/healthcheck-application.txt), and
++[final runtime](evidence/corrections/runtime-after.json) are preserved separately from
++the original implementation evidence.
++
++## Environment, security and scope
++
++Arch Linux; kernel 7.2.11-arch1-1 x86_64; CPython 3.14.8; psycopg 3.3.6;
++pytest 9.1.1; Ruff 0.17.2; Docker 29.9.2; Compose plugin 5.6.1; Git 2.56.0.
++PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2), image
++`postgres:18.6-bookworm@sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc`.
++PGDATA `/var/lib/postgresql/18/docker`; mount `/var/lib/postgresql`.
++
++Container `dd402dfe6fce5d8e43662d8a93dededf6ba5d9ac5bc7587a7ddf3bceede56b87`
++is healthy, publishes only 127.0.0.1:55432 and retains the existing named volume.
++fsync, synchronous_commit and full_page_writes are on. Application role has no administrative
++flags. Credentials were not changed, printed or installed elsewhere. The final exact-secret
++scan and private-file permissions are recorded in `evidence/corrections/security-final.txt`.
++
++The source changes add no Phase 2+ functionality, crash injection, custom WAL, backup,
++replication, API, portfolio or deployment. PROJECT_SPEC.md retains SHA-256
++`11b024e9b824ec168018505ac9b342bcda2475814c5e978034e8bf3bceaeb615`.
++
++## Changed files and Git
++
++The complete non-evidence change list and a filesystem patch against the baseline taken
++before corrections are in [changes.txt](evidence/corrections/changes.txt) and
++[changes.patch](evidence/corrections/changes.patch). They are not a Git index/history diff.
++New evidence is confined to `docs/evidence/corrections/`. Original measurements are retained;
++their old manifest describes the original state, not the corrected source tree.
++
++`.git` remains empty and invalid. No initialization, deletion, staging, commit, remote or
++push occurred. After separate authorization, `git init -b main .` is the smallest local
++initialization; inspect status and ignore rules before selecting files. A first commit
++requires separate authorization. Git index/history secret checks remain unavailable.
++
++Suggested commit message (NOT EXECUTED):
++`fix: harden phase 1 commit outcomes and deterministic regression tests`
++
++## Acceptance assessment
++
++H-01 and M-01 through M-04 are fixed and verified at their stated levels. Phase 1 functional
++acceptance passes on the measured runtime, with remaining observations: broader Python
++reproducibility is partial and Git validation cannot be completed without initialization
++approval. No fresh-volume bootstrap, real ambiguous-network COMMIT, other Python runtime,
++host power failure or later-phase experiment is claimed. Stop at Phase 1 for external review.
+--- before/docs/phase1-report.md
++++ after/docs/phase1-report.md
+@@ -1,3 +1,5 @@
++> Historical initial implementation report. For corrected behavior and new evidence, see [Phase 1 corrective report](phase1-corrective-report.md).
++
+ # Phase 1 completion evidence
+ 
+ Implementation date: 2026-10-23 America/Mexico_City / 2026-10-24 UTC.
+--- before/docs/security-and-safety.md
++++ after/docs/security-and-safety.md
+@@ -43,8 +43,21 @@
+ checks project, phase, per-installation private token and actual database name. Resets are
+ restricted to `dbresilience_test`; marker and schema ownership are not reset. Guards prevent
+ accidental targeting, not attacks by someone who controls Docker or the admin password.
++The fixture also verifies the connection's actual database, user, numeric host address and
++port before yielding the test configuration. Admin reset checks verify the actual test
++database and admin role again. The restart skip marker is evaluated before all database
++fixtures; selecting only an opted-out restart test does not reset either database.
++
++Corrective integrity violations exist only in session-local temporary tables and disappear
++when their connection closes. Persistent schema constraints are never removed for testing.
++Integration still resets the exclusive synthetic test tables and requires authorization for
++their replacement; normal restart temporarily interrupts both databases.
+ 
+ The normal restart uses `stop --timeout -1` and a healthchecked startup. No volume is removed.
++The healthcheck uses TCP 127.0.0.1:5432 inside the container, excluding the socket-only
++initialization server. Application connections authenticate and verify the private marker
++separately. Applying a changed healthcheck to an existing container requires an authorized
++graceful stop and Compose recreation with the existing named volume, not a fresh database.
+ There is no forced shutdown, crash injection, custom WAL, backup or replication code.
+ The one network correction used project-scoped Compose down without the volume flag and
+ preserved the cluster's volume. Other stopped containers and the unrelated Oracle volume
+@@ -67,3 +80,8 @@
+ Git diff could be completed. `.gitignore` rules and filesystem secret scans are verified;
+ no Git history is claimed to have been audited. No repository was initialized and no
+ commit, remote, push, pull request, deployment or publication was created.
++
++The supplied `.git` directory is empty. Safe initialization, only after separate approval:
++`git init -b main .`, then inspect `git status --short --untracked-files=all` and
++`git check-ignore -v .env .venv/ .local/`. Do not delete `.git`, stage everything blindly,
++create a remote or commit as part of initialization. The first commit needs its own approval.
+--- before/docs/testing.md
++++ after/docs/testing.md
+@@ -18,7 +18,14 @@
+ uses bootstrap administration to truncate only accounts/transfers/ledger in that database.
+ One suite at a time is supported. The application database is never reset by these tests.
+ 
+-Eight-thread concurrency scenarios use a barrier with a timeout, not timing sleeps.
++Eight-thread workload scenarios use a barrier with a timeout, not timing sleeps. The barrier
++alone does not prove contention. The corrective `test_contention.py` cases hold the first
++application transaction after all writes and observe the second PID blocked by the first
++using `pg_blocking_pids`. Same-UUID cases additionally require an ungranted advisory lock.
++Only then is the first transaction released to commit or deliberately roll back before COMMIT.
++Cases cover replay, conflicting UUID payloads, rollback followed by a waiting requester,
++opposing transfers and insufficient combined funds. Independent expected balances, complete
++UUID sets and exact signed ledger legs are asserted, in addition to the integrity report.
+ An additional deterministic lock test holds an account row, observes the worker's actual
+ PostgreSQL `Lock` wait through `pg_stat_activity`, releases the lock, and verifies completion.
+ Its deadline bounds a failed wait; elapsed time is not the correctness condition.
+@@ -27,7 +34,21 @@
+ insertion/COMMIT. This is an application rollback test, not a server crash experiment.
+ Ambiguous COMMIT tests use driver doubles; no actual connection interruption or Phase 2
+ experiment was performed. Explicit server rollback errors and connection-loss errors are
+-classified separately in unit tests.
++classified separately in unit tests. `40003`, `08007`, missing SQLSTATE and Ctrl-C during
++COMMIT return uncertainty with the original UUID. The lost-ACK/replay case models storage
++in memory; it does not claim a real PostgreSQL commit. Pre-COMMIT interrupts propagate after
++rollback; `SystemExit` is not swallowed by the COMMIT handler.
++
++The restart opt-out is a collection-time `skipif`, before any database fixture. A subprocess
++unit regression installs a guard that fails if either `lab_config` or `db` is requested.
++The corrective execution also selects the real skipped restart test and compares both
++database snapshots and the container before/after. This skip is not counted as a pass.
++
++Integrity regressions use session-local temporary tables in the verified test database.
++They independently model missing debit/credit, wrong amount, swapped accounts, conserved-total
++balance tampering, negative balance and BIGINT boundaries. No persistent constraint is removed
++and no persistent ledger is corrupted. A real-schema negative write is separately rejected
++by its CHECK; the near-BIGINT successful transfer drains the source exactly to zero.
+ 
+ | Scenario | Assertions |
+ | --- | --- |
+@@ -42,14 +63,46 @@
+ | Seed | Repeated calls preserve all existing rows, timestamps and completed transfers |
+ | Overflow | Destination at BIGINT maximum rejects a one-cent credit without any changes |
+ | Permissions | Nine disallowed operations fail as restricted application role |
+-| Integrity negative test | Altered balance/ledger is detected, not falsely marked healthy |
++| Integrity regressions | Independent temporary synthetic violations; real CHECK rejection |
+ | Restart | Graceful stop/start; exact snapshots, same container/volume/cluster ID |
+ 
+-Final executed suites: **53 unit tests passed in 0.16s** and **28 integration tests
++Original implementation suites (historical): **53 unit tests passed in 0.16s** and **28 integration tests
+ passed in 11.92s**, with zero failed/skipped tests in these final runs.
+ Full output: [unit-final.txt](evidence/unit-final.txt) and
+ [integration-final.txt](evidence/integration-final.txt). Timings are observations of
+ these specific runs, not performance claims. TX-01 through TX-05 all passed.
++
++## Corrective audit execution — 2026-10-24 UTC
++
++The corrected suites ran locally on CPython 3.14.8 / PostgreSQL 18.6:
++
++- Unit: **63 passed in 0.71s**, zero failed/skipped.
++- Integration: **42 passed in 18.72s**, zero failed/skipped, including normal restart.
++- Separate opt-out verification: **1 skipped in 0.05s**, with unchanged application/test
++  snapshots and container ID. This is deliberate skip evidence, not a passed integration case.
++- Ruff check passed; format check reported 19 files already formatted; shell syntax passed.
++- `pip check` and offline hash-locked CPython 3.14 resolution (`--dry-run`) passed. This
++  did not install packages and does not validate Python 3.12/3.13 or a fresh installation.
++
++New cases are included in the suite counts, not added again: five forced-contention scenarios,
++eight session-local integrity states, real negative CHECK rejection and exact BIGINT transfer;
++unit coverage adds unknown SQLSTATEs, interrupt boundaries, simulated ACK loss/replay and skip
++ordering. The former persistent-corruption test was replaced with independent temporary states.
++
++Full current output and exact command argv/exit codes are in
++[corrective evidence](evidence/corrections/commands.jsonl),
++[unit output](evidence/corrections/unit-final.txt), and
++[integration output](evidence/corrections/integration-final.txt).
++The authorized restart preserved complete snapshots with hash
++`b7d3cbb7bad12c60ebc814a6a00356628dc4ed3d9c4f7e7de2f256d47fe8accf`.
++The application snapshot stayed
++`81d729ddec247caf0ccb7437a2b73c7738042eee5ebdcb3b8d7ffdf5a2a1007e`
++throughout the corrective work; cluster identifier remained `7700042295218901035`.
++
++The initial corrective preflight was blocked by sandbox Docker access and failed closed
++before mutations. The approved read-only retry succeeded. No failing test run was omitted.
++
++## Original execution history
+ 
+ The restart snapshot SHA-256 was
+ `6413056e59cf3d470bdca6818685124dec9d68459982e1bb24d3da37ec23267e`;
+--- before/docs/transaction-model.md
++++ after/docs/transaction-model.md
+@@ -32,9 +32,18 @@
+ 
+ Exceptions before COMMIT request ROLLBACK and close the connection; no code sends COMMIT
+ from a connection context manager on this path. A network failure during COMMIT is
+-`CommitUnknown`. Explicit server integrity/transaction-rollback errors are rejected commits,
+-not unknown outcomes. Other connection failures during COMMIT remain conservative/unknown.
++`CommitUnknown`. Server integrity errors (class 23), `40001` (serialization failure), and
++`40P01` (deadlock) establish an aborted transaction and are reported as `RolledBack`.
++The rest are classified conservatively as unknown: class 40 is not a blanket rollback
++rule, because `40003` means statement completion unknown. `08007` means transaction
++resolution unknown. Unrecognized COMMIT errors also retain uncertainty.
+ This follows the [psycopg transaction model](https://www.psycopg.org/psycopg3/docs/basic/transactions.html).
++
++`KeyboardInterrupt` before COMMIT requests rollback and propagates unchanged. During the
++COMMIT call it becomes `CommitUnknown`, with the original UUID and same-payload reconciliation
++instructions. The CLI emits `outcome=unknown`, `transfer_id`, and exit code 3. This narrow
++handler does not swallow `SystemExit` or unrelated process-control exceptions. A process
++exit during COMMIT still requires external reconciliation; no success or rollback is claimed.
+ 
+ Reconciliation uses the same UUID and identical source/destination/amount. A visible matching
+ record proves completion. Absence in a query does not prove an earlier request has finished.
+@@ -60,7 +69,10 @@
+ of BIGINT uses NUMERIC, avoiding aggregation overflow; Python emits exact integer totals.
+ It verifies both matching ledger accounts/signs/amounts, not merely a zero aggregate sum.
+ Each account must equal its initial balance plus all ledger deltas. Broken balances and
+-ledger legs are deliberately introduced by a guarded test admin to prove detection.
++ledger legs are modeled independently in session-local temporary tables by a guarded test
++admin. The actual verification queries run against these tables; closing the session removes
++them. Persistent lab rows are not corrupted. A separate test proves the persistent schema's
++negative-balance CHECK rejects a write without changing the stored snapshot.
+ 
+ Cross-row ledger reconciliation is an application invariant and an automated audit, not
+ a deferred SQL constraint. A client with the application password can bypass Python and
+--- before/pyproject.toml
++++ after/pyproject.toml
+@@ -6,6 +6,7 @@
+ name = "dbresilience"
+ version = "0.1.0"
+ description = "Synthetic PostgreSQL transaction reliability lab, Phase 1"
++# Specification floor; the validated hash lock currently targets CPython 3.14 only.
+ requires-python = ">=3.12"
+ dependencies = ["psycopg[binary]==3.3.6"]
+ 
+--- before/requirements.lock
++++ after/requirements.lock
+@@ -1,4 +1,6 @@
+ # Linux CPython 3.14 lock, generated from inspected PyPI wheels.
++# Not a Python 3.12/3.13 lock: cp312/cp313 binary hashes and the <3.13
++# typing-extensions dependency are not included or validated. See README.md.
+ iniconfig==2.3.1 --hash=sha256:9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7
+ packaging==26.3 --hash=sha256:d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c
+ pluggy==1.7.0 --hash=sha256:7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec
+--- before/src/dbresilience/cli.py
++++ after/src/dbresilience/cli.py
+@@ -53,7 +53,12 @@
+         print(json.dumps({"outcome": "rejected", "message": str(exc)}), file=sys.stderr)
+         return 2
+     except CommitUnknown as exc:
+-        print(json.dumps({"outcome": "unknown", "message": str(exc)}), file=sys.stderr)
++        print(
++            json.dumps(
++                {"outcome": "unknown", "transfer_id": str(args.transfer_id), "message": str(exc)}
++            ),
++            file=sys.stderr,
++        )
+         return 3
+     except RolledBack as exc:
+         print(json.dumps({"outcome": "rolled_back", "message": str(exc)}), file=sys.stderr)
+--- before/src/dbresilience/transfers.py
++++ after/src/dbresilience/transfers.py
+@@ -100,12 +100,16 @@
+             raise RolledBack("Aborted before COMMIT; no transfer committed.") from None
+         try:
+             conn.execute("COMMIT")
+-        except psycopg.Error as exc:
+-            if isinstance(exc, (psycopg.OperationalError, psycopg.InterfaceError)) and (
+-                not exc.sqlstate or exc.sqlstate[:2] not in {"23", "40"}
+-            ):
++        except (psycopg.Error, KeyboardInterrupt) as exc:
++            # Class 40 also contains 40003 (unknown); only known aborts are definitive.
++            state = getattr(exc, "sqlstate", None)
++            confirmed_abort = state is not None and (
++                state.startswith("23") or state in {"40001", "40P01"}
++            )
++            if not confirmed_abort:
+                 raise CommitUnknown(
+-                    f"Commit outcome unknown; reconcile transfer UUID {transfer_id}."
++                    f"Commit outcome unknown; inspect transfer UUID {transfer_id}. "
++                    "Reconcile using the same UUID and identical parameters; never a new UUID."
+                 ) from None
+             with suppress(psycopg.Error):
+                 conn.execute("ROLLBACK")
+--- before/tests/integration/conftest.py
++++ after/tests/integration/conftest.py
+@@ -2,7 +2,7 @@
+ 
+ import pytest
+ 
+-from dbresilience.config import Config
++from dbresilience.config import Config, ConfigurationError
+ from dbresilience.database import connect, seed
+ from dbresilience.safety import assert_container
+ 
+@@ -13,8 +13,14 @@
+         pytest.skip("Set DBR_INTEGRATION=1 to opt into guarded lab integration tests.")
+     config = Config.load(test=True)
+     assert_container(config)
+-    with connect(config):
+-        pass
++    with connect(config) as conn:
++        if (conn.info.dbname, conn.info.user, conn.info.hostaddr, conn.info.port) != (
++            "dbresilience_test",
++            "dbresilience_app",
++            "127.0.0.1",
++            config.port,
++        ):
++            raise ConfigurationError("Unexpected integration database, role or endpoint.")
+     return config
+ 
+ 
+@@ -22,8 +28,11 @@
+ def db(lab_config):
+     # Verify Docker and authenticated database identity before every reset.
+     assert_container(lab_config)
+-    assert lab_config.database == "dbresilience_test"
++    if lab_config.database != "dbresilience_test":
++        raise ConfigurationError("Refusing reset outside the isolated test database.")
+     with connect(lab_config, admin=True) as conn, conn.transaction():
++        if (conn.info.dbname, conn.info.user) != ("dbresilience_test", "dbresilience_admin"):
++            raise ConfigurationError("Unexpected test reset role or database.")
+         conn.execute("TRUNCATE lab.ledger_entries, lab.transfers, lab.accounts")
+     seed(lab_config)
+     return lab_config
+--- before/tests/integration/test_contention.py
++++ after/tests/integration/test_contention.py
+@@ -0,0 +1,126 @@
++"""Observe actual PostgreSQL blockers before releasing the first transfer's transaction."""
++
++from concurrent.futures import ThreadPoolExecutor
++from threading import Event
++from time import monotonic
++from uuid import UUID
++
++import pytest
++from test_transactions import snapshot
++
++from dbresilience import transfers
++from dbresilience.database import connect
++from dbresilience.integrity import verify
++from dbresilience.transfers import Rejected, RolledBack, transfer
++
++pytestmark = pytest.mark.integration
++KEY = UUID("30000000-0000-0000-0000-000000000001")
++OTHER_KEY = UUID("30000000-0000-0000-0000-000000000002")
++
++
++@pytest.mark.parametrize(
++    "case",
++    ["same_uuid_commit", "same_uuid_rollback", "conflicting_uuid", "opposite", "double_spend"],
++)
++def test_proven_transaction_contention(db, monkeypatch, case):
++    first_request = (1, 2, 1000, KEY)
++    second_request = first_request
++    if case == "conflicting_uuid":
++        second_request = (1, 2, 1001, KEY)
++    elif case == "opposite":
++        second_request = (2, 1, 700, OTHER_KEY)
++    elif case == "double_spend":
++        first_request = (1, 2, 70000, KEY)
++        second_request = (1, 3, 70000, OTHER_KEY)
++
++    first_written, second_connected, release = Event(), Event(), Event()
++    pids = []
++    original_connect = transfers.connect
++
++    class HeldConnection:
++        def __init__(self, conn):
++            self.conn = conn
++
++        def execute(self, query, params=None):
++            cursor = self.conn.execute(query, params)
++            if query.startswith("INSERT INTO ledger_entries"):
++                first_written.set()
++                if not release.wait(timeout=10):
++                    raise RuntimeError("Controller did not release the first transaction")
++                if case == "same_uuid_rollback":
++                    raise RuntimeError("Controlled pre-COMMIT abort after all writes")
++            return cursor
++
++        def close(self):
++            self.conn.close()
++
++    def observed_connect(config):
++        conn = original_connect(config)
++        pids.append(conn.info.backend_pid)
++        if len(pids) == 1:
++            return HeldConnection(conn)
++        second_connected.set()
++        return conn
++
++    monkeypatch.setattr(transfers, "connect", observed_connect)
++    with connect(db, admin=True) as observer, ThreadPoolExecutor(max_workers=2) as pool:
++        first = pool.submit(transfer, db, *first_request)
++        try:
++            assert first_written.wait(timeout=5), "First transaction never reached the write gate"
++            second = pool.submit(transfer, db, *second_request)
++            assert second_connected.wait(timeout=5), "Second requester never connected"
++            deadline = monotonic() + 5
++            while monotonic() < deadline:
++                wait = observer.execute(
++                    "SELECT %s = ANY(pg_blocking_pids(%s)) AS blocked, EXISTS ("
++                    "SELECT 1 FROM pg_locks WHERE pid=%s AND NOT granted "
++                    "AND locktype='advisory') AS advisory",
++                    (pids[0], pids[1], pids[1]),
++                ).fetchone()
++                if wait["blocked"]:
++                    break
++            assert wait["blocked"], "No actual first-requester/second-requester contention observed"
++            assert wait["advisory"] is (first_request[3] == second_request[3])
++            assert not first.done() and not second.done()
++        finally:
++            # Release even on assertion failure before executor shutdown waits for the workers.
++            release.set()
++
++        if case == "same_uuid_rollback":
++            with pytest.raises(RolledBack, match="before COMMIT"):
++                first.result(timeout=10)
++            assert not second.result(timeout=10)["replayed"]
++            committed = [second_request]
++        else:
++            assert not first.result(timeout=10)["replayed"]
++            committed = [first_request]
++            if case in {"conflicting_uuid", "double_spend"}:
++                message = "conflict" if case == "conflicting_uuid" else "Insufficient"
++                with pytest.raises(Rejected, match=message):
++                    second.result(timeout=10)
++            else:
++                assert second.result(timeout=10)["replayed"] is (case == "same_uuid_commit")
++                if case == "opposite":
++                    committed.append(second_request)
++
++    state = snapshot(db)
++    balances = {n: 100000 for n in range(1, 11)}
++    expected_legs = set()
++    for source, destination, amount, key in committed:
++        balances[source] -= amount
++        balances[destination] += amount
++        expected_legs.update({(key, source, -amount), (key, destination, amount)})
++    assert {a["account_id"]: a["balance_cents"] for a in state["accounts"]} == balances
++    assert min(balances.values()) >= 0 and sum(balances.values()) == 1000000
++    assert len(state["transfers"]) == len(committed)
++    assert {
++        (t["from_account"], t["to_account"], t["amount_cents"], t["transfer_id"])
++        for t in state["transfers"]
++    } == set(committed)
++    assert all(t["state"] == "confirmed" for t in state["transfers"])
++    assert len(state["ledger_entries"]) == 2 * len(committed)
++    assert {
++        (e["transfer_id"], e["account_id"], e["delta_cents"]) for e in state["ledger_entries"]
++    } == expected_legs
++    assert verify(db)["ok"]
++    print(f"CONTENTION {case}: blocker observed; exact balances/UUIDs/ledger; total=1000000")
+--- before/tests/integration/test_integrity.py
++++ after/tests/integration/test_integrity.py
+@@ -0,0 +1,75 @@
++"""Independent violations in session-local tables; persistent lab rows are never corrupted."""
++
++import pytest
++
++from dbresilience import integrity
++from dbresilience.database import connect
++from dbresilience.transfers import MAX_BIGINT
++
++pytestmark = pytest.mark.integration
++KEY = "20000000-0000-0000-0000-000000000001"
++
++
++@pytest.mark.parametrize(
++    "case,bad_accounts,bad_transfers,negative",
++    [
++        ("valid", 0, 0, 0),
++        ("missing_credit", 1, 1, 0),
++        ("missing_debit", 1, 1, 0),
++        ("incorrect_amount", 1, 1, 0),
++        ("swapped_accounts", 2, 1, 0),
++        ("balanced_balance_tampering", 2, 0, 0),
++        ("negative_balance", 0, 0, 1),
++        ("bigint_boundary", 0, 0, 0),
++    ],
++)
++def test_integrity_independent_synthetic_states(
++    lab_config, monkeypatch, case, bad_accounts, bad_transfers, negative
++):
++    accounts = [(1, 100, 90), (2, 100, 110)]
++    amount = 10
++    legs = [(KEY, 1, -10), (KEY, 2, 10)]
++    if case == "missing_credit":
++        legs = legs[:1]
++    elif case == "missing_debit":
++        legs = legs[1:]
++    elif case == "incorrect_amount":
++        legs[1] = (KEY, 2, 9)
++    elif case == "swapped_accounts":
++        legs = [(KEY, 2, -10), (KEY, 1, 10)]
++    elif case == "balanced_balance_tampering":
++        accounts = [(1, 100, 89), (2, 100, 111)]
++    elif case == "negative_balance":
++        accounts = [(1, 100, -1), (2, 100, 201)]
++        amount, legs = 101, [(KEY, 1, -101), (KEY, 2, 101)]
++    elif case == "bigint_boundary":
++        accounts = [(1, MAX_BIGINT, MAX_BIGINT - 1), (2, MAX_BIGINT - 1, MAX_BIGINT)]
++        amount, legs = 1, [(KEY, 1, -1), (KEY, 2, 1)]
++
++    # Admin can create TEMP objects; constraints are intentionally absent only in these doubles.
++    with connect(lab_config, admin=True) as conn:
++        conn.execute(
++            "CREATE TEMP TABLE accounts "
++            "(account_id bigint, initial_balance_cents bigint, balance_cents bigint)"
++        )
++        conn.execute(
++            "CREATE TEMP TABLE transfers "
++            "(transfer_id uuid PRIMARY KEY, from_account bigint, "
++            "to_account bigint, amount_cents bigint)"
++        )
++        conn.execute(
++            "CREATE TEMP TABLE ledger_entries "
++            "(transfer_id uuid, account_id bigint, delta_cents bigint)"
++        )
++        with conn.cursor() as cursor:
++            cursor.executemany("INSERT INTO pg_temp.accounts VALUES (%s,%s,%s)", accounts)
++            cursor.execute("INSERT INTO pg_temp.transfers VALUES (%s,1,2,%s)", (KEY, amount))
++            cursor.executemany("INSERT INTO pg_temp.ledger_entries VALUES (%s,%s,%s)", legs)
++        monkeypatch.setattr(integrity, "connect", lambda _: conn)
++        report = integrity.verify(lab_config)
++    assert report["unreconciled_accounts"] == bad_accounts
++    assert report["unbalanced_transfers"] == bad_transfers
++    assert report["negative_accounts"] == negative
++    assert report["ok"] is (bad_accounts == bad_transfers == negative == 0)
++    assert report["total_cents"] == report["initial_total_cents"]
++    assert report["total_cents"] == (2 * MAX_BIGINT - 1 if case == "bigint_boundary" else 200)
+--- before/tests/integration/test_transactions.py
++++ after/tests/integration/test_transactions.py
+@@ -115,7 +115,17 @@
+         for n in range(8)
+     ]
+     assert all(isinstance(r, dict) for r in parallel_requests(db, requests))
+-    assert [a["balance_cents"] for a in snapshot(db)["accounts"][:2]] == [100000, 100000]
++    state = snapshot(db)
++    assert [a["balance_cents"] for a in state["accounts"][:2]] == [100000, 100000]
++    assert len(state["transfers"]) == 8 and len(state["ledger_entries"]) == 16
++    assert {t["transfer_id"] for t in state["transfers"]} == {r[3] for r in requests}
++    assert {
++        (e["transfer_id"], e["account_id"], e["delta_cents"]) for e in state["ledger_entries"]
++    } == {
++        (key, account, delta)
++        for source, dest, amount, key in requests
++        for account, delta in ((source, -amount), (dest, amount))
++    }
+     assert verify(db)["ok"]
+     print("TX-05 opposite directions: 8 commits; balances=100000,100000; integrity=OK")
+ 
+@@ -232,11 +242,26 @@
+             conn.execute(statement)
+ 
+ 
+-def test_integrity_detects_balance_and_ledger_corruption(db):
+-    transfer(db, 1, 2, 100, KEY)
++def test_negative_balance_constraint_rejects_write(db):
++    before = snapshot(db)
++    with connect(db) as conn:
++        with pytest.raises(psycopg.errors.CheckViolation):
++            conn.execute("UPDATE accounts SET balance_cents=-1 WHERE account_id=1")
++    assert snapshot(db) == before
++
++
++def test_exact_funds_and_destination_bigint_boundary(db):
+     with connect(db, admin=True) as conn:
+-        conn.execute("UPDATE accounts SET balance_cents=balance_cents+1 WHERE account_id=1")
+-        conn.execute("UPDATE ledger_entries SET delta_cents=99 WHERE account_id=2")
+-    report = verify(db)
+-    assert not report["ok"]
+-    assert report["unreconciled_accounts"] == 2 and report["unbalanced_transfers"] == 1
++        conn.execute(
++            "UPDATE accounts SET balance_cents=%s, initial_balance_cents=%s WHERE account_id=2",
++            (MAX_BIGINT - 100000, MAX_BIGINT - 100000),
++        )
++    result = transfer(db, 1, 2, 100000, KEY)
++    assert result["state"] == "confirmed"
++    state = snapshot(db)
++    assert [a["balance_cents"] for a in state["accounts"][:2]] == [0, MAX_BIGINT]
++    assert [(e["account_id"], e["delta_cents"]) for e in state["ledger_entries"]] == [
++        (1, -100000),
++        (2, 100000),
++    ]
++    assert verify(db)["ok"]
+--- before/tests/integration/test_z_restart.py
++++ after/tests/integration/test_z_restart.py
+@@ -11,12 +11,17 @@
+ from dbresilience.safety import COMPOSE, ROOT, assert_container
+ from dbresilience.transfers import transfer
+ 
+-pytestmark = [pytest.mark.integration, pytest.mark.restart]
++pytestmark = [
++    pytest.mark.integration,
++    pytest.mark.restart,
++    pytest.mark.skipif(
++        os.environ.get("DBR_RESTART") != "1",
++        reason="Set DBR_RESTART=1 to authorize normal stop/start of the verified lab.",
++    ),
++]
+ 
+ 
+ def test_normal_shutdown_restart_preserves_all_data(db):
+-    if os.environ.get("DBR_RESTART") != "1":
+-        pytest.skip("Set DBR_RESTART=1 to authorize normal stop/start of the verified lab.")
+     container = assert_container(db)
+     transfer(db, 1, 2, 4321, KEY)
+     before = snapshot(db)
+--- before/tests/unit/test_errors.py
++++ after/tests/unit/test_errors.py
+@@ -1,3 +1,4 @@
++import json
+ from unittest.mock import MagicMock
+ from uuid import UUID
+ 
+@@ -10,13 +11,15 @@
+ KEY = UUID("12345678-1234-5678-1234-567812345678")
+ 
+ 
+-def fake_connection(monkeypatch, commit_error=None, write_error=None, balances=(100, 50)):
++def fake_connection(
++    monkeypatch, commit_error=None, write_error=None, balances=(100, 50), existing=None
++):
+     conn = MagicMock()
+ 
+     def execute(query, params=None):
+         cursor = MagicMock()
+         if query.startswith("SELECT * FROM transfers"):
+-            cursor.fetchone.return_value = None
++            cursor.fetchone.return_value = existing
+         if "FOR UPDATE" in query:
+             cursor.fetchall.return_value = [
+                 {"account_id": 1, "balance_cents": balances[0]},
+@@ -37,13 +40,24 @@
+ 
+ @pytest.mark.parametrize(
+     "error",
+-    [psycopg.OperationalError("private diagnostic"), psycopg.InterfaceError("private diagnostic")],
++    [
++        psycopg.OperationalError("private diagnostic"),
++        psycopg.InterfaceError("private diagnostic"),
++        psycopg.errors.StatementCompletionUnknown("private diagnostic"),
++        psycopg.errors.TransactionResolutionUnknown("private diagnostic"),
++        psycopg.errors.TransactionRollback("unspecialized class 40"),
++        KeyboardInterrupt(),
++    ],
++    ids=["no_sqlstate", "interface", "40003", "08007", "40000_conservative", "interrupt"],
+ )
+ def test_lost_commit_ack_is_unknown_and_never_reported_as_rollback(monkeypatch, error):
+     conn = fake_connection(monkeypatch, commit_error=error)
+     with pytest.raises(CommitUnknown, match=str(KEY)):
+         transfers.transfer(None, 1, 2, 10, KEY)
+-    assert "ROLLBACK" not in [call.args[0] for call in conn.execute.call_args_list]
++    queries = [call.args[0] for call in conn.execute.call_args_list]
++    assert "ROLLBACK" not in queries
++    assert queries.count("COMMIT") == queries.count("BEGIN ISOLATION LEVEL READ COMMITTED") == 1
++    assert sum(q.startswith("UPDATE accounts") for q in queries) == 1
+     conn.close.assert_called_once()
+ 
+ 
+@@ -62,11 +76,13 @@
+         psycopg.errors.SerializationFailure("private diagnostic"),
+         psycopg.errors.DeadlockDetected("private diagnostic"),
+     ],
++    ids=["23514", "40001", "40P01"],
+ )
+ def test_server_commit_rejection_is_not_unknown(monkeypatch, error):
+-    fake_connection(monkeypatch, commit_error=error)
++    conn = fake_connection(monkeypatch, commit_error=error)
+     with pytest.raises(RolledBack):
+         transfers.transfer(None, 1, 2, 10, KEY)
++    assert conn.execute.call_args.args[0] == "ROLLBACK"
+ 
+ 
+ def test_success_waits_for_commit(monkeypatch):
+@@ -107,3 +123,69 @@
+     output = capsys.readouterr()
+     assert outcome in output.err and "secret" not in output.err
+     assert not output.out
++
++
++@pytest.mark.parametrize("error", [KeyboardInterrupt(), SystemExit(17)])
++def test_process_control_before_commit_rolls_back_and_propagates(monkeypatch, error):
++    conn = fake_connection(monkeypatch, write_error=error)
++    with pytest.raises(type(error)):
++        transfers.transfer(None, 1, 2, 10, KEY)
++    queries = [call.args[0] for call in conn.execute.call_args_list]
++    assert "ROLLBACK" in queries and "COMMIT" not in queries
++    conn.close.assert_called_once()
++
++
++def test_system_exit_during_commit_is_not_swallowed(monkeypatch):
++    conn = fake_connection(monkeypatch, commit_error=SystemExit(17))
++    with pytest.raises(SystemExit) as error:
++        transfers.transfer(None, 1, 2, 10, KEY)
++    assert error.value.code == 17
++    assert "ROLLBACK" not in [call.args[0] for call in conn.execute.call_args_list]
++    conn.close.assert_called_once()
++
++
++def test_cli_commit_interrupt_preserves_uuid_and_reconciliation(monkeypatch, capsys):
++    fake_connection(monkeypatch, commit_error=KeyboardInterrupt())
++    monkeypatch.setattr(cli.Config, "load", lambda: None)
++    assert cli.main(["transfer", "1", "2", "10", str(KEY)]) == 3
++    output = capsys.readouterr()
++    message = json.loads(output.err)
++    assert not output.out
++    assert message["outcome"] == "unknown" and message["transfer_id"] == str(KEY)
++    assert "same UUID and identical parameters" in message["message"]
++
++
++def test_simulated_lost_ack_can_be_inspected_and_replayed_without_new_writes(monkeypatch, capsys):
++    # This in-memory record models a commit with a lost ACK; no PostgreSQL commit is claimed.
++    record = {
++        "transfer_id": KEY,
++        "from_account": 1,
++        "to_account": 2,
++        "amount_cents": 10,
++        "state": "confirmed",
++    }
++    persisted = {}
++    first = fake_connection(monkeypatch)
++    execute = first.execute.side_effect
++
++    def simulated_commit(query, params=None):
++        if query == "COMMIT":
++            persisted[KEY] = record.copy()
++            raise psycopg.OperationalError("simulated ACK loss")
++        return execute(query, params)
++
++    first.execute.side_effect = simulated_commit
++    with pytest.raises(CommitUnknown, match=str(KEY)):
++        transfers.transfer(None, 1, 2, 10, KEY)
++    assert len(persisted) == 1
++    second = fake_connection(monkeypatch, existing=persisted[KEY])
++    second.__enter__.return_value = second
++    monkeypatch.setattr(cli.Config, "load", lambda: None)
++    monkeypatch.setattr(cli, "connect", lambda _: second)
++    assert cli.main(["inspect-transfer", str(KEY)]) == 0
++    assert json.loads(capsys.readouterr().out)["transfer_id"] == str(KEY)
++    assert transfers.transfer(None, 1, 2, 10, KEY)["replayed"]
++    assert not any(
++        call.args[0].startswith(("UPDATE", "INSERT")) for call in second.execute.call_args_list
++    )
++    assert len(persisted) == 1
+--- before/tests/unit/test_restart_skip.py
++++ after/tests/unit/test_restart_skip.py
+@@ -0,0 +1,36 @@
++import os
++import subprocess
++import sys
++from pathlib import Path
++
++
++def test_restart_skip_precedes_every_database_fixture():
++    root = Path(__file__).resolve().parents[2]
++    probe = """
++import pytest
++class Guard:
++    def pytest_fixture_setup(self, fixturedef, request):
++        if fixturedef.argname in {'lab_config', 'db'}:
++            pytest.fail('Database fixture requested by an opted-out restart test')
++raise SystemExit(pytest.main([
++    'tests/integration/test_z_restart.py', '-q', '-p', 'no:cacheprovider'
++], plugins=[Guard()]))
++"""
++    env = {
++        **os.environ,
++        "DBR_INTEGRATION": "1",
++        "DBR_RESTART": "0",
++        "PYTHONDONTWRITEBYTECODE": "1",
++        "PYTEST_ADDOPTS": "",
++    }
++    result = subprocess.run(
++        [sys.executable, "-B", "-c", probe],
++        cwd=root,
++        env=env,
++        capture_output=True,
++        text=True,
++        timeout=30,
++    )
++    assert result.returncode == 0, result.stdout + result.stderr
++    assert "1 skipped" in result.stdout
++    assert "Database fixture requested" not in result.stdout

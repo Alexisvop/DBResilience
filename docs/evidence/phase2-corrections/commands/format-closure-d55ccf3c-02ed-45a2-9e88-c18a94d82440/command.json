@@ -1,0 +1,20 @@
+{
+  "schema_version": 2,
+  "argv": [
+    ".venv/bin/ruff",
+    "format",
+    "--check",
+    "src",
+    "scripts",
+    "tests"
+  ],
+  "argument_redactions": [],
+  "started_at_utc": "2026-10-25T18:04:51.900212+00:00",
+  "finished_at_utc": "2026-10-25T18:04:51.921664+00:00",
+  "exit_code": 0,
+  "raw_sha256": "d6675b63a4767317d34641fb3901c01a3e6f8536bb9289fd7d0bdf7ae2bfe59b",
+  "public_sha256": "d6675b63a4767317d34641fb3901c01a3e6f8536bb9289fd7d0bdf7ae2bfe59b",
+  "derivative": true,
+  "redactions": "Structured argv redaction; output removes identified values and personal paths.",
+  "private_original": ".local/phase2/commands/format-closure-d55ccf3c-02ed-45a2-9e88-c18a94d82440/output.txt"
+}

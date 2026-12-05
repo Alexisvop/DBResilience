@@ -1,0 +1,70 @@
+{
+  "python_ast": {
+    "passed": true,
+    "files": 62
+  },
+  "bash_syntax": {
+    "passed": true,
+    "files": 5
+  },
+  "json_syntax": {
+    "passed": true,
+    "files": 191
+  },
+  "markdown_local_references": {
+    "passed": true,
+    "links": 72,
+    "documents": 7
+  },
+  "scoped_secret_path_whitespace_scan": {
+    "passed": true,
+    "files": 33,
+    "scope": "New/modified public text; patterns only, no real private credentials read"
+  },
+  "preservation": {
+    "passed": true,
+    "baseline_tracked_files": 463,
+    "historical_evidence_files_unchanged": 365,
+    "modified_existing_files": [
+      "docs/engineering-log.md",
+      "docs/limitations.md",
+      "docs/phase3-architecture.md",
+      "docs/security-and-safety.md",
+      "docs/testing.md"
+    ],
+    "protected_containers": [
+      {
+        "name": "dbresilience_lab-postgres-1",
+        "id": "dd402dfe6fce5d8e43662d8a93dededf6ba5d9ac5bc7587a7ddf3bceede56b87",
+        "state": "exited",
+        "exit_code": 0,
+        "pid": 0
+      },
+      {
+        "name": "dbresilience_fresh_phase1_20261024-postgres-1",
+        "id": "d28803f46f60322bdc82c0f1ec6c3d8de54b2b1e528460390787f05d745cae1c",
+        "state": "exited",
+        "exit_code": 0,
+        "pid": 0
+      },
+      {
+        "name": "dbresilience_phase2_crash-postgres-1",
+        "id": "f4f0527322c97dc60c3c4c5f1c0f4ae17f2ee084eefd33a73f5c348b55b29851",
+        "state": "exited",
+        "exit_code": 0,
+        "pid": 0
+      }
+    ],
+    "protected_projected_metadata_equal": true,
+    "volume_network_inventory_equal": true,
+    "phase3_resources_absent": true,
+    "database_contents": "NOT ACCESSED"
+  },
+  "git": {
+    "branch": "Fase_3",
+    "head": "f8f4598c5a4090ea74497b2271a33c8b57aca2ea",
+    "main": "a390c8da9a31dd3f1871b637493d6f59d1545195",
+    "index_empty": true,
+    "interrupted_operation": false
+  }
+}

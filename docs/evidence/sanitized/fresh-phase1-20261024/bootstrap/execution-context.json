@@ -1,0 +1,14 @@
+{
+  "cwd": ".",
+  "cli_environment_overrides": {
+    "DBR_ENV_FILE": "./.local/fresh-phase1/.env"
+  },
+  "applies_to": [
+    "seed",
+    "seed-repeat",
+    "transfer",
+    "retry",
+    "insufficient",
+    "integrity"
+  ]
+}

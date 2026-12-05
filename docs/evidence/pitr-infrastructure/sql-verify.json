@@ -1,0 +1,49 @@
+{
+ "app": {
+  "current_user": "dbresilience_app",
+  "current_database": "dbresilience",
+  "project": "dbresilience_pitr",
+  "accounts": 0
+ },
+ "app_ddl": "refused: InsufficientPrivilege",
+ "server_version": "18.6 (Debian 18.6-1.pgdg12+2)",
+ "system_identifier": "7715837891726467115",
+ "timeline": 1,
+ "data_checksums": "on",
+ "archive_mode": "on",
+ "wal_level": "replica",
+ "fsync": "on",
+ "synchronous_commit": "on",
+ "full_page_writes": "on",
+ "password_encryption": "scram-sha-256",
+ "data_directory": "/var/lib/postgresql/18/docker",
+ "hba_file": "/etc/postgresql/pg_hba.conf",
+ "archive_command_uses_pgbackrest": true,
+ "pg_stat_archiver": {
+  "archived_count": "0",
+  "failed_count": "9",
+  "last_failed_wal": "000000010000000000000001",
+  "last_archived_wal": null
+ },
+ "roles": [
+  {
+   "rolname": "dbresilience_admin",
+   "rolsuper": true,
+   "rolcanlogin": true,
+   "rolreplication": true
+  },
+  {
+   "rolname": "dbresilience_app",
+   "rolsuper": false,
+   "rolcanlogin": true,
+   "rolreplication": false
+  },
+  {
+   "rolname": "dbresilience_owner",
+   "rolsuper": false,
+   "rolcanlogin": false,
+   "rolreplication": false
+  }
+ ],
+ "current_lsn": "0/200E000"
+}

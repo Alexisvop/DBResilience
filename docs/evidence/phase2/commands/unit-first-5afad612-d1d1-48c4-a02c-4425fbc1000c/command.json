@@ -1,0 +1,15 @@
+{
+  "argv": [
+    ".venv/bin/pytest",
+    "tests/unit",
+    "-q"
+  ],
+  "started_at_utc": "2026-10-25T02:27:08.522634+00:00",
+  "finished_at_utc": "2026-10-25T02:27:09.656922+00:00",
+  "exit_code": 0,
+  "raw_sha256": "b91f256d9cd659af1ad2a7346099fa9009c8d10cbaa79344ea732175ae99ef25",
+  "public_sha256": "b91f256d9cd659af1ad2a7346099fa9009c8d10cbaa79344ea732175ae99ef25",
+  "derivative": true,
+  "redactions": "Project/home paths replaced; configured secrets and prefixes suppressed.",
+  "private_original": ".local/phase2/commands/unit-first-5afad612-d1d1-48c4-a02c-4425fbc1000c/output.txt"
+}

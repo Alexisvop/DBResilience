@@ -1,0 +1,294 @@
+{
+  "run_id": "20261205T155113Z-repl02-598265",
+  "command": "repl02",
+  "status": "passed",
+  "started_utc": "2026-12-05T15:51:13.675674Z",
+  "finished_utc": "2026-12-05T15:51:24.965525Z",
+  "error": null,
+  "events": [
+    {
+      "event": "rng-seed",
+      "utc": "2026-12-05T15:51:13.817168Z"
+    },
+    {
+      "event": "primary-loss-decision",
+      "utc": "2026-12-05T15:51:16.819248Z"
+    },
+    {
+      "event": "kill-primary",
+      "utc": "2026-12-05T15:51:17.043825Z",
+      "exit_code": 0,
+      "seconds": 0.225
+    },
+    {
+      "event": "primary-killed",
+      "utc": "2026-12-05T15:51:17.043912Z"
+    },
+    {
+      "event": "fence-disconnect",
+      "utc": "2026-12-05T15:51:18.204838Z",
+      "exit_code": 0,
+      "seconds": 0.044
+    },
+    {
+      "event": "fenced",
+      "utc": "2026-12-05T15:51:18.269746Z"
+    },
+    {
+      "event": "replay-drained",
+      "utc": "2026-12-05T15:51:18.284550Z"
+    },
+    {
+      "event": "probe-old-primary-from-standby",
+      "utc": "2026-12-05T15:51:21.467065Z",
+      "exit_code": 2,
+      "seconds": 3.153
+    },
+    {
+      "event": "promotion-decision",
+      "utc": "2026-12-05T15:51:21.514546Z"
+    },
+    {
+      "event": "promoted",
+      "utc": "2026-12-05T15:51:21.632208Z"
+    },
+    {
+      "event": "rng-seed",
+      "utc": "2026-12-05T15:51:21.650048Z"
+    },
+    {
+      "event": "first-write-validated",
+      "utc": "2026-12-05T15:51:21.675264Z"
+    },
+    {
+      "event": "probe-old-primary-from-standby",
+      "utc": "2026-12-05T15:51:24.933219Z",
+      "exit_code": 2,
+      "seconds": 3.17
+    }
+  ],
+  "output": {
+    "scenario": "REPL-02",
+    "load": {
+      "acknowledged": 140,
+      "uncertain": 0,
+      "outcomes": {
+        "acknowledged": 140,
+        "connection_failed": 23
+      },
+      "failures_after_kill": 19
+    },
+    "fencing_facts_at_promotion": {
+      "old_primary_state": "exited",
+      "old_primary_networks": [],
+      "old_primary_reachable": false,
+      "old_primary_port_open": false,
+      "standby_in_recovery": true,
+      "receive_lsn": "0/3099348",
+      "replay_lsn": "0/3099348"
+    },
+    "promotion": {
+      "promoted": true,
+      "refused": []
+    },
+    "new_primary_in_recovery": false,
+    "timeline": {
+      "before": 1,
+      "after": 2
+    },
+    "first_write_ok": true,
+    "first_write_ids": [
+      "8e87be71-267e-4a47-b476-ca67bab98aa1"
+    ],
+    "integrity": {
+      "accounts": 10,
+      "total_cents": 1000000,
+      "initial_total_cents": 1000000,
+      "negative_accounts": 0,
+      "transfers": 167,
+      "unreconciled_accounts": 0,
+      "unbalanced_transfers": 0,
+      "ok": true
+    },
+    "after": {
+      "old_primary_state": "exited",
+      "old_primary_networks": [],
+      "old_primary_reachable": false,
+      "old_primary_port_open": false,
+      "standby_in_recovery": false,
+      "receive_lsn": "0/3099348",
+      "replay_lsn": "0/3099348"
+    },
+    "rpo": {
+      "included_uuids": [
+        "02dbd085-c9bd-4249-b26d-e06642a2d9d3",
+        "04fb958b-e453-453f-b1ff-f7ca94f4be27",
+        "057bbb87-166d-430e-9ffc-40d15aa83e36",
+        "068a0f97-d49e-4e0d-bf48-354ff77f9c51",
+        "082a3ffa-1b86-4551-b6d3-80dc38456966",
+        "0a843b67-1d02-4805-a7d5-5e9fe479cc2e",
+        "0b6c7aca-6252-4df5-9802-dfa50ab70c20",
+        "0d276a69-d743-4877-8fe5-a473f73761d1",
+        "0f293599-0704-4f84-ab3a-dc85bf6c4260",
+        "0f8d8634-3286-4953-a2cc-b67e0707d86c",
+        "1246de78-3a80-449a-9016-48ee040e5e38",
+        "1327216d-8be8-4581-8bf9-00476afcc793",
+        "1408a205-f1cb-4769-b16d-da54d3fb17e1",
+        "1576c17f-68d1-4fe1-90ac-7dc3593aab2c",
+        "15a87629-8184-40ad-87ea-23265a86946c",
+        "167dc739-62cb-4732-b645-35f17a864c59",
+        "187a6528-be35-4026-b049-5c3cae9ce011",
+        "22e2e86c-a281-4784-9578-f8751e040290",
+        "2672766f-1df6-466d-ba68-871f854b4d05",
+        "27b5ed92-2028-4392-8412-e1a56c5b614f",
+        "28e94da5-4ff1-44d6-88cf-9e78525c66c1",
+        "299189c1-f45a-4d3c-832d-ce5d78f61dd8",
+        "29f6ffcd-1fd4-496b-9ee6-84554f2055cb",
+        "2af80c22-ed26-436c-b651-e14cc83746f5",
+        "2b261536-00ac-4fa1-a0df-6c84b429b9b0",
+        "30900769-ab0e-4842-a087-6b42938a6454",
+        "311e1ddc-521e-47a9-8f06-64ffc66d855c",
+        "31ea92f1-d470-4590-b397-9cf8259a3945",
+        "31f54cf7-cb31-4c3d-8a7e-4a76564680a1",
+        "32175b9c-4ce6-4a62-9d13-45419f19a9eb",
+        "34145186-bc00-4211-8694-a5e2d1364ffa",
+        "3459598b-7ab2-4176-83d1-cb4140b067e9",
+        "3462dbe4-974c-4d05-9c1b-eadb4dd33973",
+        "3463bbcb-3cf1-45dc-801b-18a1ba186656",
+        "347284f7-91be-4057-afaf-039e33d29ca1",
+        "353a89d6-11a8-487b-b087-b0dfd1ccefc4",
+        "358801b3-5374-416f-a290-a261e5ee8a2c",
+        "383607bf-bbf9-448f-896f-5ff8e0148e47",
+        "395796a9-a8a0-4840-b9d3-b1733f924ecd",
+        "3a3f7024-0300-4e43-9759-243d08805a1d",
+        "3ac74b4f-f134-447a-afbd-d0322c80471b",
+        "3ade6dd4-7387-41ae-973a-b0eb13603b9e",
+        "3cb13b97-f6c3-47d4-9548-c70c5ffd544e",
+        "3d0e46b7-510d-4c67-8421-ac9d8622e67b",
+        "3fc5b32f-7780-4f82-9afc-56b6f33966fb",
+        "406d7e11-02db-4f87-89a2-45c35fef658e",
+        "4076c335-a942-42e5-86af-affa5d831414",
+        "43b00b58-bf49-4f2c-9f80-d3fdb852f8b4",
+        "46885287-fbad-42c4-80c1-821da6b4e390",
+        "46d7cd39-3c0b-4ea3-ba13-228b3d59240e",
+        "47eed660-e4ae-43b7-aa9a-c6b37501b963",
+        "48e007f9-b9dc-41d9-84aa-6c425f6b5e55",
+        "49aff999-198e-4e57-8aeb-f64b1289ae4a",
+        "4a0bb9ea-56de-4d67-9626-0f305f08d22b",
+        "4e1f191e-d202-4b36-b9c8-d44103c8416c",
+        "4e568d20-79d6-45a5-951f-77a7fed64254",
+        "4f9ec931-06be-4173-bf97-685dacd413e0",
+        "50a7f631-8c29-41e8-863c-78c9d3063d01",
+        "564a0b30-8c4c-4b58-b6e3-ead64e50cc1e",
+        "592ff429-57f8-4b83-9320-e9c684c4e243",
+        "5950bf96-4bd8-4e34-983f-f3aa72a7ffe0",
+        "5bfe2057-4181-4e04-8a02-d200d7c5c459",
+        "629471a2-34d8-43d5-b18c-b6dd81891408",
+        "65691c5e-4ff5-4684-b99b-59e6f0ebb6d2",
+        "6591623f-fe6e-4a71-8f3d-0781c11116b5",
+        "65d5a45d-438c-4587-802c-be2c92b0d015",
+        "671f7898-307a-4d32-bbcb-97fb82e9da1e",
+        "685fef8b-d7fb-460f-80c7-c8f97295403d",
+        "7246a280-fac3-4e20-a537-89ed570223a4",
+        "73bc7fd5-4a0e-459b-b057-7c634dd4a4b5",
+        "73c69ded-1ee3-4dc6-a1cf-30712e37bc47",
+        "7a905b3d-1152-495e-a02d-715d0700e682",
+        "7c8d7098-1b87-4251-8729-531fd01206df",
+        "800eb989-c7ef-482a-a803-9d4af995e9a5",
+        "8797132d-9691-4ab4-9ec4-484b1b848224",
+        "8c2e15b5-aac8-4194-8098-2219bf19c1ad",
+        "8e91ebe4-f912-4462-97e8-563d2676e5da",
+        "90e3587a-8991-4711-93ee-436e1c99981e",
+        "90ed2dad-aa36-4560-bbbe-6549888a2a88",
+        "91c345fe-d142-430c-a4cf-85d12056e745",
+        "92acae99-aea3-4aa7-ba9c-23869d9d625e",
+        "969e0c2d-7147-404b-83f4-128da78eecad",
+        "96ff4918-69e4-4be7-8374-ceca74dbe043",
+        "98ea4d62-91b0-462b-b04a-efdbb5211625",
+        "99ce0187-101e-4f63-be8b-cd9e94017d36",
+        "a12ac623-6fda-4b78-9d2d-dd6b627fc8fd",
+        "a16cb109-96ad-4066-879d-221a265c1901",
+        "a20b5d2d-acf1-40e3-8cb0-d5b0b11834fc",
+        "a269fb72-bec8-4172-889b-9e4117405373",
+        "a46cac67-e520-4a77-95d1-449a333ca926",
+        "a5e4c5ef-1f35-45b2-ad24-422ac5e365ad",
+        "a672a93d-1173-4a93-be14-9f5a13b5d5a6",
+        "a706e4e9-1a58-4a3b-805b-f819de68f536",
+        "a7f20eaa-c8d4-4131-a665-076112e29071",
+        "a81e273e-ba73-42c4-9405-db0b5cfbb5af",
+        "a8bf413e-4570-41f6-a12f-3014f7a2b9f7",
+        "a9ae2589-d7d8-4142-bb1e-b6c2a9900ec9",
+        "a9b07534-0c58-4a89-8c64-c0c7ae4af4fc",
+        "b0586044-d0ae-4605-a6de-101fe129baae",
+        "b1806441-468a-4299-b86b-90a41994e584",
+        "b237c628-2fae-4fb1-8356-70a0f00cf52e",
+        "b33ab2fd-a4ca-440c-a954-ca57ebf6eb8d",
+        "b385c123-e766-4bec-ab32-3c8fe676e884",
+        "b4b8fbd3-99cf-444f-8453-3f46410db9da",
+        "b65ef757-7ddc-4b92-a706-7842ea58cec8",
+        "b797228f-a049-4135-9e1a-69ad9c42c8c4",
+        "b9b6f9c7-8001-48aa-9088-fc1b6a3e9333",
+        "b9bf2f39-9f0f-4220-938a-69ccd6b130f2",
+        "ba84e8e1-e724-4eff-9de7-b5d39ac4d3b6",
+        "bcb8b878-b83b-4c85-9f85-54adf38fad9f",
+        "bcc683cf-5a0c-4ed6-af97-4f7936fa30d0",
+        "bd3624b5-6862-4ef0-9367-e2721b5e0651",
+        "bf54981c-80c9-4970-a432-b5b4773cd9d2",
+        "c0c1c8d1-4b48-45c6-bd0f-f41732d98697",
+        "c18e5aec-ee01-48ac-9356-454393bfdc89",
+        "c3211b1e-b9eb-4ad9-bf9c-a33be91301cb",
+        "c431e9fd-93d9-4c73-bedd-1e542645b4d7",
+        "ca44177b-2bd0-40e7-9399-89b309ff8b3b",
+        "d441ea37-c5a2-408d-8298-a54dbeea75d4",
+        "d50bd1b0-f259-4f1c-a435-55da27aa92f0",
+        "d57cdc8b-c970-4342-ab5b-1d670de50eb2",
+        "d5b53f29-d53a-4830-8fd1-4e311b44b7ba",
+        "d637aad6-2d65-4cc0-a3dc-cd43294d88ac",
+        "e102cdd6-8027-4f78-9e2d-34965d5561a2",
+        "e16e185b-09e9-48ef-a8b6-d3722ca88a39",
+        "e39564f5-0c93-4f0b-8c25-b7d5e4f6dd79",
+        "e434ac31-7daa-4225-addf-5f0cf8dbfb37",
+        "e5ca88e0-11c6-4d30-ab59-7e1e45f341fb",
+        "e9817a48-4fbd-4e2a-9ce2-cd08b2b18bb2",
+        "ec55d856-88fb-47f3-983e-12dd230a74db",
+        "ed1fbf8e-7a96-494d-8893-95d5353b8ae9",
+        "ed2edccb-cdf2-4223-b7ac-fffc85009db7",
+        "edb0c921-ea93-4f72-a99a-1dbd185ae187",
+        "ef072a6d-a9f6-4af5-befd-4d1868766e0b",
+        "f03b54f5-9a70-433b-b988-5c6fd8e78bfa",
+        "f0617766-2fe6-42c5-abc7-bc08f810abb4",
+        "f0d17656-5896-41a8-a686-b82a1ff15089",
+        "f4c06a90-5b42-471f-976d-d7d2f9672ff7",
+        "f59a1483-e5ec-422d-a330-a97aac11dcd2",
+        "f67b3fbe-9258-459c-9398-357858543c4a"
+      ],
+      "excluded_uuids": [],
+      "excluded_acknowledged_count": 0,
+      "uncertain_uuids": [],
+      "last_recovered_ack_utc": "2026-12-05T15:51:16.858288+00:00",
+      "ack_window_seconds": 0.0,
+      "time_interpretation": "client ACK window, not exact commit-time loss",
+      "uncertain_present_on_new_primary": []
+    },
+    "rto": {
+      "kill_to_fenced_seconds": 1.2258,
+      "fenced_to_drained_seconds": 0.0148,
+      "drained_to_promoted_seconds": 3.3477,
+      "promoted_to_first_write_seconds": 0.043,
+      "total_rto_seconds": 4.856,
+      "interpretation": "controller-driven: failure detection time is not included"
+    },
+    "evaluation": {
+      "checks": {
+        "load_active_at_failure": true,
+        "fenced_before_promotion": true,
+        "promoted": true,
+        "timeline_advanced": true,
+        "first_write_ok": true,
+        "integrity_ok": true,
+        "single_writer": true
+      },
+      "status": "passed"
+    }
+  }
+}

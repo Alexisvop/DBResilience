@@ -1,0 +1,35 @@
+{
+  "run_id": "20261205T152707Z-seed-c94b3c",
+  "command": "seed",
+  "status": "passed",
+  "started_utc": "2026-12-05T15:27:07.422628Z",
+  "finished_utc": "2026-12-05T15:27:07.690195Z",
+  "error": null,
+  "events": [
+    {
+      "event": "rng-seed",
+      "utc": "2026-12-05T15:27:07.555973Z"
+    }
+  ],
+  "output": {
+    "seed": 20261205,
+    "accounts_inserted": 10,
+    "acks": {
+      "be268f03-fd83-4046-b07f-74690445060a": "2026-12-05T15:27:07.579742Z",
+      "5da4a235-7543-4842-88a3-31e48b5393bb": "2026-12-05T15:27:07.599201Z",
+      "0b39bdef-0024-4d2b-9229-ef9ff00b39e9": "2026-12-05T15:27:07.621023Z",
+      "92d6bac7-96f5-4a6a-b9dc-42fea174fcce": "2026-12-05T15:27:07.641719Z",
+      "1bf071a8-ba6d-44f5-8c6e-1c81a3263ce5": "2026-12-05T15:27:07.668774Z"
+    },
+    "integrity": {
+      "accounts": 10,
+      "total_cents": 1000000,
+      "initial_total_cents": 1000000,
+      "negative_accounts": 0,
+      "transfers": 5,
+      "unreconciled_accounts": 0,
+      "unbalanced_transfers": 0,
+      "ok": true
+    }
+  }
+}

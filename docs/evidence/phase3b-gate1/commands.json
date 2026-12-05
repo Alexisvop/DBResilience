@@ -1,0 +1,2014 @@
+{
+  "recorded_commands": [
+    {
+      "label": "engine-state",
+      "argv": [
+        "systemctl",
+        "is-active",
+        "docker"
+      ],
+      "started_utc": "2026-10-27T03:25:53.033562+00:00",
+      "elapsed_seconds": 0.003050679000807577,
+      "exit_code": 0,
+      "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659"
+    },
+    {
+      "label": "docker-version",
+      "argv": [
+        "docker",
+        "version"
+      ],
+      "started_utc": "2026-10-27T03:25:53.061292+00:00",
+      "elapsed_seconds": 0.03923506400133192,
+      "exit_code": 0,
+      "sha256": "5d62e48f942b65c02d1b71be9cfcce7a1bc89a8ddba5da0bc152274e570c5131"
+    },
+    {
+      "label": "compose-version",
+      "argv": [
+        "docker",
+        "compose",
+        "version"
+      ],
+      "started_utc": "2026-10-27T03:25:53.126453+00:00",
+      "elapsed_seconds": 0.08066510600110632,
+      "exit_code": 0,
+      "sha256": "395b2c9d4ec4e7a92c2bd71f5b329384f714ac8af584b35d9649f42f00a409cc"
+    },
+    {
+      "label": "docker-context",
+      "argv": [
+        "docker",
+        "context",
+        "show"
+      ],
+      "started_utc": "2026-10-27T03:25:53.233979+00:00",
+      "elapsed_seconds": 0.011359845000697533,
+      "exit_code": 0,
+      "sha256": "01666ec060466c14b9fa06c613fbac449163f2a2017558fe16526209ab78c6b0"
+    },
+    {
+      "label": "docker-info",
+      "argv": [
+        "docker",
+        "info"
+      ],
+      "started_utc": "2026-10-27T03:25:53.283167+00:00",
+      "elapsed_seconds": 0.13542922399938107,
+      "exit_code": 0,
+      "sha256": "a7aaf31a065e2777a09531369c69018d25bc3fe1308df90d49558b20c59ad7e0"
+    },
+    {
+      "label": "storage-before",
+      "argv": [
+        "df",
+        "-B1",
+        "/",
+        "/var/lib/docker",
+        "/var/lib/containerd"
+      ],
+      "started_utc": "2026-10-27T03:25:53.448834+00:00",
+      "elapsed_seconds": 0.0014745279986527748,
+      "exit_code": 0,
+      "sha256": "53199cd76f8176802b0caad98165b0cb24cc4ad16061c0f465b24768d097a244"
+    },
+    {
+      "label": "docker-df-before",
+      "argv": [
+        "docker",
+        "system",
+        "df",
+        "-v"
+      ],
+      "started_utc": "2026-10-27T03:25:53.477523+00:00",
+      "elapsed_seconds": 0.08421998099947814,
+      "exit_code": 0,
+      "sha256": "787ce1ad91546faf3eb62cfee7cb168ae0d608ad7143246fcb92c771736b2341"
+    },
+    {
+      "label": "inventory-before",
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        ".local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/inventory.py",
+        "before"
+      ],
+      "started_utc": "2026-10-27T03:30:54.107188+00:00",
+      "elapsed_seconds": 0.42988319899995986,
+      "exit_code": 1,
+      "sha256": "ff9085e2d13bb2efd891a5ed1296ae8006b34fee3280835b35254738c2b4b9a0"
+    },
+    {
+      "label": "inventory-before-final",
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        ".local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/inventory.py",
+        "before"
+      ],
+      "started_utc": "2026-10-27T03:31:30.561585+00:00",
+      "elapsed_seconds": 0.4650240640003176,
+      "exit_code": 0,
+      "sha256": "ccd37719ff0d5ed16a7bf139f57eb8dc5aefa0b72fa2f725a198a8cf509afb8d"
+    },
+    {
+      "label": "pgdg-package-review",
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        ".local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/package_review.py"
+      ],
+      "started_utc": "2026-10-27T03:31:41.952284+00:00",
+      "elapsed_seconds": 0.3713209340003232,
+      "exit_code": 1,
+      "sha256": "3e558f23ec2f01e2ab93ca30e656a9bdde79eae83eb66653677c5af271dfa52d"
+    },
+    {
+      "label": "pgdg-package-review-final",
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        ".local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/package_review_v2.py"
+      ],
+      "started_utc": "2026-10-27T03:32:28.313485+00:00",
+      "elapsed_seconds": 1.3049791149987868,
+      "exit_code": 0,
+      "sha256": "0069324dd48958964605f0417f5f0f95ae50c92ff104a44264ba7a322cad5875"
+    },
+    {
+      "label": "base-image-input",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "--format",
+        "{{json .Id}}\n{{json .RepoDigests}}\n{{json .Architecture}}\n{{json .Os}}\n{{json .Config.Env}}\n{{json .Config.Entrypoint}}\n{{json .Config.Volumes}}\n{{json .RootFS.Layers}}",
+        "postgres:18.6-bookworm@sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc"
+      ],
+      "started_utc": "2026-10-27T03:34:27.861068+00:00",
+      "elapsed_seconds": 0.03670610400149599,
+      "exit_code": 0,
+      "sha256": "752736805cc9ca6f2607fcfaf14229b66a25a836f6dbd609016d62faf102e9ff"
+    },
+    {
+      "label": "base-image-history",
+      "argv": [
+        "docker",
+        "image",
+        "history",
+        "--no-trunc",
+        "postgres:18.6-bookworm@sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc"
+      ],
+      "started_utc": "2026-10-27T03:34:27.926095+00:00",
+      "elapsed_seconds": 0.02859381999951438,
+      "exit_code": 0,
+      "sha256": "d10c79ae54a798ee54bc8fc0ad67c2396193fc9fb780afd8a7eb350c7eb66611"
+    },
+    {
+      "label": "base-image-files",
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        ".local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/base_review.py"
+      ],
+      "started_utc": "2026-10-27T03:38:12.728792+00:00",
+      "elapsed_seconds": 2.58401614000104,
+      "exit_code": 1,
+      "sha256": "9743a9be44747f7ab1ec0476ea70b67cd9617471546dd50bcf2502c0198add56"
+    },
+    {
+      "label": "base-image-files-final",
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        ".local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/base_review.py"
+      ],
+      "started_utc": "2026-10-27T03:39:10.645019+00:00",
+      "elapsed_seconds": 2.549954740999965,
+      "exit_code": 0,
+      "sha256": "efd9188d8f7c4818e8ac46fce69f859260ec3776fad11641b3f51a904f251c4a"
+    },
+    {
+      "label": "base-key-fingerprint",
+      "argv": [
+        "gpg",
+        "--no-options",
+        "--homedir",
+        ".local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/package-review-v2/gnupg",
+        "--batch",
+        "--with-colons",
+        "--show-keys",
+        ".local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/base-pgdg.asc"
+      ],
+      "started_utc": "2026-10-27T03:39:28.393386+00:00",
+      "elapsed_seconds": 0.00256818299931183,
+      "exit_code": 0,
+      "sha256": "42e0145d959061688389fdf3d5bc591d47bcbade8ba6ecaf0491b13b3545b096"
+    },
+    {
+      "label": "unit-final",
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/unit",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        ".local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/pytest-unit",
+        "-q"
+      ],
+      "started_utc": "2026-10-27T03:41:53.967175+00:00",
+      "elapsed_seconds": 1.883753299000091,
+      "exit_code": 0,
+      "sha256": "75a3d7580a8ed43ae3f35bff1a8a366ca5d3cf6b5c1567bfdc5ce8f0606158f1"
+    },
+    {
+      "label": "ruff-final",
+      "argv": [
+        ".venv/bin/ruff",
+        "check",
+        "--no-cache",
+        "."
+      ],
+      "started_utc": "2026-10-27T03:41:55.877895+00:00",
+      "elapsed_seconds": 0.06288022799890314,
+      "exit_code": 0,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "label": "format-final",
+      "argv": [
+        ".venv/bin/ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "started_utc": "2026-10-27T03:41:55.970378+00:00",
+      "elapsed_seconds": 0.011930564000067534,
+      "exit_code": 0,
+      "sha256": "67cca57c8096c7b0f6763ed13c5b7c3a1194d2853ed367fb1800e9bfbe7442ad"
+    },
+    {
+      "label": "inventory-admission",
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        ".local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/inventory.py",
+        "admission"
+      ],
+      "started_utc": "2026-10-27T03:44:44.361028+00:00",
+      "elapsed_seconds": 0.7423792690005939,
+      "exit_code": 0,
+      "sha256": "ccd37719ff0d5ed16a7bf139f57eb8dc5aefa0b72fa2f725a198a8cf509afb8d"
+    },
+    {
+      "label": "admission",
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        ".local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/prepare_admission.py"
+      ],
+      "started_utc": "2026-10-27T03:44:45.180116+00:00",
+      "elapsed_seconds": 0.12092776299869001,
+      "exit_code": 0,
+      "sha256": "c7f22d9089b6b5a26460065e9e22da2af96f2bd5aea3e02371d64c0983deab55"
+    },
+    {
+      "label": "image-built",
+      "argv": [
+        "docker",
+        "image",
+        "inspect",
+        "dbresilience-phase3:pg18.6-pgbackrest2.60.0-3a"
+      ],
+      "started_utc": "2026-10-27T03:47:12.415683+00:00",
+      "elapsed_seconds": 0.03713870799947472,
+      "exit_code": 0,
+      "sha256": "cbc7fea2226f71733b3f0f5d6ea31ef3707769c4ff79346bdfba79d4044679ae"
+    },
+    {
+      "label": "docker-df-after-build",
+      "argv": [
+        "docker",
+        "system",
+        "df",
+        "-v"
+      ],
+      "started_utc": "2026-10-27T03:47:12.484007+00:00",
+      "elapsed_seconds": 0.09860965199914062,
+      "exit_code": 0,
+      "sha256": "8c02b3f0bbc80aa379a6d541817cba16ae3307372c41cc2b3806b23aec80a1c8"
+    },
+    {
+      "label": "storage-after-build",
+      "argv": [
+        "df",
+        "-B1",
+        "/"
+      ],
+      "started_utc": "2026-10-27T03:47:12.610208+00:00",
+      "elapsed_seconds": 0.001258591000805609,
+      "exit_code": 0,
+      "sha256": "3bb436edc36a0f32e686f721c911864251d914c7d45514a563429e5010f6c39d"
+    },
+    {
+      "label": "inventory-after",
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        ".local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/inventory.py",
+        "after"
+      ],
+      "started_utc": "2026-10-27T03:52:30.359876+00:00",
+      "elapsed_seconds": 0.5200705650022428,
+      "exit_code": 0,
+      "sha256": "4234eb99c273a1dd974851c038f5a753631423abcb042ce53d3d63e73f80c170"
+    },
+    {
+      "label": "docker-df-final",
+      "argv": [
+        "docker",
+        "system",
+        "df"
+      ],
+      "started_utc": "2026-10-27T03:52:30.904424+00:00",
+      "elapsed_seconds": 0.11003718100255355,
+      "exit_code": 0,
+      "sha256": "1dff18d96435a4230f424b54c7d11f858889295fb9b591a31b890d966d840608"
+    },
+    {
+      "label": "storage-final",
+      "argv": [
+        "df",
+        "-B1",
+        "/"
+      ],
+      "started_utc": "2026-10-27T03:52:31.043198+00:00",
+      "elapsed_seconds": 0.0023536209992016666,
+      "exit_code": 0,
+      "sha256": "54d4919bd8f46f12e14def43654d1fc8bf267db64b025b2380b81c8ec3df6e0c"
+    },
+    {
+      "label": "filesystem-docker",
+      "argv": [
+        "findmnt",
+        "-T",
+        "/var/lib/docker"
+      ],
+      "started_utc": "2026-10-27T03:52:31.071888+00:00",
+      "elapsed_seconds": 0.008649046998471022,
+      "exit_code": 0,
+      "sha256": "b4d8bd1542dc3fb8608c7e86f2f42de7cbaf399138a49c221b8a20c29d4f281e"
+    },
+    {
+      "label": "filesystem-containerd",
+      "argv": [
+        "findmnt",
+        "-T",
+        "/var/lib/containerd"
+      ],
+      "started_utc": "2026-10-27T03:52:31.111073+00:00",
+      "elapsed_seconds": 0.0018588750026538037,
+      "exit_code": 0,
+      "sha256": "b4d8bd1542dc3fb8608c7e86f2f42de7cbaf399138a49c221b8a20c29d4f281e"
+    },
+    {
+      "label": "planner-refusal",
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "scripts/phase3_plan.py",
+        "full",
+        "--execute"
+      ],
+      "started_utc": "2026-10-27T03:52:31.180932+00:00",
+      "elapsed_seconds": 0.1547469600009208,
+      "exit_code": 2,
+      "sha256": "815be68c08e3babbf6ddf1a30f33efc431cf02ab5ed5320e9642bd50f9e19b59"
+    },
+    {
+      "label": "entrypoint-refusal",
+      "argv": [
+        "/bin/sh",
+        "infra/pgbackrest/stage3a-lock.sh"
+      ],
+      "started_utc": "2026-10-27T03:52:31.359486+00:00",
+      "elapsed_seconds": 0.0017048749978130218,
+      "exit_code": 78,
+      "sha256": "48428b030eb25475d210d838cf1ce3714839b1086f557dfc7385e9d24aba603c"
+    },
+    {
+      "label": "compose-static",
+      "argv": [
+        "docker",
+        "compose",
+        "--env-file",
+        "/dev/null",
+        "--file",
+        "compose.phase3.yaml",
+        "--profile",
+        "inspection",
+        "--profile",
+        "recovery",
+        "config",
+        "--format",
+        "json",
+        "--no-path-resolution"
+      ],
+      "started_utc": "2026-10-27T04:02:41.848763+00:00",
+      "elapsed_seconds": 0.09603781199984951,
+      "exit_code": 0,
+      "sha256": "7596534c5a059e45d7085361f99578f5c5126c0f7f49f3b8fe73afc817f425fd"
+    },
+    {
+      "label": "configuration-static",
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "scripts/check_phase3_configuration.py",
+        ".local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/compose-static.txt"
+      ],
+      "started_utc": "2026-10-27T04:02:41.976577+00:00",
+      "elapsed_seconds": 0.03156794999813428,
+      "exit_code": 0,
+      "sha256": "1138876d2c5392ad48598f2fc7decdea07c48ea0566bf44e949a1eae18bdbc42"
+    },
+    {
+      "label": "static-final",
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        ".local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/static_checks.py"
+      ],
+      "started_utc": "2026-10-27T04:02:42.035629+00:00",
+      "elapsed_seconds": 0.14130687899887562,
+      "exit_code": 0,
+      "sha256": "a562d409fd037b0110c248ad4820cbd01c1b7b0952a095e146fffad896882442"
+    },
+    {
+      "label": "diff-check",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "diff",
+        "--check",
+        "4d278e6cd3b76d6f8c1c34e0a744cbf2ebff069f"
+      ],
+      "started_utc": "2026-10-27T04:02:42.204111+00:00",
+      "elapsed_seconds": 0.004274997001630254,
+      "exit_code": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "python-version",
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "--version"
+      ],
+      "started_utc": "2026-10-27T04:03:53.746904+00:00",
+      "elapsed_seconds": 0.0016301020004902966,
+      "exit_code": 0,
+      "sha256": "f615dc9512de8b165e2b595e5cdc608a3ba7927ae92f959c5b42ec3d58e2ffa8"
+    },
+    {
+      "label": "git-final",
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "status",
+        "--short",
+        "--branch",
+        "--untracked-files=all"
+      ],
+      "started_utc": "2026-10-27T04:03:53.776683+00:00",
+      "elapsed_seconds": 0.0029025090007053223,
+      "exit_code": 0,
+      "sha256": "d0971a63dab423e017a1d7277273882a12934bd89e84a8844469da4ffddf2ff3"
+    }
+  ],
+  "build": {
+    "argv": [
+      "docker",
+      "--config",
+      "<PROJECT_ROOT>/.local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/docker-config",
+      "--host=unix:///var/run/docker.sock",
+      "build",
+      "--platform=linux/amd64",
+      "--pull=false",
+      "--progress=plain",
+      "--file",
+      "infra/pgbackrest/Dockerfile",
+      "--tag",
+      "dbresilience-phase3:pg18.6-pgbackrest2.60.0-3a",
+      "--iidfile",
+      "<PROJECT_ROOT>/.local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/built-image.id",
+      "-"
+    ],
+    "stdin": "context.tar",
+    "env": {
+      "PATH": "/usr/local/bin:/usr/bin:/bin",
+      "LANG": "C",
+      "DOCKER_BUILDKIT": "1"
+    },
+    "started_utc": "2026-10-27T03:46:14.259720+00:00",
+    "timeout_seconds": 600
+  },
+  "validation_commands": [
+    {
+      "label": "validation-00-create",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "container",
+        "create",
+        "--name",
+        "dbresilience-phase3-gate1-2c23ee01-00",
+        "--rm",
+        "--pull=never",
+        "--network=none",
+        "--ipc=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "--pids-limit=32",
+        "--memory=128m",
+        "--cpus=1",
+        "--log-driver=none",
+        "--user=999:999",
+        "--label=org.dbresilience.scope=phase3-image-validation",
+        "--label=org.dbresilience.gate=3b-1",
+        "--mount=type=tmpfs,destination=/var/lib/postgresql,tmpfs-size=1048576,tmpfs-mode=0700,readonly",
+        "--entrypoint=/usr/lib/postgresql/18/bin/postgres",
+        "sha256:4719a8c7563c0d9b949809589710046cec0da3bfce7a29ba665c57c848f4701a",
+        "--version"
+      ],
+      "exit_code": 0,
+      "sha256": "274f365baa53f7949b3c2a600611531fe96874419ab7ed4f009072618fc01957"
+    },
+    {
+      "label": "validation-00-inspect",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "container",
+        "inspect",
+        "2f7956b5add1cc587adb998749fde8ff082fa979d353dfdbb221ec0fc3c88a48"
+      ],
+      "exit_code": 0,
+      "sha256": "c4404d2bb6c19f2e69315ccf2733025c64574e4751e41bf3ba3a6ebf836d936e"
+    },
+    {
+      "label": "validation-00-volumes-before",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "volume",
+        "ls",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "sha256": "f7d1c9bcc6f903198cd9d3b9f8e6f293f482830dc9117589f407a0ce5ddafa11"
+    },
+    {
+      "label": "validation-00-run",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "container",
+        "start",
+        "--attach",
+        "2f7956b5add1cc587adb998749fde8ff082fa979d353dfdbb221ec0fc3c88a48"
+      ],
+      "exit_code": 0,
+      "sha256": "9aece29b28635c507fa0a37f163aa284db4ed62738eca120deea9451c6dc24c4"
+    },
+    {
+      "label": "validation-00-containers-after",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "container",
+        "ls",
+        "--all",
+        "--no-trunc",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "sha256": "e5cf636d1bd029000a5c0a4a0e02e4d64205d18520c3f6052676a377d555a693"
+    },
+    {
+      "label": "validation-00-volumes-after",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "volume",
+        "ls",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "sha256": "f7d1c9bcc6f903198cd9d3b9f8e6f293f482830dc9117589f407a0ce5ddafa11"
+    },
+    {
+      "label": "validation-01-create",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "container",
+        "create",
+        "--name",
+        "dbresilience-phase3-gate1-2c23ee01-01",
+        "--rm",
+        "--pull=never",
+        "--network=none",
+        "--ipc=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "--pids-limit=32",
+        "--memory=128m",
+        "--cpus=1",
+        "--log-driver=none",
+        "--user=999:999",
+        "--label=org.dbresilience.scope=phase3-image-validation",
+        "--label=org.dbresilience.gate=3b-1",
+        "--mount=type=tmpfs,destination=/var/lib/postgresql,tmpfs-size=1048576,tmpfs-mode=0700,readonly",
+        "--entrypoint=/usr/bin/pgbackrest",
+        "sha256:4719a8c7563c0d9b949809589710046cec0da3bfce7a29ba665c57c848f4701a",
+        "version"
+      ],
+      "exit_code": 0,
+      "sha256": "7b1ec1bd4eafdf5e3d0a70936274c283045f061b5b950b549b0343f934b96088"
+    },
+    {
+      "label": "validation-01-inspect",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "container",
+        "inspect",
+        "41f3df988fc786da14ff3accdc97eb959cacb949009ba2ff298cfdbfbc5db560"
+      ],
+      "exit_code": 0,
+      "sha256": "af7cc5beb48254e14f7a90ca499f6e6458ff687fa93c2c9e3c72c2e1fbb9c485"
+    },
+    {
+      "label": "validation-01-volumes-before",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "volume",
+        "ls",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "sha256": "f7d1c9bcc6f903198cd9d3b9f8e6f293f482830dc9117589f407a0ce5ddafa11"
+    },
+    {
+      "label": "validation-01-run",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "container",
+        "start",
+        "--attach",
+        "41f3df988fc786da14ff3accdc97eb959cacb949009ba2ff298cfdbfbc5db560"
+      ],
+      "exit_code": 0,
+      "sha256": "92749328f83e3ba4c0eaacb37a7e4e86e35bb820dd53c2c466fb219b22647918"
+    },
+    {
+      "label": "validation-01-containers-after",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "container",
+        "ls",
+        "--all",
+        "--no-trunc",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "sha256": "e5cf636d1bd029000a5c0a4a0e02e4d64205d18520c3f6052676a377d555a693"
+    },
+    {
+      "label": "validation-01-volumes-after",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "volume",
+        "ls",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "sha256": "f7d1c9bcc6f903198cd9d3b9f8e6f293f482830dc9117589f407a0ce5ddafa11"
+    },
+    {
+      "label": "validation-02-create",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "container",
+        "create",
+        "--name",
+        "dbresilience-phase3-gate1-2c23ee01-02",
+        "--rm",
+        "--pull=never",
+        "--network=none",
+        "--ipc=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "--pids-limit=32",
+        "--memory=128m",
+        "--cpus=1",
+        "--log-driver=none",
+        "--user=999:999",
+        "--label=org.dbresilience.scope=phase3-image-validation",
+        "--label=org.dbresilience.gate=3b-1",
+        "--mount=type=tmpfs,destination=/var/lib/postgresql,tmpfs-size=1048576,tmpfs-mode=0700,readonly",
+        "--entrypoint=/usr/bin/id",
+        "sha256:4719a8c7563c0d9b949809589710046cec0da3bfce7a29ba665c57c848f4701a",
+        "postgres"
+      ],
+      "exit_code": 0,
+      "sha256": "466618e075cb7dc5a3ce6f5a3815c6360d8a423c059abc0d54f3d9db50ea8fca"
+    },
+    {
+      "label": "validation-02-inspect",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "container",
+        "inspect",
+        "9069d22aa32443627064a4b95f8ec9e7f2e36e8aaa73c59d69f5f8fa167bb29b"
+      ],
+      "exit_code": 0,
+      "sha256": "0dc839c30e33da587a0f9cf9965fd3e6d6ee0d225081af5269646d5c53dced0a"
+    },
+    {
+      "label": "validation-02-volumes-before",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "volume",
+        "ls",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "sha256": "f7d1c9bcc6f903198cd9d3b9f8e6f293f482830dc9117589f407a0ce5ddafa11"
+    },
+    {
+      "label": "validation-02-run",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "container",
+        "start",
+        "--attach",
+        "9069d22aa32443627064a4b95f8ec9e7f2e36e8aaa73c59d69f5f8fa167bb29b"
+      ],
+      "exit_code": 0,
+      "sha256": "415153436f8b44da97db71247de9fce344fb7a309dd794c91a6b459d8e2f234d"
+    },
+    {
+      "label": "validation-02-containers-after",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "container",
+        "ls",
+        "--all",
+        "--no-trunc",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "sha256": "e5cf636d1bd029000a5c0a4a0e02e4d64205d18520c3f6052676a377d555a693"
+    },
+    {
+      "label": "validation-02-volumes-after",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "volume",
+        "ls",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "sha256": "f7d1c9bcc6f903198cd9d3b9f8e6f293f482830dc9117589f407a0ce5ddafa11"
+    },
+    {
+      "label": "validation-03-create",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "container",
+        "create",
+        "--name",
+        "dbresilience-phase3-gate1-2c23ee01-03",
+        "--rm",
+        "--pull=never",
+        "--network=none",
+        "--ipc=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "--pids-limit=32",
+        "--memory=128m",
+        "--cpus=1",
+        "--log-driver=none",
+        "--user=999:999",
+        "--label=org.dbresilience.scope=phase3-image-validation",
+        "--label=org.dbresilience.gate=3b-1",
+        "--mount=type=tmpfs,destination=/var/lib/postgresql,tmpfs-size=1048576,tmpfs-mode=0700,readonly",
+        "--entrypoint=/usr/bin/dpkg-query",
+        "sha256:4719a8c7563c0d9b949809589710046cec0da3bfce7a29ba665c57c848f4701a",
+        "-W",
+        "-f=${binary:Package}\t${Version}\n"
+      ],
+      "exit_code": 0,
+      "sha256": "9dfdb3dc74df41a65399009ec1f60b1c87d128ebe2d91c291689830ec759d9c8"
+    },
+    {
+      "label": "validation-03-inspect",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "container",
+        "inspect",
+        "97c25f9922b096feabc7e9f13495b0456edb966a1ef9e2d6b00fbe88021459fa"
+      ],
+      "exit_code": 0,
+      "sha256": "adae22e1ee3582319365bbfc6383b89146ac940e91338835820622d00de697bf"
+    },
+    {
+      "label": "validation-03-volumes-before",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "volume",
+        "ls",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "sha256": "f7d1c9bcc6f903198cd9d3b9f8e6f293f482830dc9117589f407a0ce5ddafa11"
+    },
+    {
+      "label": "validation-03-run",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "container",
+        "start",
+        "--attach",
+        "97c25f9922b096feabc7e9f13495b0456edb966a1ef9e2d6b00fbe88021459fa"
+      ],
+      "exit_code": 0,
+      "sha256": "d9203abe2aa15d06b2ab04384155d492942cafd77f724ae1178b0a7c37b9df33"
+    },
+    {
+      "label": "validation-03-containers-after",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "container",
+        "ls",
+        "--all",
+        "--no-trunc",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "sha256": "e5cf636d1bd029000a5c0a4a0e02e4d64205d18520c3f6052676a377d555a693"
+    },
+    {
+      "label": "validation-03-volumes-after",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "volume",
+        "ls",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "sha256": "f7d1c9bcc6f903198cd9d3b9f8e6f293f482830dc9117589f407a0ce5ddafa11"
+    },
+    {
+      "label": "validation-04-create",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "container",
+        "create",
+        "--name",
+        "dbresilience-phase3-gate1-2c23ee01-04",
+        "--rm",
+        "--pull=never",
+        "--network=none",
+        "--ipc=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "--pids-limit=32",
+        "--memory=128m",
+        "--cpus=1",
+        "--log-driver=none",
+        "--user=999:999",
+        "--label=org.dbresilience.scope=phase3-image-validation",
+        "--label=org.dbresilience.gate=3b-1",
+        "--mount=type=tmpfs,destination=/var/lib/postgresql,tmpfs-size=1048576,tmpfs-mode=0700,readonly",
+        "--entrypoint=/usr/bin/sha256sum",
+        "sha256:4719a8c7563c0d9b949809589710046cec0da3bfce7a29ba665c57c848f4701a",
+        "/usr/bin/pgbackrest",
+        "/etc/pgbackrest/pgbackrest.conf",
+        "/etc/pgbackrest/recovery.conf",
+        "/etc/postgresql/phase3.conf",
+        "/etc/postgresql/pg_hba.conf",
+        "/etc/postgresql/pg_ident.conf",
+        "/opt/dbresilience/stage3a-lock.sh"
+      ],
+      "exit_code": 0,
+      "sha256": "2296d719f88ff4acdbf30f769f1202dbb01b55794df90124dfd2200f50b2ef5e"
+    },
+    {
+      "label": "validation-04-inspect",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "container",
+        "inspect",
+        "145ea2c200e194dece9166844a0ca4f8bc97586a9036faa585f79bcf7b130c89"
+      ],
+      "exit_code": 0,
+      "sha256": "ecb417f53581265eed84b0ed3f89b94d3e6225b98c12f811c805e6e341de1bbe"
+    },
+    {
+      "label": "validation-04-volumes-before",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "volume",
+        "ls",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "sha256": "f7d1c9bcc6f903198cd9d3b9f8e6f293f482830dc9117589f407a0ce5ddafa11"
+    },
+    {
+      "label": "validation-04-run",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "container",
+        "start",
+        "--attach",
+        "145ea2c200e194dece9166844a0ca4f8bc97586a9036faa585f79bcf7b130c89"
+      ],
+      "exit_code": 0,
+      "sha256": "75ddf88851149a7647de1a0bb72ae5e1a261e6215d3b07fe33ca4ce4eb26bdac"
+    },
+    {
+      "label": "validation-04-containers-after",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "container",
+        "ls",
+        "--all",
+        "--no-trunc",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "sha256": "e5cf636d1bd029000a5c0a4a0e02e4d64205d18520c3f6052676a377d555a693"
+    },
+    {
+      "label": "validation-04-volumes-after",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "volume",
+        "ls",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "sha256": "f7d1c9bcc6f903198cd9d3b9f8e6f293f482830dc9117589f407a0ce5ddafa11"
+    },
+    {
+      "label": "validation-05-create",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "container",
+        "create",
+        "--name",
+        "dbresilience-phase3-gate1-2c23ee01-05",
+        "--rm",
+        "--pull=never",
+        "--network=none",
+        "--ipc=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "--pids-limit=32",
+        "--memory=128m",
+        "--cpus=1",
+        "--log-driver=none",
+        "--user=999:999",
+        "--label=org.dbresilience.scope=phase3-image-validation",
+        "--label=org.dbresilience.gate=3b-1",
+        "--mount=type=tmpfs,destination=/var/lib/postgresql,tmpfs-size=1048576,tmpfs-mode=0700,readonly",
+        "--entrypoint=/usr/bin/stat",
+        "sha256:4719a8c7563c0d9b949809589710046cec0da3bfce7a29ba665c57c848f4701a",
+        "--format=%u:%g %a %F %n",
+        "/etc/pgbackrest/pgbackrest.conf",
+        "/etc/pgbackrest/recovery.conf",
+        "/etc/postgresql/phase3.conf",
+        "/etc/postgresql/pg_hba.conf",
+        "/etc/postgresql/pg_ident.conf",
+        "/opt/dbresilience/stage3a-lock.sh",
+        "/var/lib/pgbackrest"
+      ],
+      "exit_code": 0,
+      "sha256": "3ab710204fe883ef9de2984cb8f0d07b461d14abf1d4bcc3716066dc82501e1e"
+    },
+    {
+      "label": "validation-05-inspect",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "container",
+        "inspect",
+        "fef8a34a21806ac11c33421b08037f0d93ce25329d3c7bf25602d49d1f4c8057"
+      ],
+      "exit_code": 0,
+      "sha256": "a5e1e7de94bae6e921390aa3eb9c45f30e79cfe85fc34ee502b8e402fb268383"
+    },
+    {
+      "label": "validation-05-volumes-before",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "volume",
+        "ls",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "sha256": "f7d1c9bcc6f903198cd9d3b9f8e6f293f482830dc9117589f407a0ce5ddafa11"
+    },
+    {
+      "label": "validation-05-run",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "container",
+        "start",
+        "--attach",
+        "fef8a34a21806ac11c33421b08037f0d93ce25329d3c7bf25602d49d1f4c8057"
+      ],
+      "exit_code": 0,
+      "sha256": "b88291d1f0d4a63008f32c086629b581fd8158c54fb73b3cfa290daf2367691a"
+    },
+    {
+      "label": "validation-05-containers-after",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "container",
+        "ls",
+        "--all",
+        "--no-trunc",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "sha256": "e5cf636d1bd029000a5c0a4a0e02e4d64205d18520c3f6052676a377d555a693"
+    },
+    {
+      "label": "validation-05-volumes-after",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "volume",
+        "ls",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "sha256": "f7d1c9bcc6f903198cd9d3b9f8e6f293f482830dc9117589f407a0ce5ddafa11"
+    },
+    {
+      "label": "validation-06-create",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "container",
+        "create",
+        "--name",
+        "dbresilience-phase3-gate1-2c23ee01-06",
+        "--rm",
+        "--pull=never",
+        "--network=none",
+        "--ipc=none",
+        "--read-only",
+        "--cap-drop=ALL",
+        "--security-opt=no-new-privileges:true",
+        "--pids-limit=32",
+        "--memory=128m",
+        "--cpus=1",
+        "--log-driver=none",
+        "--user=999:999",
+        "--label=org.dbresilience.scope=phase3-image-validation",
+        "--label=org.dbresilience.gate=3b-1",
+        "--mount=type=tmpfs,destination=/var/lib/postgresql,tmpfs-size=1048576,tmpfs-mode=0700,readonly",
+        "--entrypoint=/usr/bin/readlink",
+        "sha256:4719a8c7563c0d9b949809589710046cec0da3bfce7a29ba665c57c848f4701a",
+        "-e",
+        "/usr/bin/pgbackrest",
+        "/usr/lib/postgresql/18/bin/postgres"
+      ],
+      "exit_code": 0,
+      "sha256": "51dbaa66404def7f868a967b2195b3943de86322970fd500e72747c1c63dccb4"
+    },
+    {
+      "label": "validation-06-inspect",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "container",
+        "inspect",
+        "382c4a929c11e11143243c34e71d8fee4bd49a25c493cd0edf5a1a2ea7b6ebc1"
+      ],
+      "exit_code": 0,
+      "sha256": "fdf33c27423b21b3d30623bbf8ca52bf4e6e425aac949797a0de63e1d0a10c03"
+    },
+    {
+      "label": "validation-06-volumes-before",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "volume",
+        "ls",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "sha256": "f7d1c9bcc6f903198cd9d3b9f8e6f293f482830dc9117589f407a0ce5ddafa11"
+    },
+    {
+      "label": "validation-06-run",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "container",
+        "start",
+        "--attach",
+        "382c4a929c11e11143243c34e71d8fee4bd49a25c493cd0edf5a1a2ea7b6ebc1"
+      ],
+      "exit_code": 0,
+      "sha256": "45175ba9909b6395681187f207927483dbf893a62a75ca35f95e28f87de544ee"
+    },
+    {
+      "label": "validation-06-containers-after",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "container",
+        "ls",
+        "--all",
+        "--no-trunc",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "sha256": "e5cf636d1bd029000a5c0a4a0e02e4d64205d18520c3f6052676a377d555a693"
+    },
+    {
+      "label": "validation-06-volumes-after",
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "volume",
+        "ls",
+        "--quiet"
+      ],
+      "exit_code": 0,
+      "sha256": "f7d1c9bcc6f903198cd9d3b9f8e6f293f482830dc9117589f407a0ce5ddafa11"
+    }
+  ],
+  "inventory_commands": {
+    "before": [
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "container",
+          "ls",
+          "--all",
+          "--no-trunc",
+          "--quiet"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "container",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .State}}\n{{json .Image}}\n{{json .Config.Image}}\n{{json .Config.Labels}}\n{{json .Mounts}}\n{{json .NetworkSettings.Networks}}\n{{json .RestartCount}}\n{{json .HostConfig.RestartPolicy}}\n{{json (index .Config \"Entrypoint\")}}\n{{json (index .Config \"Cmd\")}}",
+          "f4f0527322c97dc60c3c4c5f1c0f4ae17f2ee084eefd33a73f5c348b55b29851"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "container",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .State}}\n{{json .Image}}\n{{json .Config.Image}}\n{{json .Config.Labels}}\n{{json .Mounts}}\n{{json .NetworkSettings.Networks}}\n{{json .RestartCount}}\n{{json .HostConfig.RestartPolicy}}\n{{json (index .Config \"Entrypoint\")}}\n{{json (index .Config \"Cmd\")}}",
+          "d28803f46f60322bdc82c0f1ec6c3d8de54b2b1e528460390787f05d745cae1c"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "container",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .State}}\n{{json .Image}}\n{{json .Config.Image}}\n{{json .Config.Labels}}\n{{json .Mounts}}\n{{json .NetworkSettings.Networks}}\n{{json .RestartCount}}\n{{json .HostConfig.RestartPolicy}}\n{{json (index .Config \"Entrypoint\")}}\n{{json (index .Config \"Cmd\")}}",
+          "dd402dfe6fce5d8e43662d8a93dededf6ba5d9ac5bc7587a7ddf3bceede56b87"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "volume",
+          "ls",
+          "--quiet"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "volume",
+          "inspect",
+          "--format",
+          "{{json .Name}}\n{{json .CreatedAt}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Options}}\n{{json .Labels}}\n{{json .Mountpoint}}",
+          "dbresilience_fresh_phase1_20261024_pgdata"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "volume",
+          "inspect",
+          "--format",
+          "{{json .Name}}\n{{json .CreatedAt}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Options}}\n{{json .Labels}}\n{{json .Mountpoint}}",
+          "dbresilience_lab_pgdata"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "volume",
+          "inspect",
+          "--format",
+          "{{json .Name}}\n{{json .CreatedAt}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Options}}\n{{json .Labels}}\n{{json .Mountpoint}}",
+          "dbresilience_phase2_crash_pgdata"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "volume",
+          "inspect",
+          "--format",
+          "{{json .Name}}\n{{json .CreatedAt}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Options}}\n{{json .Labels}}\n{{json .Mountpoint}}",
+          "proyectoschamba_oracle_data"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "network",
+          "ls",
+          "--no-trunc",
+          "--quiet"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "network",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Internal}}\n{{json .Labels}}\n{{json .Containers}}",
+          "05c9fbfec2149c049a7b8de80c13e7661bbddc5b1171c232811ab0e786a086c3"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "network",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Internal}}\n{{json .Labels}}\n{{json .Containers}}",
+          "c7a663f18ed9ffb33550793514ded634b57f64e0abc17352f2557fb4cd301483"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "network",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Internal}}\n{{json .Labels}}\n{{json .Containers}}",
+          "ddc579f7921a29ced4ee00f8cf8c55d62d96fcb7a5c702cf7914fe65779a0ac3"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "network",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Internal}}\n{{json .Labels}}\n{{json .Containers}}",
+          "da287d8cc5281a26b5830b69770bbd6e8ac04beaa7f3541f8f20fd6171a4dbb8"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "network",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Internal}}\n{{json .Labels}}\n{{json .Containers}}",
+          "a85268d562d082554d1db1c7e6b2a809e96803360358c96bd9480db5e390e238"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "network",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Internal}}\n{{json .Labels}}\n{{json .Containers}}",
+          "572f4c3fb9109f2b2413ed73249ad103984c2123d2446a25082d9146a460bfdd"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "network",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Internal}}\n{{json .Labels}}\n{{json .Containers}}",
+          "08b6649d60f3467e67db262ac22d3246ce5aa59b3091d8d8fcdc76b84fd992e3"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "image",
+          "ls",
+          "--quiet",
+          "--no-trunc"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "image",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .RepoTags}}\n{{json .RepoDigests}}\n{{json .Created}}\n{{json .Architecture}}\n{{json .Os}}\n{{json .Size}}\n{{json (index .Config \"Entrypoint\")}}\n{{json (index .Config \"Cmd\")}}\n{{json (index .Config \"Volumes\")}}\n{{json (index .Config \"User\")}}\n{{json .RootFS.Layers}}",
+          "sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "image",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .RepoTags}}\n{{json .RepoDigests}}\n{{json .Created}}\n{{json .Architecture}}\n{{json .Os}}\n{{json .Size}}\n{{json (index .Config \"Entrypoint\")}}\n{{json (index .Config \"Cmd\")}}\n{{json (index .Config \"Volumes\")}}\n{{json (index .Config \"User\")}}\n{{json .RootFS.Layers}}",
+          "sha256:6d61d267a3b978c24c5ac1790e62e927416a0aec446bd86e4b3a1527562757bd"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "image",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .RepoTags}}\n{{json .RepoDigests}}\n{{json .Created}}\n{{json .Architecture}}\n{{json .Os}}\n{{json .Size}}\n{{json (index .Config \"Entrypoint\")}}\n{{json (index .Config \"Cmd\")}}\n{{json (index .Config \"Volumes\")}}\n{{json (index .Config \"User\")}}\n{{json .RootFS.Layers}}",
+          "sha256:2a6d1b737d8633daf0b1002ca78892235f25a79413801548492f0046765fae68"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "image",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .RepoTags}}\n{{json .RepoDigests}}\n{{json .Created}}\n{{json .Architecture}}\n{{json .Os}}\n{{json .Size}}\n{{json (index .Config \"Entrypoint\")}}\n{{json (index .Config \"Cmd\")}}\n{{json (index .Config \"Volumes\")}}\n{{json (index .Config \"User\")}}\n{{json .RootFS.Layers}}",
+          "sha256:ef54e839ef541993b4e87f25e752f7cf4238fa55f017957c2eb44077083d7a6a"
+        ],
+        "exit_code": 0
+      }
+    ],
+    "admission": [
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "container",
+          "ls",
+          "--all",
+          "--no-trunc",
+          "--quiet"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "container",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .State}}\n{{json .Image}}\n{{json .Config.Image}}\n{{json .Config.Labels}}\n{{json .Mounts}}\n{{json .NetworkSettings.Networks}}\n{{json .RestartCount}}\n{{json .HostConfig.RestartPolicy}}\n{{json (index .Config \"Entrypoint\")}}\n{{json (index .Config \"Cmd\")}}",
+          "f4f0527322c97dc60c3c4c5f1c0f4ae17f2ee084eefd33a73f5c348b55b29851"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "container",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .State}}\n{{json .Image}}\n{{json .Config.Image}}\n{{json .Config.Labels}}\n{{json .Mounts}}\n{{json .NetworkSettings.Networks}}\n{{json .RestartCount}}\n{{json .HostConfig.RestartPolicy}}\n{{json (index .Config \"Entrypoint\")}}\n{{json (index .Config \"Cmd\")}}",
+          "d28803f46f60322bdc82c0f1ec6c3d8de54b2b1e528460390787f05d745cae1c"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "container",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .State}}\n{{json .Image}}\n{{json .Config.Image}}\n{{json .Config.Labels}}\n{{json .Mounts}}\n{{json .NetworkSettings.Networks}}\n{{json .RestartCount}}\n{{json .HostConfig.RestartPolicy}}\n{{json (index .Config \"Entrypoint\")}}\n{{json (index .Config \"Cmd\")}}",
+          "dd402dfe6fce5d8e43662d8a93dededf6ba5d9ac5bc7587a7ddf3bceede56b87"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "volume",
+          "ls",
+          "--quiet"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "volume",
+          "inspect",
+          "--format",
+          "{{json .Name}}\n{{json .CreatedAt}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Options}}\n{{json .Labels}}\n{{json .Mountpoint}}",
+          "dbresilience_fresh_phase1_20261024_pgdata"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "volume",
+          "inspect",
+          "--format",
+          "{{json .Name}}\n{{json .CreatedAt}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Options}}\n{{json .Labels}}\n{{json .Mountpoint}}",
+          "dbresilience_lab_pgdata"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "volume",
+          "inspect",
+          "--format",
+          "{{json .Name}}\n{{json .CreatedAt}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Options}}\n{{json .Labels}}\n{{json .Mountpoint}}",
+          "dbresilience_phase2_crash_pgdata"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "volume",
+          "inspect",
+          "--format",
+          "{{json .Name}}\n{{json .CreatedAt}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Options}}\n{{json .Labels}}\n{{json .Mountpoint}}",
+          "proyectoschamba_oracle_data"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "network",
+          "ls",
+          "--no-trunc",
+          "--quiet"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "network",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Internal}}\n{{json .Labels}}\n{{json .Containers}}",
+          "05c9fbfec2149c049a7b8de80c13e7661bbddc5b1171c232811ab0e786a086c3"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "network",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Internal}}\n{{json .Labels}}\n{{json .Containers}}",
+          "c7a663f18ed9ffb33550793514ded634b57f64e0abc17352f2557fb4cd301483"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "network",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Internal}}\n{{json .Labels}}\n{{json .Containers}}",
+          "ddc579f7921a29ced4ee00f8cf8c55d62d96fcb7a5c702cf7914fe65779a0ac3"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "network",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Internal}}\n{{json .Labels}}\n{{json .Containers}}",
+          "da287d8cc5281a26b5830b69770bbd6e8ac04beaa7f3541f8f20fd6171a4dbb8"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "network",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Internal}}\n{{json .Labels}}\n{{json .Containers}}",
+          "a85268d562d082554d1db1c7e6b2a809e96803360358c96bd9480db5e390e238"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "network",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Internal}}\n{{json .Labels}}\n{{json .Containers}}",
+          "572f4c3fb9109f2b2413ed73249ad103984c2123d2446a25082d9146a460bfdd"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "network",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Internal}}\n{{json .Labels}}\n{{json .Containers}}",
+          "08b6649d60f3467e67db262ac22d3246ce5aa59b3091d8d8fcdc76b84fd992e3"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "image",
+          "ls",
+          "--quiet",
+          "--no-trunc"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "image",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .RepoTags}}\n{{json .RepoDigests}}\n{{json .Created}}\n{{json .Architecture}}\n{{json .Os}}\n{{json .Size}}\n{{json (index .Config \"Entrypoint\")}}\n{{json (index .Config \"Cmd\")}}\n{{json (index .Config \"Volumes\")}}\n{{json (index .Config \"User\")}}\n{{json .RootFS.Layers}}",
+          "sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "image",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .RepoTags}}\n{{json .RepoDigests}}\n{{json .Created}}\n{{json .Architecture}}\n{{json .Os}}\n{{json .Size}}\n{{json (index .Config \"Entrypoint\")}}\n{{json (index .Config \"Cmd\")}}\n{{json (index .Config \"Volumes\")}}\n{{json (index .Config \"User\")}}\n{{json .RootFS.Layers}}",
+          "sha256:6d61d267a3b978c24c5ac1790e62e927416a0aec446bd86e4b3a1527562757bd"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "image",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .RepoTags}}\n{{json .RepoDigests}}\n{{json .Created}}\n{{json .Architecture}}\n{{json .Os}}\n{{json .Size}}\n{{json (index .Config \"Entrypoint\")}}\n{{json (index .Config \"Cmd\")}}\n{{json (index .Config \"Volumes\")}}\n{{json (index .Config \"User\")}}\n{{json .RootFS.Layers}}",
+          "sha256:2a6d1b737d8633daf0b1002ca78892235f25a79413801548492f0046765fae68"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "image",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .RepoTags}}\n{{json .RepoDigests}}\n{{json .Created}}\n{{json .Architecture}}\n{{json .Os}}\n{{json .Size}}\n{{json (index .Config \"Entrypoint\")}}\n{{json (index .Config \"Cmd\")}}\n{{json (index .Config \"Volumes\")}}\n{{json (index .Config \"User\")}}\n{{json .RootFS.Layers}}",
+          "sha256:ef54e839ef541993b4e87f25e752f7cf4238fa55f017957c2eb44077083d7a6a"
+        ],
+        "exit_code": 0
+      }
+    ],
+    "after": [
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "container",
+          "ls",
+          "--all",
+          "--no-trunc",
+          "--quiet"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "container",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .State}}\n{{json .Image}}\n{{json .Config.Image}}\n{{json .Config.Labels}}\n{{json .Mounts}}\n{{json .NetworkSettings.Networks}}\n{{json .RestartCount}}\n{{json .HostConfig.RestartPolicy}}\n{{json (index .Config \"Entrypoint\")}}\n{{json (index .Config \"Cmd\")}}",
+          "f4f0527322c97dc60c3c4c5f1c0f4ae17f2ee084eefd33a73f5c348b55b29851"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "container",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .State}}\n{{json .Image}}\n{{json .Config.Image}}\n{{json .Config.Labels}}\n{{json .Mounts}}\n{{json .NetworkSettings.Networks}}\n{{json .RestartCount}}\n{{json .HostConfig.RestartPolicy}}\n{{json (index .Config \"Entrypoint\")}}\n{{json (index .Config \"Cmd\")}}",
+          "d28803f46f60322bdc82c0f1ec6c3d8de54b2b1e528460390787f05d745cae1c"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "container",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .State}}\n{{json .Image}}\n{{json .Config.Image}}\n{{json .Config.Labels}}\n{{json .Mounts}}\n{{json .NetworkSettings.Networks}}\n{{json .RestartCount}}\n{{json .HostConfig.RestartPolicy}}\n{{json (index .Config \"Entrypoint\")}}\n{{json (index .Config \"Cmd\")}}",
+          "dd402dfe6fce5d8e43662d8a93dededf6ba5d9ac5bc7587a7ddf3bceede56b87"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "volume",
+          "ls",
+          "--quiet"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "volume",
+          "inspect",
+          "--format",
+          "{{json .Name}}\n{{json .CreatedAt}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Options}}\n{{json .Labels}}\n{{json .Mountpoint}}",
+          "dbresilience_fresh_phase1_20261024_pgdata"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "volume",
+          "inspect",
+          "--format",
+          "{{json .Name}}\n{{json .CreatedAt}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Options}}\n{{json .Labels}}\n{{json .Mountpoint}}",
+          "dbresilience_lab_pgdata"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "volume",
+          "inspect",
+          "--format",
+          "{{json .Name}}\n{{json .CreatedAt}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Options}}\n{{json .Labels}}\n{{json .Mountpoint}}",
+          "dbresilience_phase2_crash_pgdata"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "volume",
+          "inspect",
+          "--format",
+          "{{json .Name}}\n{{json .CreatedAt}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Options}}\n{{json .Labels}}\n{{json .Mountpoint}}",
+          "proyectoschamba_oracle_data"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "network",
+          "ls",
+          "--no-trunc",
+          "--quiet"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "network",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Internal}}\n{{json .Labels}}\n{{json .Containers}}",
+          "05c9fbfec2149c049a7b8de80c13e7661bbddc5b1171c232811ab0e786a086c3"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "network",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Internal}}\n{{json .Labels}}\n{{json .Containers}}",
+          "c7a663f18ed9ffb33550793514ded634b57f64e0abc17352f2557fb4cd301483"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "network",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Internal}}\n{{json .Labels}}\n{{json .Containers}}",
+          "ddc579f7921a29ced4ee00f8cf8c55d62d96fcb7a5c702cf7914fe65779a0ac3"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "network",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Internal}}\n{{json .Labels}}\n{{json .Containers}}",
+          "da287d8cc5281a26b5830b69770bbd6e8ac04beaa7f3541f8f20fd6171a4dbb8"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "network",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Internal}}\n{{json .Labels}}\n{{json .Containers}}",
+          "a85268d562d082554d1db1c7e6b2a809e96803360358c96bd9480db5e390e238"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "network",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Internal}}\n{{json .Labels}}\n{{json .Containers}}",
+          "572f4c3fb9109f2b2413ed73249ad103984c2123d2446a25082d9146a460bfdd"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "network",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .Name}}\n{{json .Created}}\n{{json .Driver}}\n{{json .Scope}}\n{{json .Internal}}\n{{json .Labels}}\n{{json .Containers}}",
+          "08b6649d60f3467e67db262ac22d3246ce5aa59b3091d8d8fcdc76b84fd992e3"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "image",
+          "ls",
+          "--quiet",
+          "--no-trunc"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "image",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .RepoTags}}\n{{json .RepoDigests}}\n{{json .Created}}\n{{json .Architecture}}\n{{json .Os}}\n{{json .Size}}\n{{json (index .Config \"Entrypoint\")}}\n{{json (index .Config \"Cmd\")}}\n{{json (index .Config \"Volumes\")}}\n{{json (index .Config \"User\")}}\n{{json .RootFS.Layers}}",
+          "sha256:4719a8c7563c0d9b949809589710046cec0da3bfce7a29ba665c57c848f4701a"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "image",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .RepoTags}}\n{{json .RepoDigests}}\n{{json .Created}}\n{{json .Architecture}}\n{{json .Os}}\n{{json .Size}}\n{{json (index .Config \"Entrypoint\")}}\n{{json (index .Config \"Cmd\")}}\n{{json (index .Config \"Volumes\")}}\n{{json (index .Config \"User\")}}\n{{json .RootFS.Layers}}",
+          "sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "image",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .RepoTags}}\n{{json .RepoDigests}}\n{{json .Created}}\n{{json .Architecture}}\n{{json .Os}}\n{{json .Size}}\n{{json (index .Config \"Entrypoint\")}}\n{{json (index .Config \"Cmd\")}}\n{{json (index .Config \"Volumes\")}}\n{{json (index .Config \"User\")}}\n{{json .RootFS.Layers}}",
+          "sha256:6d61d267a3b978c24c5ac1790e62e927416a0aec446bd86e4b3a1527562757bd"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "image",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .RepoTags}}\n{{json .RepoDigests}}\n{{json .Created}}\n{{json .Architecture}}\n{{json .Os}}\n{{json .Size}}\n{{json (index .Config \"Entrypoint\")}}\n{{json (index .Config \"Cmd\")}}\n{{json (index .Config \"Volumes\")}}\n{{json (index .Config \"User\")}}\n{{json .RootFS.Layers}}",
+          "sha256:2a6d1b737d8633daf0b1002ca78892235f25a79413801548492f0046765fae68"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "docker",
+          "--host=unix:///var/run/docker.sock",
+          "image",
+          "inspect",
+          "--format",
+          "{{json .Id}}\n{{json .RepoTags}}\n{{json .RepoDigests}}\n{{json .Created}}\n{{json .Architecture}}\n{{json .Os}}\n{{json .Size}}\n{{json (index .Config \"Entrypoint\")}}\n{{json (index .Config \"Cmd\")}}\n{{json (index .Config \"Volumes\")}}\n{{json (index .Config \"User\")}}\n{{json .RootFS.Layers}}",
+          "sha256:ef54e839ef541993b4e87f25e752f7cf4238fa55f017957c2eb44077083d7a6a"
+        ],
+        "exit_code": 0
+      }
+    ]
+  },
+  "base_image_read_only_request": "GET /v1.56/images/sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc/get",
+  "uncaptured_initial_reads": "Initial Git/host outputs are retained from tool capture under initial-*-preflight.txt. Full specification/report/source and ponytail skill reads preceded the recorder; no session transcript is published.",
+  "private_helper_hashes": {
+    "prepare_admission.py": "3b06f5793803d9f6c03865a70a9909da91811a78f202acba7bfdf03762d5801b",
+    "base_review.py": "7a63143791d9cfefdcf96a6c68e817c914c4e0f04cbf5471ac82915a7b9ad2f3",
+    "package_review.py": "f1414950bfbce548c86214716ea168a1d78a76cf8cfba16a2606924b9d683348",
+    "run_build.py": "25d683360d7d0ab3d372e263ae47df483c6eb81fcc3bd8b46006357af3f727e9",
+    "validate_image.py": "548664b0cf451c928384960b1250a66aabdc1d0a5b761d4fe127e332391a7b45",
+    "record.py": "088bc895c44127234e1d9f72615141deb3b133b877b4882316da7df11713dd8a",
+    "inventory.py": "032fab547bc451a4beef7daf7dba885ac2f2aa1c8bb3f07dcae8416ae83238d7",
+    "static_checks.py": "207dc1d8182e9802ddce81d0ae038e4a8f47f3acbf23ba97c9635a5e53cdf2ea",
+    "base_review_initial.py": "a0277a2fec56f034bb0c858c6fe4e7e6cc7bd4bfcefd68cbc90fae5e896d3fcb",
+    "publish_evidence.py": "5992ae2485fb7d79f63770635aaca4da6be91e24e4a64a466b69685572490f8c",
+    "package_review_v2.py": "d5017981e1106c68278da27b9b1442e8a19e293096812db00d997549b14a195b",
+    "inventory-initial.py": "f0ad33ad8731425dca10f16609ed500a692050b60cdd88c17ebf0900f30f7b73"
+  }
+}

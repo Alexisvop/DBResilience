@@ -1,0 +1,28 @@
+{
+  "execution_authorized": false,
+  "free_bytes": 23060582400,
+  "head": "ead09aeda49f031dd3aa6e58ff2a3fc91f68425b",
+  "plan_sha256": "fa6cc9e5bc6ed566f7572141ed1674101c069dac899db01c8ec71180c8c1232d",
+  "result": "BLOCKED \u2014 UNRESOLVED",
+  "sample_gap_seconds": 0.8791901000004145,
+  "signals_sent": 0,
+  "source_hash": "7aa92fa19022e96e11b32392020df1014621bd0b0512c9382de2c165fba3d122",
+  "sql_connections": 0,
+  "state": "running",
+  "tests": {
+    "failed": 0,
+    "new": 25,
+    "passed": 1344,
+    "skipped": 0
+  },
+  "utc_ns": [
+    1793243273660110033,
+    1793243274539300277
+  ],
+  "volume_sizes": {
+    "dbresilience_phase3_pitr_primary_data": 82393400,
+    "dbresilience_phase3_pitr_recovery_data": 0,
+    "dbresilience_phase3_pitr_repository": 0,
+    "dbresilience_phase3_pitr_wal_archive": 0
+  }
+}

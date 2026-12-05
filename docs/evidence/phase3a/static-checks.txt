@@ -1,0 +1,15 @@
+{
+  "counts": {
+    "python": 53,
+    "json": 165,
+    "jsonl": 14,
+    "markdown_files": 42,
+    "local_links": 333,
+    "changed_markdown_fragments": 9,
+    "preserved_baseline_implementation_files": 54,
+    "new_text_whitespace": 38,
+    "new_text_private_path_scan": 38
+  },
+  "failures": [],
+  "scope": "Syntax, local link paths and changed-Markdown heading fragments (no remote fetch), new-file host-path/whitespace scan; existing implementation bytes"
+}

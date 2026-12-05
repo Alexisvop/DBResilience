@@ -1,0 +1,78 @@
+{
+  "argv": [
+    "docker",
+    "--config",
+    "<PROJECT_ROOT>/.local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/docker-config",
+    "--host=unix:///var/run/docker.sock",
+    "build",
+    "--platform=linux/amd64",
+    "--pull=false",
+    "--progress=plain",
+    "--file",
+    "infra/pgbackrest/Dockerfile",
+    "--tag",
+    "dbresilience-phase3:pg18.6-pgbackrest2.60.0-3a",
+    "--iidfile",
+    "<PROJECT_ROOT>/.local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/built-image.id",
+    "-"
+  ],
+  "started_utc": "2026-10-27T03:46:14.259720+00:00",
+  "elapsed_seconds": 8.002828079999745,
+  "completion": "success",
+  "exit_code": 0,
+  "reason": null,
+  "available_bytes_before": 20118487040,
+  "available_bytes_after": 19645128704,
+  "minimum_sampled_available_bytes": 19626807296,
+  "sample_interval_seconds": 1,
+  "peak_is_sampled_not_continuous": true,
+  "samples": [
+    {
+      "elapsed_seconds": 0.0004574760005198186,
+      "available_bytes": 20118482944,
+      "observed_at_utc": "2026-10-27T03:46:14.260204+00:00"
+    },
+    {
+      "elapsed_seconds": 1.0005750660002377,
+      "available_bytes": 20022104064,
+      "observed_at_utc": "2026-10-27T03:46:15.260360+00:00"
+    },
+    {
+      "elapsed_seconds": 2.000801706999482,
+      "available_bytes": 19794288640,
+      "observed_at_utc": "2026-10-27T03:46:16.260566+00:00"
+    },
+    {
+      "elapsed_seconds": 3.0010785880003823,
+      "available_bytes": 19651481600,
+      "observed_at_utc": "2026-10-27T03:46:17.260895+00:00"
+    },
+    {
+      "elapsed_seconds": 4.001440964999347,
+      "available_bytes": 19646255104,
+      "observed_at_utc": "2026-10-27T03:46:18.261249+00:00"
+    },
+    {
+      "elapsed_seconds": 5.001811826999983,
+      "available_bytes": 19640918016,
+      "observed_at_utc": "2026-10-27T03:46:19.261578+00:00"
+    },
+    {
+      "elapsed_seconds": 6.00197983200087,
+      "available_bytes": 19629805568,
+      "observed_at_utc": "2026-10-27T03:46:20.261743+00:00"
+    },
+    {
+      "elapsed_seconds": 7.00213894800072,
+      "available_bytes": 19626807296,
+      "observed_at_utc": "2026-10-27T03:46:21.261904+00:00"
+    },
+    {
+      "elapsed_seconds": 8.002453580000292,
+      "available_bytes": 19645128704,
+      "observed_at_utc": "2026-10-27T03:46:22.262296+00:00"
+    }
+  ],
+  "runtime_authorized": false,
+  "image_id": "sha256:4719a8c7563c0d9b949809589710046cec0da3bfce7a29ba665c57c848f4701a"
+}

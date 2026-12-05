@@ -1,0 +1,20 @@
+MODIFIED .env.example
+MODIFIED README.md
+MODIFIED compose.yaml
+MODIFIED docs/engineering-log.md
+ADDED    docs/fresh-install.md
+MODIFIED docs/limitations.md
+ADDED    docs/phase1-reproducibility-report.md
+MODIFIED docs/security-and-safety.md
+MODIFIED docs/testing.md
+MODIFIED scripts/check_secrets.py
+MODIFIED scripts/setup_env.py
+ADDED    scripts/validate_fresh_install.py
+MODIFIED sql/001_schema.sql
+MODIFIED src/dbresilience/config.py
+MODIFIED src/dbresilience/database.py
+MODIFIED src/dbresilience/safety.py
+MODIFIED tests/integration/test_z_restart.py
+ADDED    tests/unit/test_lab_identity.py
+
+ADDED    docs/evidence/fresh-phase1-20261024/ (new versioned evidence)

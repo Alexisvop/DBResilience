@@ -1,0 +1,7 @@
+{
+  "protected_metadata_equal": true,
+  "compared_blocks": 7,
+  "before_capture": ".local/phase3/command-4603252349df4d878f0a3a360ba7fd15",
+  "after_capture": ".local/phase3/command-325e3fc383d84c0998a93bc41d20dee4",
+  "scope": "Container inspect fields, volume/network/image inventories; no SQL"
+}

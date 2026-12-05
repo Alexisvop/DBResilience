@@ -1,0 +1,21 @@
+## Fase_3
+ M README.md
+ M docs/architecture.md
+ M docs/engineering-log.md
+ M docs/experiments.md
+ M docs/limitations.md
+ M docs/security-and-safety.md
+ M docs/testing.md
+ M tests/unit/conftest.py
+?? compose.phase3.yaml
+?? docs/evidence/phase3a/
+?? docs/phase3-architecture.md
+?? docs/phase3a-report.md
+?? infra/pgbackrest/
+?? scripts/phase3_plan.py
+?? src/dbresilience/backup.py
+?? src/dbresilience/backup_safety.py
+?? src/dbresilience/recovery.py
+?? tests/unit/test_phase3_backup.py
+?? tests/unit/test_phase3_recovery.py
+?? tests/unit/test_phase3_safety.py

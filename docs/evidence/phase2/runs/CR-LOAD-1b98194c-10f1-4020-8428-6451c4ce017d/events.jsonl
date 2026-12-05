@@ -1,0 +1,33 @@
+{"utc": "2026-10-25T02:34:01.071366+00:00", "event": "scenario_started", "scenario": "CR-LOAD"}
+{"utc": "2026-10-25T02:34:01.365034+00:00", "event": "acknowledged", "request": {"transfer_id": "711dc80e-4bd3-5e1d-ad71-02dbc985b3fe", "from_account": 1, "to_account": 2, "amount_cents": 76}, "replayed": false}
+{"utc": "2026-10-25T02:34:01.392981+00:00", "event": "acknowledged", "request": {"transfer_id": "82db5909-9846-5108-a133-ac104766753a", "from_account": 1, "to_account": 2, "amount_cents": 23}, "replayed": false}
+{"utc": "2026-10-25T02:34:01.420933+00:00", "event": "acknowledged", "request": {"transfer_id": "14b1b73b-5c2b-58bd-ac57-60412c9fb1a9", "from_account": 1, "to_account": 2, "amount_cents": 93}, "replayed": false}
+{"utc": "2026-10-25T02:34:01.450535+00:00", "event": "acknowledged", "request": {"transfer_id": "26bbc633-48f1-5db3-9170-f139fe52aab1", "from_account": 1, "to_account": 2, "amount_cents": 10}, "replayed": false}
+{"utc": "2026-10-25T02:34:01.478769+00:00", "event": "acknowledged", "request": {"transfer_id": "7cfb9122-8c0f-5c76-951f-c7ca0abd8aba", "from_account": 1, "to_account": 2, "amount_cents": 40}, "replayed": false}
+{"utc": "2026-10-25T02:34:01.508246+00:00", "event": "acknowledged", "request": {"transfer_id": "4e8fff22-ddc0-5117-815c-9fa9af4c6066", "from_account": 1, "to_account": 2, "amount_cents": 84}, "replayed": false}
+{"utc": "2026-10-25T02:34:01.536312+00:00", "event": "acknowledged", "request": {"transfer_id": "45829185-208a-5e40-a762-5ca5e7ca1fe3", "from_account": 1, "to_account": 2, "amount_cents": 3}, "replayed": false}
+{"utc": "2026-10-25T02:34:01.562766+00:00", "event": "acknowledged", "request": {"transfer_id": "7572e201-93ad-5cbf-89c4-99ca28797909", "from_account": 1, "to_account": 2, "amount_cents": 25}, "replayed": false}
+{"utc": "2026-10-25T02:34:01.590440+00:00", "event": "acknowledged", "request": {"transfer_id": "81bfef3c-6757-5a84-b7dd-26f95c8acd01", "from_account": 1, "to_account": 2, "amount_cents": 68}, "replayed": false}
+{"utc": "2026-10-25T02:34:01.618158+00:00", "event": "acknowledged", "request": {"transfer_id": "90c4d826-25fe-5e3d-acfb-06e5072213bd", "from_account": 1, "to_account": 2, "amount_cents": 99}, "replayed": false}
+{"utc": "2026-10-25T02:34:01.648687+00:00", "event": "ready", "backend_pid": 75, "commit_sent": false, "driver_ack_received": false, "uncommitted_ledger_entries": 2}
+{"utc": "2026-10-25T02:34:01.671061+00:00", "event": "acknowledged", "request": {"transfer_id": "b4d2fd00-8c60-59ff-a498-a8f876faa407", "from_account": 3, "to_account": 4, "amount_cents": 96}, "replayed": false}
+{"utc": "2026-10-25T02:34:01.671398+00:00", "event": "acknowledged", "request": {"transfer_id": "c2ee6667-9c0d-51aa-bb4f-5a9f5e653064", "from_account": 3, "to_account": 4, "amount_cents": 84}, "replayed": false}
+{"utc": "2026-10-25T02:34:01.671538+00:00", "event": "acknowledged", "request": {"transfer_id": "3d95b4b6-fa77-569f-98c5-8b42a9b22293", "from_account": 3, "to_account": 4, "amount_cents": 72}, "replayed": false}
+{"utc": "2026-10-25T02:34:01.671639+00:00", "event": "acknowledged", "request": {"transfer_id": "4b48794b-3258-526d-8a17-5d86fe6331e4", "from_account": 3, "to_account": 4, "amount_cents": 12}, "replayed": false}
+{"utc": "2026-10-25T02:34:01.671730+00:00", "event": "acknowledged", "request": {"transfer_id": "a4743c8e-edf5-5a31-a17d-9ef87820a410", "from_account": 3, "to_account": 4, "amount_cents": 44}, "replayed": false}
+{"utc": "2026-10-25T02:34:01.671829+00:00", "event": "acknowledged", "request": {"transfer_id": "ba6d6118-6b70-57f9-93fa-d768d10ad1e7", "from_account": 3, "to_account": 4, "amount_cents": 66}, "replayed": false}
+{"utc": "2026-10-25T02:34:01.671913+00:00", "event": "acknowledged", "request": {"transfer_id": "da0677b5-adce-544f-b86c-03eb26a5ab24", "from_account": 3, "to_account": 4, "amount_cents": 84}, "replayed": false}
+{"utc": "2026-10-25T02:34:01.672007+00:00", "event": "acknowledged", "request": {"transfer_id": "7452f117-ce59-5a8e-ab66-3fac02e77fe5", "from_account": 3, "to_account": 4, "amount_cents": 65}, "replayed": false}
+{"utc": "2026-10-25T02:34:01.672101+00:00", "event": "acknowledged", "request": {"transfer_id": "abdd9c2a-384d-5c93-83e2-f97b55716db4", "from_account": 3, "to_account": 4, "amount_cents": 79}, "replayed": false}
+{"utc": "2026-10-25T02:34:01.672190+00:00", "event": "acknowledged", "request": {"transfer_id": "be4f4851-6ddf-5509-a6f8-60cf81605c2c", "from_account": 3, "to_account": 4, "amount_cents": 45}, "replayed": false}
+{"utc": "2026-10-25T02:34:01.672260+00:00", "event": "ready", "backend_pid": 74, "commit_sent": false, "driver_ack_received": false, "uncommitted_ledger_entries": 2}
+{"utc": "2026-10-25T02:34:01.917707+00:00", "event": "fault_requested", "argv": ["docker", "kill", "--signal", "SIGKILL", "f4f0527322c97dc60c3c4c5f1c0f4ae17f2ee084eefd33a73f5c348b55b29851"]}
+{"utc": "2026-10-25T02:34:02.522797+00:00", "event": "fault_completed", "exit_code": 0}
+{"utc": "2026-10-25T02:34:02.647914+00:00", "event": "unknown", "request": {"transfer_id": "0cefa295-bb61-569c-952f-a9eda1f8a7d6", "from_account": 1, "to_account": 2, "amount_cents": 8}}
+{"utc": "2026-10-25T02:34:02.648196+00:00", "event": "client_exit", "exit_code": 0}
+{"utc": "2026-10-25T02:34:02.726673+00:00", "event": "unknown", "request": {"transfer_id": "77f788e7-c043-5734-a0fb-1f32815d289a", "from_account": 3, "to_account": 4, "amount_cents": 52}}
+{"utc": "2026-10-25T02:34:02.726942+00:00", "event": "client_exit", "exit_code": 0}
+{"utc": "2026-10-25T02:34:02.867301+00:00", "event": "recovery_start", "argv": ["docker", "start", "f4f0527322c97dc60c3c4c5f1c0f4ae17f2ee084eefd33a73f5c348b55b29851"]}
+{"utc": "2026-10-25T02:34:08.577606+00:00", "event": "authenticated_ready", "elapsed_seconds": 5.710304637000036}
+{"utc": "2026-10-25T02:34:08.682588+00:00", "event": "reconciled_same_uuid", "request": {"transfer_id": "0cefa295-bb61-569c-952f-a9eda1f8a7d6", "from_account": 1, "to_account": 2, "amount_cents": 8}, "committed_on_retry": true}
+{"utc": "2026-10-25T02:34:08.730592+00:00", "event": "reconciled_same_uuid", "request": {"transfer_id": "77f788e7-c043-5734-a0fb-1f32815d289a", "from_account": 3, "to_account": 4, "amount_cents": 52}, "committed_on_retry": true}

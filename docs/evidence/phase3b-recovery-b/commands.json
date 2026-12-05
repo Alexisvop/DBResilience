@@ -1,0 +1,129 @@
+{
+  "commands": [
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "scripts/phase3_recovery_b.py"
+      ],
+      "duration_seconds": 1.0172827939968556,
+      "exit_code": 0,
+      "label": "dry-run-final",
+      "output_sha256": "089c889f3eec23b4893093de667e41180f8c7d1148c90545d69723737537b76a",
+      "utc_ns": 1793172879278556630
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "scripts/phase3_recovery_b.py"
+      ],
+      "duration_seconds": 0.8673106829992321,
+      "exit_code": 0,
+      "label": "dry-run",
+      "output_sha256": "7146e6dc3d876eb04aaa66855e9f489ac5be323a3b90894348c0de8e77904bac",
+      "utc_ns": 1793172495423435840
+    },
+    {
+      "argv": [
+        ".venv/bin/ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "duration_seconds": 0.06492512699696817,
+      "exit_code": 0,
+      "label": "format",
+      "output_sha256": "7586f3a0d458f21b4bd49fa3262806c13262c3000e0b29a6e9ec969c0419b2ab",
+      "utc_ns": 1793172847651433619
+    },
+    {
+      "argv": [
+        ".venv/bin/ruff",
+        "check",
+        "--no-cache",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "duration_seconds": 0.06475156099986634,
+      "exit_code": 0,
+      "label": "lint",
+      "output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "utc_ns": 1793172847654936623
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        ".local/phase3b-recovery-b/<PRIVATE_RUN>/static.py"
+      ],
+      "duration_seconds": 0.7169636139988143,
+      "exit_code": 0,
+      "label": "static",
+      "output_sha256": "3e4bde46f983e0470f43f7519c7e5d5617a255268a37abc716e39c7f71d6415d",
+      "utc_ns": 1793173349205095132
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/unit/test_phase3_retirement.py",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        ".local/phase3b-recovery-b/<PRIVATE_RUN>/pytest-focused",
+        "-q"
+      ],
+      "duration_seconds": 0.8664720910019241,
+      "exit_code": 0,
+      "label": "unit-focused",
+      "output_sha256": "7fac1fcd9712f66cdf5ec21fc2f9dab1c33256fff09205e4b5af56b98ad20dfd",
+      "utc_ns": 1793172603902288297
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/unit/test_phase3_retirement.py",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        ".local/phase3b-recovery-b/<PRIVATE_RUN>/pytest-focused-final",
+        "-q"
+      ],
+      "duration_seconds": 0.8659216089981783,
+      "exit_code": 0,
+      "label": "units-focused-final",
+      "output_sha256": "66701254ea553a2ac628741e7c6b684d4f510d1e339a51685f5977a58ca0143f",
+      "utc_ns": 1793172800082485609
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/unit",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        ".local/phase3b-recovery-b/<PRIVATE_RUN>/pytest-full",
+        "-q"
+      ],
+      "duration_seconds": 5.783316226999887,
+      "exit_code": 0,
+      "label": "units-full",
+      "output_sha256": "17e00f67bf18548a829e1ea7b58a3fb6f98fb990efeaffee4c2f4c2ad955ea7f",
+      "utc_ns": 1793172853359141233
+    }
+  ],
+  "scope": "Only safe tests/static checks and real dry-runs; --execute never invoked and DELETE count zero"
+}

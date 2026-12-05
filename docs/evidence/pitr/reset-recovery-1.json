@@ -1,0 +1,28 @@
+{
+  "run_id": "20261205T152820Z-reset-recovery-b53cb6",
+  "command": "reset-recovery",
+  "status": "passed",
+  "started_utc": "2026-12-05T15:28:20.945077Z",
+  "finished_utc": "2026-12-05T15:28:21.321776Z",
+  "error": null,
+  "events": [
+    {
+      "event": "remove-disposable-containers",
+      "utc": "2026-12-05T15:28:21.109780Z",
+      "exit_code": 0,
+      "seconds": 0.165
+    },
+    {
+      "event": "remove-volume-recovery_data",
+      "utc": "2026-12-05T15:28:21.186026Z",
+      "exit_code": 0,
+      "seconds": 0.049
+    }
+  ],
+  "output": {
+    "removed_volumes": [
+      "dbresilience_pitr_recovery_data"
+    ],
+    "protected_volumes_present": true
+  }
+}

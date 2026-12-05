@@ -1,0 +1,6 @@
+{"utc": "2026-10-25T02:30:20.402570+00:00", "event": "scenario_started", "scenario": "CR-01"}
+{"utc": "2026-10-25T02:30:20.658699+00:00", "event": "ready", "backend_pid": 142, "commit_sent": false, "driver_ack_received": false, "uncommitted_ledger_entries": 2}
+{"utc": "2026-10-25T02:30:20.742483+00:00", "event": "unknown", "request": {"transfer_id": "1f93e4af-4cfd-523d-b31c-ced05f297d20", "from_account": 1, "to_account": 2, "amount_cents": 123}}
+{"utc": "2026-10-25T02:30:20.742708+00:00", "event": "client_exit", "exit_code": 0}
+{"utc": "2026-10-25T02:30:21.022225+00:00", "event": "ready", "backend_pid": 147, "commit_sent": false, "driver_ack_received": false, "uncommitted_ledger_entries": 2}
+{"utc": "2026-10-25T02:30:21.064380+00:00", "event": "client_exit", "exit_code": 73}

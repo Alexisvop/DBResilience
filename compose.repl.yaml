@@ -1,0 +1,99 @@
+# Phase 4 streaming-replication lab. Independent of every other DBResilience project.
+# Use only with: docker compose --env-file .local/repl/.env -p dbresilience_repl -f compose.repl.yaml
+# Never print the expanded configuration (it contains secrets); validate with `config --quiet`.
+name: dbresilience_repl
+
+x-labels: &repl-labels
+  org.dbresilience.scope: phase4
+  org.dbresilience.experiment: streaming-replication
+
+x-image: &repl-image dbresilience-repl:pg18.6
+
+services:
+  primary:
+    image: *repl-image
+    build:
+      context: .
+      dockerfile: infra/replication/Dockerfile
+    pull_policy: never
+    command: [postgres, -c, config_file=/etc/postgresql/repl.conf]
+    environment:
+      PGDATA: /var/lib/postgresql/18/docker
+      POSTGRES_USER: dbresilience_admin
+      POSTGRES_DB: dbresilience
+      POSTGRES_PASSWORD: ${DBR_ADMIN_PASSWORD:?Generate .local/repl/.env first}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256 --auth-local=scram-sha-256 --data-checksums
+      DBR_APP_PASSWORD: ${DBR_APP_PASSWORD:?Generate .local/repl/.env first}
+      DBR_LAB_TOKEN: ${DBR_LAB_TOKEN:?Generate .local/repl/.env first}
+      DBR_REPL_PASSWORD: ${DBR_REPL_PASSWORD:?Generate .local/repl/.env with --replication}
+      DBR_PROJECT: dbresilience_repl
+    ports: ["127.0.0.1:55439:5432"]
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -p, "5432", -U, dbresilience_admin, -d, dbresilience]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 30s
+    volumes:
+      - primary_data:/var/lib/postgresql
+    networks:
+      lab:
+        ipv4_address: 172.30.4.2
+    restart: "no"
+    stop_grace_period: 2m
+    mem_limit: 512m
+    shm_size: 128mb
+    security_opt: [no-new-privileges:true]
+    labels:
+      <<: *repl-labels
+      org.dbresilience.role: primary
+
+  # Initializes only an empty volume, by base backup from the healthy primary (never initdb).
+  standby:
+    image: *repl-image
+    pull_policy: never
+    user: postgres
+    entrypoint: [/usr/local/bin/standby-entrypoint.sh]
+    environment:
+      DBR_REPL_PASSWORD: ${DBR_REPL_PASSWORD:?Generate .local/repl/.env with --replication}
+    depends_on:
+      primary:
+        condition: service_healthy
+    ports: ["127.0.0.1:55440:5432"]
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -p, "5432", -U, dbresilience_admin, -d, dbresilience]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+      start_period: 60s
+    volumes:
+      - standby_data:/var/lib/postgresql
+    networks:
+      lab:
+        ipv4_address: 172.30.4.3
+    restart: "no"
+    stop_grace_period: 2m
+    mem_limit: 512m
+    shm_size: 128mb
+    security_opt: [no-new-privileges:true]
+    labels:
+      <<: *repl-labels
+      org.dbresilience.role: standby
+
+networks:
+  lab:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.4.0/28
+    labels: *repl-labels
+
+volumes:
+  primary_data:
+    labels:
+      <<: *repl-labels
+      org.dbresilience.role: primary
+  standby_data:
+    labels:
+      <<: *repl-labels
+      org.dbresilience.role: standby

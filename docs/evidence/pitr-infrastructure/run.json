@@ -1,0 +1,41 @@
+{
+  "date_utc": "2026-12-05",
+  "git_base": "a0c85c8",
+  "docker_server": "29.10.1",
+  "image": {
+    "tag": "dbresilience-pitr:pg18.6-pgbackrest2.60.0",
+    "id": "sha256:5a59f2be965940e6a185456ff829c0e9c5fcc798608cbaf7d423058c6733c6d9",
+    "size_bytes": 626569709,
+    "base": "postgres:18.6-bookworm@sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc",
+    "pgbackrest": "pgBackRest 2.60.0",
+    "postgres": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2)",
+    "note": "apt layer reused from the local build cache of the Gate 1 image (identical RUN instruction)"
+  },
+  "up": {
+    "command": "docker compose --env-file .local/pitr/.env -p dbresilience_pitr -f compose.pitr.yaml up -d --wait --wait-timeout 180 primary",
+    "started_utc": "2026-12-05T15:11:41.874958433Z",
+    "healthy_utc": "2026-12-05T15:11:48.009079017Z",
+    "result": "healthy, RestartCount=0"
+  },
+  "created": {
+    "volumes": [
+      "dbresilience_pitr_primary_data",
+      "dbresilience_pitr_repository",
+      "dbresilience_pitr_wal_archive"
+    ],
+    "network": "dbresilience_pitr_lab",
+    "container": "dbresilience_pitr-primary-1"
+  },
+  "stop": {
+    "command": "docker compose ... stop primary",
+    "result": "exit 0, fast shutdown, shutdown checkpoint, 'database system is shut down'"
+  },
+  "not_run": [
+    "stanza-create",
+    "check",
+    "backup",
+    "restore",
+    "PITR"
+  ],
+  "expected_visible_archive_failure": "archive-push exit 103 (no stanza yet); PostgreSQL retained WAL and counted failures"
+}

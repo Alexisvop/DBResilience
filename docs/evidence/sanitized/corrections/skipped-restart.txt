@@ -1,0 +1,15 @@
+# Sanitized historical derivative S08; not unmodified raw execution output. Original input: docs/evidence/corrections/skipped-restart.txt. See the provenance catalog in docs/evidence/sanitized/. Personal paths are project-relative or <USER_HOME>; unrelated resources/ports use stable placeholders. Commands assume the project root; statuses, timestamps, counts, lab identities and money are preserved.
+
+COMMAND: ["./.venv/bin/python", "-m", "pytest", "tests/integration/test_z_restart.py", "-v", "-p", "no:cacheprovider"]
+============================= test session starts ==============================
+platform linux -- Python 3.14.8, pytest-9.1.1, pluggy-1.7.0 -- ./.venv/bin/python
+rootdir: .
+configfile: pyproject.toml
+collecting ... collected 1 item
+
+tests/integration/test_z_restart.py::test_normal_shutdown_restart_preserves_all_data SKIPPED [100%]
+
+=========================== short test summary info ============================
+SKIPPED [1] tests/integration/test_z_restart.py:24: Set DBR_RESTART=1 to authorize normal stop/start of the verified lab.
+============================== 1 skipped in 0.05s ==============================
+SKIP SIDE EFFECT CHECK: both complete snapshots, cluster, and container unchanged

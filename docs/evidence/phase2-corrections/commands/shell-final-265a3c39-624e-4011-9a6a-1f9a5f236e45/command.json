@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "bash",
+    "-n",
+    "infra/postgres/phase2-bootstrap.sh"
+  ],
+  "argument_redactions": [],
+  "started_at_utc": "2026-10-25T07:36:36.489047+00:00",
+  "finished_at_utc": "2026-10-25T07:36:36.493007+00:00",
+  "exit_code": 0,
+  "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "derivative": true,
+  "redactions": "Structured argv redaction; output removes identified values and personal paths.",
+  "private_original": ".local/phase2/commands/shell-final-265a3c39-624e-4011-9a6a-1f9a5f236e45/output.txt"
+}

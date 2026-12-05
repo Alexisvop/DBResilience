@@ -1,0 +1,21 @@
+2026-12-05 15:28:43.315 P00   INFO: unable to find 000000010000000000000007 in the archive
+2026-12-05 15:28:43.329 P00   INFO: unable to find 000000010000000000000007 in the archive
+2026-12-05 15:28:43.146 UTC [1] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-05 15:28:43.146 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-05 15:28:43.146 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-05 15:28:43.148 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-05 15:28:43.153 UTC [13] LOG:  database system was interrupted; last known up at 2026-12-05 15:27:10 UTC
+2026-12-05 15:28:43.219 UTC [13] LOG:  starting backup recovery with redo LSN 0/5000028, checkpoint LSN 0/50000B8, on timeline ID 1
+2026-12-05 15:28:43.248 UTC [13] LOG:  restored log file "000000010000000000000005" from archive
+2026-12-05 15:28:43.256 UTC [13] LOG:  starting point-in-time recovery to "phase3_pitr01_963fa5b1"
+2026-12-05 15:28:43.259 UTC [13] LOG:  redo starts at 0/5000028
+2026-12-05 15:28:43.288 UTC [13] LOG:  restored log file "000000010000000000000006" from archive
+2026-12-05 15:28:43.297 UTC [13] LOG:  completed backup recovery with redo LSN 0/5000028 and end LSN 0/5000158
+2026-12-05 15:28:43.297 UTC [13] LOG:  consistent recovery state reached at 0/5000158
+2026-12-05 15:28:43.297 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-05 15:28:43.331 UTC [13] LOG:  redo done at 0/6030888 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.07 s
+2026-12-05 15:28:43.331 UTC [13] FATAL:  recovery ended before configured recovery target was reached
+2026-12-05 15:28:43.332 UTC [1] LOG:  startup process (PID 13) exited with exit code 1
+2026-12-05 15:28:43.332 UTC [1] LOG:  terminating any other active server processes
+2026-12-05 15:28:43.333 UTC [1] LOG:  shutting down due to startup process failure
+2026-12-05 15:28:43.335 UTC [1] LOG:  database system is shut down

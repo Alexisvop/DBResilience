@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "docker",
+    "--config",
+    "<PROJECT_ROOT>/.local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/docker-config",
+    "--host=unix:///var/run/docker.sock",
+    "build",
+    "--platform=linux/amd64",
+    "--pull=false",
+    "--progress=plain",
+    "--file",
+    "infra/pgbackrest/Dockerfile",
+    "--tag",
+    "dbresilience-phase3:pg18.6-pgbackrest2.60.0-3a",
+    "--iidfile",
+    "<PROJECT_ROOT>/.local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/built-image.id",
+    "-"
+  ],
+  "stdin": "context.tar",
+  "env": {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "LANG": "C",
+    "DOCKER_BUILDKIT": "1"
+  },
+  "started_utc": "2026-10-27T03:46:14.259720+00:00",
+  "timeout_seconds": 600
+}

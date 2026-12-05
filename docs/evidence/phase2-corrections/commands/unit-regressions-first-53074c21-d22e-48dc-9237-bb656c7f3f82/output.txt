@@ -1,0 +1,169 @@
+........................................................................ [ 24%]
+.....................................................................F.F [ 48%]
+..FF.................................................................... [ 72%]
+........................................................................ [ 96%]
+............                                                             [100%]
+=================================== FAILURES ===================================
+_______________ test_docker_timeout_is_explicit_and_not_retried ________________
+
+clock = namespace(now=0.0)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f9c68167230>
+
+    def test_docker_timeout_is_explicit_and_not_retried(clock, monkeypatch):
+        runner = Mock(side_effect=subprocess.TimeoutExpired(["docker"], 2))
+        monkeypatch.setattr(execution.subprocess, "run", runner)
+        with deadline_scope(2), pytest.raises(DeadlineExpired):
+>           crash_safety.docker("inspect", "synthetic")
+
+tests/unit/test_phase2_deadlines.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ('inspect', 'synthetic')
+
+    def docker(*args):
+        try:
+            result = run_command(
+                ["docker", *args], cwd=ROOT, capture_output=True, text=True, timeout=120
+            )
+        except (OSError, subprocess.TimeoutExpired):
+>           raise ConfigurationError("Docker unavailable or timed out; action not confirmed.") from None
+E           dbresilience.config.ConfigurationError: Docker unavailable or timed out; action not confirmed.
+
+src/dbresilience/crash_safety.py:36: ConfigurationError
+_________________ test_ipc_send_cannot_block_past_the_deadline _________________
+
+clock = namespace(now=2.0)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f9c672216a0>
+
+    def test_ipc_send_cannot_block_past_the_deadline(clock, monkeypatch):
+        sock = Mock()
+        channel = execution.Channel(sock)
+        selector = Mock()
+        selector.__enter__ = Mock(return_value=selector)
+        selector.__exit__ = Mock(return_value=None)
+    
+        def select(timeout):
+            clock.now += timeout
+            return []
+    
+        selector.select.side_effect = select
+        monkeypatch.setattr(execution.selectors, "DefaultSelector", lambda: selector)
+>       with deadline_scope(2), pytest.raises(DeadlineExpired):
+             ^^^^^^^^^^^^^^^^^
+
+tests/unit/test_phase2_deadlines.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.14/contextlib.py:148: in __exit__
+    next(self.gen)
+src/dbresilience/execution.py:55: in deadline_scope
+    selected.check()
+src/dbresilience/execution.py:34: in check
+    self.remaining()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <dbresilience.execution.Deadline object at 0x7f9c673e7520>
+
+    def remaining(self):
+        remaining = self.expires - time.monotonic()
+        if remaining <= 0:
+>           raise DeadlineExpired("Phase 2 operation deadline expired.")
+E           dbresilience.execution.DeadlineExpired: Phase 2 operation deadline expired.
+
+src/dbresilience/execution.py:30: DeadlineExpired
+_____________ test_late_database_ack_is_never_returned_as_success ______________
+
+clock = namespace(now=3)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f9c68194130>
+
+    def test_late_database_ack_is_never_returned_as_success(clock, monkeypatch):
+        connection = object.__new__(execution.DeadlineConnection)
+        connection.pgconn = SimpleNamespace(socket=42, finish=Mock())
+    
+        def late(*args, **kwargs):
+            clock.now = 3
+            return "driver acknowledgement"
+    
+        monkeypatch.setattr(execution.waiting, "wait", late)
+>       with deadline_scope(2), pytest.raises(psycopg.OperationalError):
+             ^^^^^^^^^^^^^^^^^
+
+tests/unit/test_phase2_deadlines.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.14/contextlib.py:148: in __exit__
+    next(self.gen)
+src/dbresilience/execution.py:55: in deadline_scope
+    selected.check()
+src/dbresilience/execution.py:34: in check
+    self.remaining()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <dbresilience.execution.Deadline object at 0x7f9c6725ff20>
+
+    def remaining(self):
+        remaining = self.expires - time.monotonic()
+        if remaining <= 0:
+>           raise DeadlineExpired("Phase 2 operation deadline expired.")
+E           dbresilience.execution.DeadlineExpired: Phase 2 operation deadline expired.
+
+src/dbresilience/execution.py:30: DeadlineExpired
+___ test_connection_handshake_uses_remaining_time_and_closes_late_connection ___
+
+clock = namespace(now=3)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f9c67223d90>
+
+    def test_connection_handshake_uses_remaining_time_and_closes_late_connection(clock, monkeypatch):
+        pgconn = SimpleNamespace(finish=Mock())
+        monkeypatch.setattr(execution.generators, "connect", lambda s: (x for x in ()))
+    
+        def late(gen, **kwargs):
+            assert kwargs["timeout"] == 2
+            clock.now = 3
+            return pgconn
+    
+        monkeypatch.setattr(execution.waiting, "wait_conn", late)
+>       with deadline_scope(2), pytest.raises(DeadlineExpired):
+             ^^^^^^^^^^^^^^^^^
+
+tests/unit/test_phase2_deadlines.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.14/contextlib.py:148: in __exit__
+    next(self.gen)
+src/dbresilience/execution.py:55: in deadline_scope
+    selected.check()
+src/dbresilience/execution.py:34: in check
+    self.remaining()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <dbresilience.execution.Deadline object at 0x7f9c6725dae0>
+
+    def remaining(self):
+        remaining = self.expires - time.monotonic()
+        if remaining <= 0:
+>           raise DeadlineExpired("Phase 2 operation deadline expired.")
+E           dbresilience.execution.DeadlineExpired: Phase 2 operation deadline expired.
+
+src/dbresilience/execution.py:30: DeadlineExpired
+=============================== warnings summary ===============================
+tests/unit/test_phase2_deadlines.py::test_late_database_ack_is_never_returned_as_success
+tests/unit/test_phase2_deadlines.py::test_connection_handshake_uses_remaining_time_and_closes_late_connection
+  <PROJECT_ROOT>/.venv/lib/python3.14/site-packages/_pytest/unraisableexception.py:67: PytestUnraisableExceptionWarning: Exception ignored while calling deallocator <function BaseConnection.__del__ at 0x7f9c68dbe820>: None
+  
+  Traceback (most recent call last):
+    File "<PROJECT_ROOT>/.venv/lib/python3.14/site-packages/psycopg/_connection_base.py", line 146, in __del__
+      if self.closed:
+         ^^^^^^^^^^^
+    File "<PROJECT_ROOT>/.venv/lib/python3.14/site-packages/psycopg/_connection_base.py", line 167, in closed
+      return self.pgconn.status == BAD
+             ^^^^^^^^^^^^^^^^^^
+  AttributeError: 'types.SimpleNamespace' object has no attribute 'status'
+  
+  
+    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/unit/test_phase2_deadlines.py::test_docker_timeout_is_explicit_and_not_retried
+FAILED tests/unit/test_phase2_deadlines.py::test_ipc_send_cannot_block_past_the_deadline
+FAILED tests/unit/test_phase2_deadlines.py::test_late_database_ack_is_never_returned_as_success
+FAILED tests/unit/test_phase2_deadlines.py::test_connection_handshake_uses_remaining_time_and_closes_late_connection
+4 failed, 296 passed, 2 warnings in 1.72s

@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "env",
+    "DBR_ENV_FILE=.local/phase2/.env",
+    "DBR_INTEGRATION=1",
+    "DBR_RESTART=1",
+    ".venv/bin/pytest",
+    "tests/integration",
+    "-v"
+  ],
+  "started_at_utc": "2026-10-25T02:29:43.639494+00:00",
+  "finished_at_utc": "2026-10-25T02:30:01.076809+00:00",
+  "exit_code": 0,
+  "raw_sha256": "e26b248603419ef09965486b3a3e653cc54f027577a8d39deafc2fabfbc65523",
+  "public_sha256": "d696c97bd3585d1d8e2b220c98d659f60324e9ae2344f4cf080180f003d5d22b",
+  "derivative": true,
+  "redactions": "Project/home paths replaced; configured secrets and prefixes suppressed.",
+  "private_original": ".local/phase2/commands/phase1-regression-d8240759-ea05-48d1-a619-afe390980856/output.txt"
+}

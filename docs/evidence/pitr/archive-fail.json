@@ -1,0 +1,108 @@
+{
+  "run_id": "20261205T152942Z-archive-fail-ac4b24",
+  "command": "archive-fail",
+  "status": "passed",
+  "started_utc": "2026-12-05T15:29:42.555230Z",
+  "finished_utc": "2026-12-05T15:29:47.034974Z",
+  "error": null,
+  "events": [
+    {
+      "event": "archive-dir-modes",
+      "utc": "2026-12-05T15:29:42.766609Z",
+      "exit_code": 0,
+      "seconds": 0.11
+    },
+    {
+      "event": "archive-lock",
+      "utc": "2026-12-05T15:29:42.892961Z",
+      "exit_code": 0,
+      "seconds": 0.111
+    },
+    {
+      "event": "archive-lock",
+      "utc": "2026-12-05T15:29:43.005047Z",
+      "exit_code": 0,
+      "seconds": 0.112
+    },
+    {
+      "event": "archive-lock",
+      "utc": "2026-12-05T15:29:43.110588Z",
+      "exit_code": 0,
+      "seconds": 0.105
+    },
+    {
+      "event": "rng-seed",
+      "utc": "2026-12-05T15:29:43.110623Z"
+    },
+    {
+      "event": "archive-unlock",
+      "utc": "2026-12-05T15:29:44.369136Z",
+      "exit_code": 0,
+      "seconds": 0.12
+    },
+    {
+      "event": "archive-unlock",
+      "utc": "2026-12-05T15:29:44.478627Z",
+      "exit_code": 0,
+      "seconds": 0.109
+    },
+    {
+      "event": "archive-unlock",
+      "utc": "2026-12-05T15:29:44.588378Z",
+      "exit_code": 0,
+      "seconds": 0.11
+    },
+    {
+      "event": "archive-dir-modes-after",
+      "utc": "2026-12-05T15:29:44.702275Z",
+      "exit_code": 0,
+      "seconds": 0.114
+    },
+    {
+      "event": "pgbackrest-check",
+      "utc": "2026-12-05T15:29:47.034864Z",
+      "exit_code": 0,
+      "seconds": 0.289
+    }
+  ],
+  "output": {
+    "scenario": "ARCH-FAIL",
+    "segment": "00000001000000000000000A",
+    "archiver_before": {
+      "archived_count": 10,
+      "failed_count": 18,
+      "last_archived_wal": "000000010000000000000009",
+      "last_failed_wal": "000000010000000000000001",
+      "last_archived_time": "2026-12-05 15:28:22.333248+00:00",
+      "last_failed_time": "2026-12-05 15:26:56.420275+00:00"
+    },
+    "archiver_during": {
+      "archived_count": 10,
+      "failed_count": 19,
+      "last_archived_wal": "000000010000000000000009",
+      "last_failed_wal": "00000001000000000000000A",
+      "last_archived_time": "2026-12-05 15:28:22.333248+00:00",
+      "last_failed_time": "2026-12-05 15:29:43.247793+00:00"
+    },
+    "archiver_after": {
+      "archived_count": 11,
+      "failed_count": 20,
+      "last_archived_wal": "00000001000000000000000A",
+      "last_failed_wal": "00000001000000000000000A",
+      "last_archived_time": "2026-12-05 15:29:45.399819+00:00",
+      "last_failed_time": "2026-12-05 15:29:44.321524+00:00"
+    },
+    "evaluation": {
+      "checks": {
+        "failure_counted": true,
+        "failed_segment_reported": true,
+        "no_false_success": true,
+        "wal_retained_in_pg_wal": true,
+        "ready_status_kept": true,
+        "archived_after_repair": true
+      },
+      "status": "passed"
+    },
+    "modes_restored": true
+  }
+}

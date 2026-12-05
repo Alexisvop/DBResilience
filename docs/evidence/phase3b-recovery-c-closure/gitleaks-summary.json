@@ -1,0 +1,64 @@
+{
+  "tool": "gitleaks 8.30.1 (Arch package 8.30.1-1)",
+  "scan_date_utc": "2026-12-05",
+  "git_history": {
+    "command": "gitleaks git . --log-opts=--all --redact",
+    "commits_scanned": 19,
+    "findings": 5,
+    "findings_detail": [
+      {
+        "commit": "b7e14bf1aa45",
+        "file": "docs/phase3b-gate1-report.md",
+        "line": 63,
+        "rule": "generic-api-key",
+        "classification": "false positive: SHA-256 artifact hash"
+      },
+      {
+        "commit": "4d278e6cd3b7",
+        "file": "docs/evidence/phase2-audit-remediation/checks.json",
+        "line": 90,
+        "rule": "generic-api-key",
+        "classification": "false positive: SHA-256 artifact hash"
+      },
+      {
+        "commit": "4d278e6cd3b7",
+        "file": "docs/testing.md",
+        "line": 216,
+        "rule": "generic-api-key",
+        "classification": "false positive: prose line break matched as key assignment"
+      },
+      {
+        "commit": "d3f18798c088",
+        "file": "docs/evidence/phase2-audit-remediation/checks.json",
+        "line": 90,
+        "rule": "generic-api-key",
+        "classification": "false positive: SHA-256 artifact hash"
+      },
+      {
+        "commit": "33c82f4abbba",
+        "file": "docs/testing.md",
+        "line": 216,
+        "rule": "generic-api-key",
+        "classification": "false positive: prose line break matched as key assignment"
+      }
+    ]
+  },
+  "working_directory": {
+    "command": "gitleaks dir . --redact",
+    "findings": 6603,
+    "distinct_files": 1657,
+    "files_not_gitignored": [
+      "docs/evidence/phase2-audit-remediation/checks.json",
+      "docs/phase3b-gate1-report.md",
+      "docs/testing.md"
+    ],
+    "classification": "All findings outside the three tracked false-positive files are in gitignored private paths (.env, .local/). Those files hold real lab credentials and hashes by design and are not tracked."
+  },
+  "real_value_cross_check": {
+    "method": "Each lab credential/marker value (>=16 chars) from .env, .local/fresh-phase1/.env, .local/phase2/.env and .local/phase3 was searched with git grep across every reachable revision (all branches and remotes); values were never printed.",
+    "values_checked": 13,
+    "matches": 0
+  },
+  "repository_visibility": "PRIVATE",
+  "verdict": "No real secret is tracked or reachable in Git history."
+}

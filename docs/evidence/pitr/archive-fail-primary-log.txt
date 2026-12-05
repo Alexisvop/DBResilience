@@ -1,0 +1,18 @@
+2026-12-05 15:29:43.199 P00   INFO: archive-push command begin 2.60.0: [pg_wal/00000001000000000000000A] --no-archive-async --archive-check --archive-timeout=60 --compress-type=zst --config=/etc/pgbackrest/pgbackrest.conf --exec-id=758-b6dcbef2 --lock-path=/tmp/pgbackrest --log-level-console=info --log-level-file=off --pg1-path=/var/lib/postgresql/18/docker --process-max=2 --repo1-path=/var/lib/pgbackrest --stanza=pitr
+2026-12-05 15:29:43.245 P00  ERROR: [104]: archive-push command encountered error(s):
+2026-12-05 15:29:43.245 P00   INFO: archive-push command end: aborted with exception [104]
+2026-12-05 15:29:43.247 UTC [35] LOG:  archive command failed with exit code 104
+2026-12-05 15:29:43.247 UTC [35] DETAIL:  The failed archive command was: pgbackrest --config=/etc/pgbackrest/pgbackrest.conf --stanza=pitr archive-push pg_wal/00000001000000000000000A
+2026-12-05 15:29:44.263 P00   INFO: archive-push command begin 2.60.0: [pg_wal/00000001000000000000000A] --no-archive-async --archive-check --archive-timeout=60 --compress-type=zst --config=/etc/pgbackrest/pgbackrest.conf --exec-id=771-9433950d --lock-path=/tmp/pgbackrest --log-level-console=info --log-level-file=off --pg1-path=/var/lib/postgresql/18/docker --process-max=2 --repo1-path=/var/lib/pgbackrest --stanza=pitr
+2026-12-05 15:29:44.319 P00  ERROR: [104]: archive-push command encountered error(s):
+2026-12-05 15:29:44.319 P00   INFO: archive-push command end: aborted with exception [104]
+2026-12-05 15:29:44.321 UTC [35] LOG:  archive command failed with exit code 104
+2026-12-05 15:29:44.321 UTC [35] DETAIL:  The failed archive command was: pgbackrest --config=/etc/pgbackrest/pgbackrest.conf --stanza=pitr archive-push pg_wal/00000001000000000000000A
+2026-12-05 15:29:45.341 P00   INFO: archive-push command begin 2.60.0: [pg_wal/00000001000000000000000A] --no-archive-async --archive-check --archive-timeout=60 --compress-type=zst --config=/etc/pgbackrest/pgbackrest.conf --exec-id=799-1207ecc7 --lock-path=/tmp/pgbackrest --log-level-console=info --log-level-file=off --pg1-path=/var/lib/postgresql/18/docker --process-max=2 --repo1-path=/var/lib/pgbackrest --stanza=pitr
+2026-12-05 15:29:45.397 P00   INFO: pushed WAL file '00000001000000000000000A' to the archive
+2026-12-05 15:29:45.397 P00   INFO: archive-push command end: completed successfully (60ms)
+2026-12-05 15:29:46.879 UTC [814] LOG:  restore point "pgBackRest Archive Check" created at 0/B000090
+2026-12-05 15:29:46.879 UTC [814] STATEMENT:  select pg_catalog.pg_create_restore_point('pgBackRest Archive Check')::text
+2026-12-05 15:29:46.940 P00   INFO: archive-push command begin 2.60.0: [pg_wal/00000001000000000000000B] --no-archive-async --archive-check --archive-timeout=60 --compress-type=zst --config=/etc/pgbackrest/pgbackrest.conf --exec-id=816-4217a747 --lock-path=/tmp/pgbackrest --log-level-console=info --log-level-file=off --pg1-path=/var/lib/postgresql/18/docker --process-max=2 --repo1-path=/var/lib/pgbackrest --stanza=pitr
+2026-12-05 15:29:46.970 P00   INFO: pushed WAL file '00000001000000000000000B' to the archive
+2026-12-05 15:29:46.970 P00   INFO: archive-push command end: completed successfully (34ms)

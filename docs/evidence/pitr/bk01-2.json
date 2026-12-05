@@ -1,0 +1,119 @@
+{
+  "run_id": "20261205T152804Z-bk01-d64e42",
+  "command": "bk01",
+  "status": "passed",
+  "started_utc": "2026-12-05T15:28:04.648230Z",
+  "finished_utc": "2026-12-05T15:28:15.017374Z",
+  "error": null,
+  "events": [
+    {
+      "event": "recovery-decision",
+      "utc": "2026-12-05T15:28:04.648433Z"
+    },
+    {
+      "event": "destination-check",
+      "utc": "2026-12-05T15:28:05.424043Z",
+      "exit_code": 0,
+      "seconds": 0.599
+    },
+    {
+      "event": "pgbackrest-info",
+      "utc": "2026-12-05T15:28:05.595172Z",
+      "exit_code": 0,
+      "seconds": 0.131
+    },
+    {
+      "event": "restore-started",
+      "utc": "2026-12-05T15:28:05.654177Z"
+    },
+    {
+      "event": "pgbackrest-restore",
+      "utc": "2026-12-05T15:28:07.386806Z",
+      "exit_code": 0,
+      "seconds": 1.733
+    },
+    {
+      "event": "restore-finished",
+      "utc": "2026-12-05T15:28:07.386857Z"
+    },
+    {
+      "event": "restored-auto-conf",
+      "utc": "2026-12-05T15:28:08.086755Z",
+      "exit_code": 0,
+      "seconds": 0.7
+    },
+    {
+      "event": "recovery-up",
+      "utc": "2026-12-05T15:28:14.169144Z",
+      "exit_code": 0,
+      "seconds": 6.082
+    },
+    {
+      "event": "recovery-paused",
+      "utc": "2026-12-05T15:28:14.241611Z"
+    },
+    {
+      "event": "validated",
+      "utc": "2026-12-05T15:28:14.282407Z"
+    },
+    {
+      "event": "logs-dbresilience_pitr-recovery-1",
+      "utc": "2026-12-05T15:28:14.308175Z",
+      "exit_code": 0,
+      "seconds": 0.026
+    },
+    {
+      "event": "recovery-stop",
+      "utc": "2026-12-05T15:28:15.017279Z",
+      "exit_code": 0,
+      "seconds": 0.709
+    }
+  ],
+  "output": {
+    "scenario": "BK-01",
+    "backup_label": "20261205-152708F",
+    "restore_argv": [
+      "pgbackrest",
+      "--config=/etc/pgbackrest/recovery.conf",
+      "--stanza=pitr",
+      "--repo=1",
+      "--pg1-path=/var/lib/postgresql/18/recovery",
+      "--set=20261205-152708F",
+      "--no-delta",
+      "--type=immediate",
+      "--target-action=pause",
+      "restore"
+    ],
+    "evaluation": {
+      "checks": {
+        "integrity_ok": true,
+        "paused_at_target": true,
+        "accounts_equal": true,
+        "transfer_ids_equal": true,
+        "ledger_rows_equal": true
+      },
+      "status": "passed"
+    },
+    "integrity": {
+      "accounts": 10,
+      "total_cents": 1000000,
+      "initial_total_cents": 1000000,
+      "negative_accounts": 0,
+      "transfers": 5,
+      "unreconciled_accounts": 0,
+      "unbalanced_transfers": 0,
+      "ok": true
+    },
+    "restored_transfers": 5,
+    "rto": {
+      "decision_to_restore_seconds": 1.0057705229996827,
+      "restore_seconds": 1.7326845649999996,
+      "startup_seconds": 6.8547468169999775,
+      "validation_seconds": 0.040786104000289924,
+      "total_rto_seconds": 9.63398800899995
+    },
+    "rpo": "not applicable: immediate target is the backup consistency point",
+    "consistent_log": true,
+    "paused_log": true
+  }
+}

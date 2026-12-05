@@ -1,0 +1,81 @@
+postgres-1  | 
+postgres-1  | PostgreSQL Database directory appears to contain a database; Skipping initialization
+postgres-1  | 
+postgres-1  | 2026-10-24 01:39:22.783 UTC [1] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+postgres-1  | 2026-10-24 01:39:22.783 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgres-1  | 2026-10-24 01:39:22.783 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgres-1  | 2026-10-24 01:39:22.785 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres-1  | 2026-10-24 01:39:22.788 UTC [32] LOG:  database system was shut down at 2026-10-24 01:39:22 UTC
+postgres-1  | 2026-10-24 01:39:22.792 UTC [1] LOG:  database system is ready to accept connections
+postgres-1  | 2026-10-24 01:40:00.249 UTC [286] ERROR:  permission denied to create database
+postgres-1  | 2026-10-24 01:40:00.249 UTC [286] STATEMENT:  CREATE DATABASE unrelated
+postgres-1  | 2026-10-24 01:40:00.413 UTC [289] ERROR:  permission denied for database dbresilience_test
+postgres-1  | 2026-10-24 01:40:00.413 UTC [289] STATEMENT:  CREATE SCHEMA unauthorized
+postgres-1  | 2026-10-24 01:40:00.576 UTC [292] ERROR:  permission denied for table accounts
+postgres-1  | 2026-10-24 01:40:00.576 UTC [292] STATEMENT:  TRUNCATE accounts
+postgres-1  | 2026-10-24 01:40:00.733 UTC [295] ERROR:  permission denied for table accounts
+postgres-1  | 2026-10-24 01:40:00.733 UTC [295] STATEMENT:  DELETE FROM accounts
+postgres-1  | 2026-10-24 01:40:00.891 UTC [298] ERROR:  permission denied for table accounts
+postgres-1  | 2026-10-24 01:40:00.891 UTC [298] STATEMENT:  UPDATE accounts SET initial_balance_cents=0
+postgres-1  | 2026-10-24 01:40:01.043 UTC [307] ERROR:  permission denied for table lab_metadata
+postgres-1  | 2026-10-24 01:40:01.043 UTC [307] STATEMENT:  UPDATE lab_metadata SET token='invalid'
+postgres-1  | 2026-10-24 01:40:01.198 UTC [312] ERROR:  must be owner of table accounts
+postgres-1  | 2026-10-24 01:40:01.198 UTC [312] STATEMENT:  ALTER TABLE accounts ADD COLUMN bad int
+postgres-1  | 2026-10-24 01:40:01.360 UTC [315] ERROR:  permission denied to set role "dbresilience_owner"
+postgres-1  | 2026-10-24 01:40:01.360 UTC [315] STATEMENT:  SET ROLE dbresilience_owner
+postgres-1  | 2026-10-24 01:40:01.524 UTC [318] ERROR:  permission denied to create role
+postgres-1  | 2026-10-24 01:40:01.524 UTC [318] DETAIL:  Only roles with the CREATEROLE attribute may create roles.
+postgres-1  | 2026-10-24 01:40:01.524 UTC [318] STATEMENT:  CREATE ROLE unauthorized
+postgres-1  | 2026-10-24 01:40:02.097 UTC [1] LOG:  received fast shutdown request
+postgres-1  | 2026-10-24 01:40:02.098 UTC [1] LOG:  aborting any active transactions
+postgres-1  | 2026-10-24 01:40:02.100 UTC [1] LOG:  background worker "logical replication launcher" (PID 35) exited with exit code 1
+postgres-1  | 2026-10-24 01:40:02.101 UTC [30] LOG:  shutting down
+postgres-1  | 2026-10-24 01:40:02.101 UTC [30] LOG:  checkpoint starting: shutdown immediate
+postgres-1  | 2026-10-24 01:40:02.127 UTC [30] LOG:  checkpoint complete: wrote 39 buffers (0.2%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.019 s, total=0.027 s; sync files=315, longest=0.001 s, average=0.001 s; distance=383 kB, estimate=383 kB; lsn=0/20D6C58, redo lsn=0/20D6C58
+postgres-1  | 2026-10-24 01:40:02.136 UTC [1] LOG:  database system is shut down
+postgres-1  | 
+postgres-1  | PostgreSQL Database directory appears to contain a database; Skipping initialization
+postgres-1  | 
+postgres-1  | 2026-10-24 01:40:02.792 UTC [1] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+postgres-1  | 2026-10-24 01:40:02.792 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgres-1  | 2026-10-24 01:40:02.792 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgres-1  | 2026-10-24 01:40:02.794 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres-1  | 2026-10-24 01:40:02.799 UTC [32] LOG:  database system was shut down at 2026-10-24 01:40:02 UTC
+postgres-1  | 2026-10-24 01:40:02.802 UTC [1] LOG:  database system is ready to accept connections
+postgres-1  | 2026-10-24 01:45:02.811 UTC [30] LOG:  checkpoint starting: time
+postgres-1  | 2026-10-24 01:45:08.258 UTC [30] LOG:  checkpoint complete: wrote 54 buffers (0.3%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=5.430 s, sync=0.007 s, total=5.447 s; sync files=30, longest=0.002 s, average=0.001 s; distance=258 kB, estimate=258 kB; lsn=0/21175D0, redo lsn=0/2117578
+postgres-1  | 2026-10-24 01:47:00.891 UTC [1813] ERROR:  permission denied to create database
+postgres-1  | 2026-10-24 01:47:00.891 UTC [1813] STATEMENT:  CREATE DATABASE unrelated
+postgres-1  | 2026-10-24 01:47:01.056 UTC [1816] ERROR:  permission denied for database dbresilience_test
+postgres-1  | 2026-10-24 01:47:01.056 UTC [1816] STATEMENT:  CREATE SCHEMA unauthorized
+postgres-1  | 2026-10-24 01:47:01.217 UTC [1827] ERROR:  permission denied for table accounts
+postgres-1  | 2026-10-24 01:47:01.217 UTC [1827] STATEMENT:  TRUNCATE accounts
+postgres-1  | 2026-10-24 01:47:01.366 UTC [1830] ERROR:  permission denied for table accounts
+postgres-1  | 2026-10-24 01:47:01.366 UTC [1830] STATEMENT:  DELETE FROM accounts
+postgres-1  | 2026-10-24 01:47:01.526 UTC [1833] ERROR:  permission denied for table accounts
+postgres-1  | 2026-10-24 01:47:01.526 UTC [1833] STATEMENT:  UPDATE accounts SET initial_balance_cents=0
+postgres-1  | 2026-10-24 01:47:01.672 UTC [1836] ERROR:  permission denied for table lab_metadata
+postgres-1  | 2026-10-24 01:47:01.672 UTC [1836] STATEMENT:  UPDATE lab_metadata SET token='invalid'
+postgres-1  | 2026-10-24 01:47:01.826 UTC [1839] ERROR:  must be owner of table accounts
+postgres-1  | 2026-10-24 01:47:01.826 UTC [1839] STATEMENT:  ALTER TABLE accounts ADD COLUMN bad int
+postgres-1  | 2026-10-24 01:47:01.978 UTC [1842] ERROR:  permission denied to set role "dbresilience_owner"
+postgres-1  | 2026-10-24 01:47:01.978 UTC [1842] STATEMENT:  SET ROLE dbresilience_owner
+postgres-1  | 2026-10-24 01:47:02.135 UTC [1845] ERROR:  permission denied to create role
+postgres-1  | 2026-10-24 01:47:02.135 UTC [1845] DETAIL:  Only roles with the CREATEROLE attribute may create roles.
+postgres-1  | 2026-10-24 01:47:02.135 UTC [1845] STATEMENT:  CREATE ROLE unauthorized
+postgres-1  | 2026-10-24 01:47:02.700 UTC [1] LOG:  received fast shutdown request
+postgres-1  | 2026-10-24 01:47:02.700 UTC [1] LOG:  aborting any active transactions
+postgres-1  | 2026-10-24 01:47:02.703 UTC [1] LOG:  background worker "logical replication launcher" (PID 35) exited with exit code 1
+postgres-1  | 2026-10-24 01:47:02.703 UTC [30] LOG:  shutting down
+postgres-1  | 2026-10-24 01:47:02.704 UTC [30] LOG:  checkpoint starting: shutdown immediate
+postgres-1  | 2026-10-24 01:47:02.729 UTC [30] LOG:  checkpoint complete: wrote 21 buffers (0.1%), wrote 1 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.002 s, sync=0.018 s, total=0.026 s; sync files=315, longest=0.001 s, average=0.001 s; distance=317 kB, estimate=317 kB; lsn=0/2166B38, redo lsn=0/2166B38
+postgres-1  | 2026-10-24 01:47:02.741 UTC [1] LOG:  database system is shut down
+postgres-1  | 
+postgres-1  | PostgreSQL Database directory appears to contain a database; Skipping initialization
+postgres-1  | 
+postgres-1  | 2026-10-24 01:47:03.395 UTC [1] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+postgres-1  | 2026-10-24 01:47:03.395 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgres-1  | 2026-10-24 01:47:03.395 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgres-1  | 2026-10-24 01:47:03.396 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres-1  | 2026-10-24 01:47:03.400 UTC [32] LOG:  database system was shut down at 2026-10-24 01:47:02 UTC
+postgres-1  | 2026-10-24 01:47:03.404 UTC [1] LOG:  database system is ready to accept connections

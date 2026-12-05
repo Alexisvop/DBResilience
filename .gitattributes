@@ -1,0 +1,30 @@
+# Preserve the reviewed historical bytes; only blank-at-eol is exempted on these exact paths.
+/PROJECT_SPEC.md whitespace=-blank-at-eol
+/docs/evidence/corrections/changes.patch whitespace=-blank-at-eol
+/docs/evidence/fresh-phase1-20261024/bootstrap/normal-start.txt whitespace=-blank-at-eol
+/docs/evidence/fresh-phase1-20261024/bootstrap/normal-stop.txt whitespace=-blank-at-eol
+/docs/evidence/fresh-phase1-20261024/bootstrap/server-log.txt whitespace=-blank-at-eol
+/docs/evidence/fresh-phase1-20261024/bootstrap/startup.txt whitespace=-blank-at-eol
+/docs/evidence/fresh-phase1-20261024/changes.patch whitespace=-blank-at-eol
+/docs/evidence/postgres-normal-restart.txt whitespace=-blank-at-eol
+/docs/evidence/sanitized/corrections/healthcheck-application.txt whitespace=-blank-at-eol
+/docs/evidence/sanitized/corrections/integration-final.txt whitespace=-blank-at-eol
+/docs/evidence/sanitized/fresh-phase1-20261024/clean-bootstrap.txt whitespace=-blank-at-eol
+/docs/evidence/sanitized/fresh-phase1-20261024/integration-new-lab.txt whitespace=-blank-at-eol
+/docs/evidence/sanitized/integration-final.txt whitespace=-blank-at-eol
+/docs/evidence/sanitized/integration-initial.txt whitespace=-blank-at-eol
+/docs/evidence/sanitized/integration-run2.txt whitespace=-blank-at-eol
+
+# Phase 2 terminal captures retain their original bytes and hashes.
+# Disable only the diagnosed whitespace category on each exact capture path.
+/docs/evidence/phase2-corrections/commands/unit-complete-97533511-f411-4cf7-8d3b-e7dcc2b6401c/output.txt whitespace=-blank-at-eol
+/docs/evidence/phase2-corrections/commands/unit-regressions-first-53074c21-d22e-48dc-9237-bb656c7f3f82/output.txt whitespace=-blank-at-eol
+/docs/evidence/phase2-corrections/commands/unit-regressions-third-bd2a2b47-10f2-468c-a240-bedfa79cfea2/output.txt whitespace=-blank-at-eol
+/docs/evidence/phase2-corrections/commands/unit-verified-98d05038-8c68-4a0d-a88e-a445416a4557/output.txt whitespace=-blank-at-eol
+/docs/evidence/phase2/commands/approval-target-f13a4bac-4911-46df-b6b2-5fbc77544289/output.txt whitespace=-blank-at-eof
+/docs/evidence/phase2/commands/bootstrap-3b70fea7-008b-47f8-b09e-bc3b4cb0d24e/output.txt whitespace=-blank-at-eof
+/docs/evidence/phase2/commands/fault-dry-run-1b0511ab-3843-425b-8d5f-184f09a72056/output.txt whitespace=-blank-at-eof
+/docs/evidence/phase2/commands/preservation-closure-3d45f941-598a-417a-ab4c-2fe663e3b678/output.txt whitespace=-blank-at-eof
+/docs/evidence/phase2/commands/preservation-final-d6dc3bcd-03e0-4334-918c-611b19ecc535/output.txt whitespace=-blank-at-eof
+/docs/evidence/phase2/commands/protected-precrash-4e587ce1-8dcb-4287-a1ac-595283e8aef7/output.txt whitespace=-blank-at-eof
+/docs/evidence/phase2/commands/wal-inspection-e29d5270-9872-4075-bd7c-0e5178eb8325/output.txt whitespace=-blank-at-eof

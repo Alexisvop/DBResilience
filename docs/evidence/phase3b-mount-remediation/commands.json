@@ -1,0 +1,112 @@
+{
+  "commands": [
+    {
+      "argv": [
+        ".venv/bin/ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "duration_seconds": 0.03379484300057811,
+      "exit_code": 0,
+      "label": "format",
+      "output_sha256": "ea2969fd741733e33c490fb6696583f5d6e29e16cae5e536952236a31cf615b1",
+      "utc_ns": 1793170461740115547
+    },
+    {
+      "argv": [
+        ".venv/bin/ruff",
+        "check",
+        "--no-cache",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "duration_seconds": 0.0335333900002297,
+      "exit_code": 0,
+      "label": "lint",
+      "output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "utc_ns": 1793170461756033138
+    },
+    {
+      "argv": [
+        "env",
+        "AUDIT_LABEL=after",
+        ".venv/bin/python",
+        "-B",
+        ".local/phase3b-gate3-mount-remediation/<PRIVATE_RUN>/observe.py"
+      ],
+      "duration_seconds": 0.8671631889992568,
+      "exit_code": 0,
+      "label": "observe-after",
+      "output_sha256": "e7e7f48baf05255e77b2c4f176337e85c06eb740cd5cf8f636cd169de89e5038",
+      "utc_ns": 1793170630161358587
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        ".local/phase3b-gate3-mount-remediation/<PRIVATE_RUN>/observe.py"
+      ],
+      "duration_seconds": 1.0170723539995379,
+      "exit_code": 0,
+      "label": "observe-before",
+      "output_sha256": "755785cf88c4ccf7141be54ee6c18185c63e01a5443196fdc6c365cc6c360789",
+      "utc_ns": 1793170263189942254
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        ".local/phase3b-gate3-mount-remediation/<PRIVATE_RUN>/static.py"
+      ],
+      "duration_seconds": 0.6665658169986273,
+      "exit_code": 0,
+      "label": "static",
+      "output_sha256": "a489a5b21e6a4e96666cb101b4cfe1babe121e5e5b1d56c48cce9680c82de4da",
+      "utc_ns": 1793171036377776447
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/unit/test_phase3_bootstrap.py",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        ".local/phase3b-gate3-mount-remediation/<PRIVATE_RUN>/pytest-focused",
+        "-q"
+      ],
+      "duration_seconds": 2.1225509170017176,
+      "exit_code": 0,
+      "label": "units-focused",
+      "output_sha256": "0411ffa65e954f716dbf4f7b8cfe6b7d000a10a62b136c86b344ea7c513af4fa",
+      "utc_ns": 1793170401052649856
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/unit",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        ".local/phase3b-gate3-mount-remediation/<PRIVATE_RUN>/pytest-full",
+        "-q"
+      ],
+      "duration_seconds": 5.635301853000783,
+      "exit_code": 0,
+      "label": "units-full",
+      "output_sha256": "f8b8df426723fc4ca321a3d42788dce9058a974f04866501a62e7b0c3dbdbc9c",
+      "utc_ns": 1793170467356619826
+    }
+  ],
+  "scope": "Read-only native observations and safe validation commands; no Docker POST/DELETE, grant or runtime retry"
+}

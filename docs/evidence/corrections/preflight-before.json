@@ -1,0 +1,71 @@
+{
+  "actual_healthcheck": {
+    "Interval": 2000000000,
+    "Retries": 30,
+    "StartPeriod": 10000000000,
+    "Test": [
+      "CMD-SHELL",
+      "pg_isready -U dbresilience_admin -d dbresilience"
+    ],
+    "Timeout": 3000000000
+  },
+  "container": "ba722e2c18128432ebab6504963efd351757d95c070768cdc448422398566235",
+  "databases": {
+    "dbresilience": {
+      "cluster": 7700042295218901035,
+      "counts": {
+        "accounts": 10,
+        "ledger_entries": 2,
+        "transfers": 1
+      },
+      "data_directory": "/var/lib/postgresql/18/docker",
+      "database": "dbresilience",
+      "hostaddr": "127.0.0.1",
+      "port": 55432,
+      "role": "dbresilience_app",
+      "roles": {
+        "rolbypassrls": false,
+        "rolcreatedb": false,
+        "rolcreaterole": false,
+        "rolreplication": false,
+        "rolsuper": false
+      },
+      "snapshot_sha256": "81d729ddec247caf0ccb7437a2b73c7738042eee5ebdcb3b8d7ffdf5a2a1007e",
+      "total_cents": 1000000,
+      "version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit"
+    },
+    "dbresilience_test": {
+      "cluster": 7700042295218901035,
+      "counts": {
+        "accounts": 10,
+        "ledger_entries": 2,
+        "transfers": 1
+      },
+      "data_directory": "/var/lib/postgresql/18/docker",
+      "database": "dbresilience_test",
+      "hostaddr": "127.0.0.1",
+      "port": 55432,
+      "role": "dbresilience_app",
+      "roles": {
+        "rolbypassrls": false,
+        "rolcreatedb": false,
+        "rolcreaterole": false,
+        "rolreplication": false,
+        "rolsuper": false
+      },
+      "snapshot_sha256": "6413056e59cf3d470bdca6818685124dec9d68459982e1bb24d3da37ec23267e",
+      "total_cents": 1000000,
+      "version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit"
+    }
+  },
+  "desired_healthcheck": {
+    "interval": "2s",
+    "retries": 30,
+    "start_period": "10s",
+    "test": [
+      "CMD-SHELL",
+      "pg_isready -h 127.0.0.1 -p 5432 -U dbresilience_admin -d dbresilience"
+    ],
+    "timeout": "3s"
+  }
+}

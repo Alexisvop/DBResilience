@@ -1,0 +1,47 @@
+Images space usage:
+
+REPOSITORY              TAG                          IMAGE ID       CREATED          SIZE      SHARED SIZE   UNIQUE SIZE   CONTAINERS
+dbresilience-phase3     pg18.6-pgbackrest2.60.0-3a   4719a8c7563c   51 seconds ago   627MB     623.5MB       3.024MB       0
+postgres                18.6-bookworm                bbf83594798e   6 days ago       630MB     623.5MB       6.223MB       3
+gvenzl/oracle-free      slim                         6d61d267a3b9   8 weeks ago      2.84GB    0B            2.838GB       0
+quay.io/centos/centos   stream9                      2a6d1b737d86   8 months ago     248MB     0B            248.3MB       0
+hello-world             latest                       ef54e839ef54   14 months ago    25.9kB    0B            25.9kB        0
+
+Containers space usage:
+
+CONTAINER ID   IMAGE                    COMMAND                  LOCAL VOLUMES   SIZE      CREATED      STATUS                    NAMES
+f4f0527322c9   postgres:18.6-bookworm   "docker-entrypoint.s…"   1               32.8kB    2 days ago   Exited (0) 19 hours ago   dbresilience_phase2_crash-postgres-1
+d28803f46f60   postgres:18.6-bookworm   "docker-entrypoint.s…"   1               32.8kB    2 days ago   Exited (0) 2 days ago     dbresilience_fresh_phase1_20261024-postgres-1
+dd402dfe6fce   postgres:18.6-bookworm   "docker-entrypoint.s…"   1               32.8kB    3 days ago   Exited (0) 2 days ago     dbresilience_lab-postgres-1
+
+Local Volumes space usage:
+
+VOLUME NAME                                 LINKS     SIZE
+dbresilience_fresh_phase1_20261024_pgdata   1         74.1MB
+dbresilience_lab_pgdata                     1         74.11MB
+dbresilience_phase2_crash_pgdata            1         73.82MB
+proyectoschamba_oracle_data                 0         3.174GB
+
+Build cache usage: 627.6MB
+
+CACHE ID       CACHE TYPE   SIZE      CREATED          LAST USED        USAGE     SHARED
+mmlauk8lubu9   regular      114MB     58 seconds ago   57 seconds ago   1         true
+pxdz6sukakdn   regular      54.4kB    58 seconds ago   57 seconds ago   1         true
+ve1dd4pl69ka   regular      15.3MB    57 seconds ago   57 seconds ago   1         true
+blfpnyc75nj9   regular      4.94MB    57 seconds ago   57 seconds ago   1         true
+2cvdea807rcz   regular      35MB      57 seconds ago   57 seconds ago   1         true
+ny5ddbk4vfkk   regular      4.81MB    57 seconds ago   57 seconds ago   1         true
+rx1m1ylx8k7o   regular      8.31kB    57 seconds ago   57 seconds ago   1         true
+5funx5hgwmb5   regular      27.7kB    57 seconds ago   57 seconds ago   1         true
+rvaff757mkd4   regular      450MB     57 seconds ago   57 seconds ago   1         true
+mjb53lffyay5   regular      126kB     57 seconds ago   57 seconds ago   1         true
+svn1bsy1i8b5   regular      12.4kB    57 seconds ago   57 seconds ago   1         true
+1k4mqbqnpbjo   regular      43kB      57 seconds ago   57 seconds ago   1         true
+x4j4wyr15amn   regular      16.4kB    58 seconds ago   50 seconds ago   1         false
+ovbxv8gk4tcj   regular      3.92MB    51 seconds ago   50 seconds ago   1         true
+t7gz35ol1n2c   regular      20.9kB    51 seconds ago   50 seconds ago   1         true
+ow6i00xfr2ei   regular      21kB      51 seconds ago   50 seconds ago   1         true
+xatngqea60ed   regular      16.7kB    51 seconds ago   50 seconds ago   1         true
+q4n0ge6u8v94   regular      24.9kB    51 seconds ago   50 seconds ago   1         true
+etiqasrj1b32   regular      41kB      58 seconds ago   50 seconds ago   1         false
+w6glbnlgd8xt   regular      16.6kB    57 seconds ago   50 seconds ago   1         true

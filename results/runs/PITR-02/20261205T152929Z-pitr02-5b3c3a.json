@@ -1,0 +1,57 @@
+{
+  "artifacts": [
+    {
+      "path": "docs/evidence/pitr/pitr02-2-restore.txt",
+      "sha256": "6c3d37e35eef9bd9dfbbb7b68fb5b0065986ca933f7f6b4a31b617c02751f279"
+    },
+    {
+      "path": "docs/evidence/pitr/pitr02-2-server-log.txt",
+      "sha256": "814a156e7204a467deb01f4616b17578bfb49b8a4006b6c5bb3a05c1c582744f"
+    },
+    {
+      "path": "docs/evidence/pitr/pitr02-2.json",
+      "sha256": "eaf3e75c4e283f761ce6d0ed0a63aff45765cc3afaa8ebe855e956c0db4a176e"
+    }
+  ],
+  "checks": {
+    "nonzero_exit": true,
+    "server_exited": true,
+    "target_never_reached_or_paused": true,
+    "target_not_reached_reported": true
+  },
+  "failure_method": "one WAL segment deleted from a disposable repository copy",
+  "finished_at_utc": "2026-12-05T15:29:36.508734Z",
+  "integrity_checks": {},
+  "measurements": [
+    {
+      "definition": "recovery server exit",
+      "name": "server_exit_code",
+      "unit": "code",
+      "value": 1
+    },
+    {
+      "definition": "hot standby accepted read-only connections before the FATAL",
+      "name": "read_only_window_before_failure",
+      "unit": "boolean",
+      "value": true
+    }
+  ],
+  "notes": [
+    "run from an uncommitted working tree; evidence committed in ce3548b63167238058e1ba1bdce33a23a50a0093"
+  ],
+  "phase": 3,
+  "postgres_version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+  "run_id": "20261205T152929Z-pitr02-5b3c3a",
+  "scenario_id": "PITR-02",
+  "schema_version": 1,
+  "source_commit": null,
+  "started_at_utc": "2026-12-05T15:29:29.939254Z",
+  "status": "passed",
+  "status_reason": null,
+  "target": "restore point phase3_pitr01_963fa5b1",
+  "tooling": {
+    "image": "dbresilience-pitr:pg18.6-pgbackrest2.60.0",
+    "pgbackrest": "2.60.0"
+  },
+  "working_tree_dirty": true
+}

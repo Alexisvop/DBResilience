@@ -1,0 +1,16 @@
+{
+  "argv": [
+    ".venv/bin/python",
+    "-m",
+    "dbresilience.experiments",
+    "WAL-01"
+  ],
+  "started_at_utc": "2026-10-25T02:30:08.507495+00:00",
+  "finished_at_utc": "2026-10-25T02:30:09.682106+00:00",
+  "exit_code": 0,
+  "raw_sha256": "4884bb4eb259e292203757d014a4455579ea03d311b274fac7c34698d7598338",
+  "public_sha256": "4884bb4eb259e292203757d014a4455579ea03d311b274fac7c34698d7598338",
+  "derivative": true,
+  "redactions": "Project/home paths replaced; configured secrets and prefixes suppressed.",
+  "private_original": ".local/phase2/commands/wal-scenario-retry-a3f5bf11-1bcd-4255-bbd4-f23b57a6a014/output.txt"
+}

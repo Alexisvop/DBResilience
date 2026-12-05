@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "env",
+    "DBR_ENV_FILE=.local/phase2/.env",
+    "DBR_CRASH_TESTS=1",
+    "DBR_CRASH_CONTAINER_ID=f4f0527322c97dc60c3c4c5f1c0f4ae17f2ee084eefd33a73f5c348b55b29851",
+    "DBR_CRASH_CLUSTER_ID=7700426461194825772",
+    ".venv/bin/pytest",
+    "tests/crash",
+    "-v",
+    "-s",
+    "-x"
+  ],
+  "started_at_utc": "2026-10-25T02:33:52.947926+00:00",
+  "finished_at_utc": "2026-10-25T02:34:24.981325+00:00",
+  "exit_code": 0,
+  "raw_sha256": "20c4f063f61d8b147603af21f69cdda644a6cb7ac29c56cb5ee9b322a04e04c1",
+  "public_sha256": "f8367d05110d3cf3b5062c641799153e583b78035997b55f6349e26fa9fb6745",
+  "derivative": true,
+  "redactions": "Project/home paths replaced; configured secrets and prefixes suppressed.",
+  "private_original": ".local/phase2/commands/authorized-crash-cycles-c33d1fd1-9dff-4b09-949d-af8900a42247/output.txt"
+}

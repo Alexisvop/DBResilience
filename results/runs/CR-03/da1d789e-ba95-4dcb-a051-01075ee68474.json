@@ -1,0 +1,85 @@
+{
+  "artifacts": [
+    {
+      "path": "docs/evidence/phase2/runs/CR-03-da1d789e-ba95-4dcb-a051-01075ee68474/after.json",
+      "sha256": "52e51eaf3eff1f1cdea2ad626ebedc16be1a7028a3894a1623308abac360b597"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-03-da1d789e-ba95-4dcb-a051-01075ee68474/before.json",
+      "sha256": "873dc1f6a5fc9e9806418a9a6aa5a20e77069aa6d8652deae9309d2becd3ce7d"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-03-da1d789e-ba95-4dcb-a051-01075ee68474/events.jsonl",
+      "sha256": "08e6ce6b766c8415823ab62533a2eec175263a2e419cdb44eb4474c5ad6c2ac2"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-03-da1d789e-ba95-4dcb-a051-01075ee68474/initial.json",
+      "sha256": "92e5bfde7cef4f0be9c502db455d8c6b775b2ba5f733f111dfd0624f31e24fb1"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-03-da1d789e-ba95-4dcb-a051-01075ee68474/result.json",
+      "sha256": "df1a58b69039dc2698bdaeaaa6c977e760a95c711cc0ebb6176662d146e2bfbc"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-03-da1d789e-ba95-4dcb-a051-01075ee68474/sha256.json",
+      "sha256": "da7fdfb1f7016ca7058fda23b046cf6049f5c50c742975f5640521a10b1cdf7d"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-03-da1d789e-ba95-4dcb-a051-01075ee68474/summary.md",
+      "sha256": "5bc763fe8c45f03e852e08921bb83ba48483a746a4e7017c547eb7ea2bb94cb9"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-03-da1d789e-ba95-4dcb-a051-01075ee68474/wal-after.json",
+      "sha256": "de8df7ac7f9416a7c9e7b5904dd30c74ef012fbec8b5953aa9c48ac98010ff3c"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-03-da1d789e-ba95-4dcb-a051-01075ee68474/wal-before.json",
+      "sha256": "62ecfaa424183f14df21f572bb545106ebaafafa15dc312c7ccc922c97c4576d"
+    }
+  ],
+  "checks": {},
+  "failure_method": null,
+  "finished_at_utc": "2026-10-25T02:31:28.672694Z",
+  "integrity_checks": {
+    "accounts": 10,
+    "initial_total_cents": 1000000,
+    "negative_accounts": 0,
+    "ok": true,
+    "total_cents": 1000000,
+    "transfers": 10,
+    "unbalanced_transfers": 0,
+    "unreconciled_accounts": 0
+  },
+  "measurements": [
+    {
+      "definition": "client-acknowledged synthetic transfers in the run",
+      "name": "acknowledged_transfers",
+      "unit": "count",
+      "value": 1
+    },
+    {
+      "definition": "not recorded by this run",
+      "name": "recovery_duration",
+      "unit": "ms",
+      "value": null
+    }
+  ],
+  "notes": [
+    "Real child termination after driver ACK but before caller response; not a reproduced PostgreSQL-to-driver lost ACK.",
+    "Raw run status; see the scenario verdict for the current assessment."
+  ],
+  "phase": 2,
+  "postgres_version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+  "run_id": "da1d789e-ba95-4dcb-a051-01075ee68474",
+  "scenario_id": "CR-03",
+  "schema_version": 1,
+  "source_commit": "a390c8da9a31dd3f1871b637493d6f59d1545195",
+  "started_at_utc": "2026-10-25T02:31:27.919579Z",
+  "status": "passed",
+  "status_reason": null,
+  "target": null,
+  "tooling": {
+    "image_digest": "sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc"
+  },
+  "working_tree_dirty": true
+}

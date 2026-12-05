@@ -1,0 +1,16 @@
+{
+  "argv": [
+    ".venv/bin/python",
+    "-m",
+    "dbresilience.experiments",
+    "inspect"
+  ],
+  "started_at_utc": "2026-10-25T02:29:01.864528+00:00",
+  "finished_at_utc": "2026-10-25T02:29:02.317218+00:00",
+  "exit_code": 0,
+  "raw_sha256": "6d70d57a752a6aa275b6487e9a98e7ed267529494b42780d6df762e75668441b",
+  "public_sha256": "6d70d57a752a6aa275b6487e9a98e7ed267529494b42780d6df762e75668441b",
+  "derivative": true,
+  "redactions": "Project/home paths replaced; configured secrets and prefixes suppressed.",
+  "private_original": ".local/phase2/commands/wal-inspection-e29d5270-9872-4075-bd7c-0e5178eb8325/output.txt"
+}

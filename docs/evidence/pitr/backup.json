@@ -1,0 +1,61 @@
+{
+  "run_id": "20261205T152707Z-backup-6afda1",
+  "command": "backup",
+  "status": "passed",
+  "started_utc": "2026-12-05T15:27:07.961538Z",
+  "finished_utc": "2026-12-05T15:27:12.933610Z",
+  "error": null,
+  "events": [
+    {
+      "event": "backup-started",
+      "utc": "2026-12-05T15:27:08.120030Z"
+    },
+    {
+      "event": "pgbackrest-full",
+      "utc": "2026-12-05T15:27:12.379328Z",
+      "exit_code": 0,
+      "seconds": 4.259
+    },
+    {
+      "event": "backup-finished",
+      "utc": "2026-12-05T15:27:12.379357Z"
+    },
+    {
+      "event": "pgbackrest-info",
+      "utc": "2026-12-05T15:27:12.494541Z",
+      "exit_code": 0,
+      "seconds": 0.115
+    },
+    {
+      "event": "pgbackrest-verify",
+      "utc": "2026-12-05T15:27:12.932913Z",
+      "exit_code": 0,
+      "seconds": 0.438
+    }
+  ],
+  "output": {
+    "label": "20261205-152708F",
+    "backup_seconds": 4.259,
+    "archive": {
+      "start": "000000010000000000000005",
+      "stop": "000000010000000000000005"
+    },
+    "lsn": {
+      "start": "0/5000028",
+      "stop": "0/5000158"
+    },
+    "size": 48434030,
+    "repository_size": 3765666,
+    "integrity_before_backup": {
+      "accounts": 10,
+      "total_cents": 1000000,
+      "initial_total_cents": 1000000,
+      "negative_accounts": 0,
+      "transfers": 5,
+      "unreconciled_accounts": 0,
+      "unbalanced_transfers": 0,
+      "ok": true
+    },
+    "reference_transfers": 5
+  }
+}

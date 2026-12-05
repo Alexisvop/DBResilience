@@ -1,0 +1,124 @@
+[
+  {
+    "argv": [
+      ".venv/bin/python",
+      "scripts/phase3_recovery_b.py"
+    ],
+    "check": "dry-run",
+    "duration_seconds": 0.9656537680002657,
+    "exit_code": 0,
+    "output_sha256": "365516b9fcf03609a5bd3731eae22b495de9ff840e55de344ace19bb4af1fc4a",
+    "utc_ns": 1793236268588822889
+  },
+  {
+    "argv": [
+      "systemctl",
+      "is-active",
+      "docker"
+    ],
+    "check": "engine-state",
+    "duration_seconds": 0.008366251999632368,
+    "exit_code": 0,
+    "output_sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+    "utc_ns": 1793236258864767317
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "scripts/phase3_recovery_b.py",
+      "--execute"
+    ],
+    "bootstrap_authorized": false,
+    "check": "execution-outcome",
+    "console_sha256": "e3fae827e0e79b9aad7063b06695e09f32c87c2f2d32bdf3810c6b1129f05cda",
+    "execution_evidence_run": "run-70b7ce579dd94224875f37df91c5e50d",
+    "exit_code": 0,
+    "http_status": 204,
+    "interactive_response_source": "Exact operator reply relayed without modification",
+    "receipt_permissions": "0600",
+    "result": "REMOVED_CONFIRMED",
+    "single_use_grant": "Accepted by official controller",
+    "source_and_pending_git_unchanged_through_execution": true
+  },
+  {
+    "argv": [
+      ".venv/bin/ruff",
+      "format",
+      "--check",
+      "src",
+      "scripts",
+      "tests",
+      "--no-cache"
+    ],
+    "check": "format",
+    "duration_seconds": 0.12101986399966336,
+    "exit_code": 0,
+    "output_sha256": "7586f3a0d458f21b4bd49fa3262806c13262c3000e0b29a6e9ec969c0419b2ab",
+    "utc_ns": 1793236607889002384
+  },
+  {
+    "argv": [
+      "git",
+      "--no-optional-locks",
+      "status",
+      "--short",
+      "--untracked-files=all"
+    ],
+    "check": "git-status",
+    "duration_seconds": 0.007774262000111776,
+    "exit_code": 0,
+    "output_sha256": "1afff84834976ffa9f4af3d62dd621be5b80db63abe0fc1c4ed907d448e7d32d",
+    "utc_ns": 1793236607771237575
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "<private-run>/preflight.py"
+    ],
+    "check": "preflight-check",
+    "duration_seconds": 1.5183455490000597,
+    "exit_code": 0,
+    "output_sha256": "40da695bb0f6924368f52d929fb8975eb7c612f9e04a44f82397442154a3d028",
+    "utc_ns": 1793236260442052633
+  },
+  {
+    "argv": [
+      ".venv/bin/ruff",
+      "check",
+      "src",
+      "scripts",
+      "tests",
+      "--no-cache"
+    ],
+    "check": "ruff",
+    "duration_seconds": 0.11420129799989809,
+    "exit_code": 0,
+    "output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "utc_ns": 1793236607896696325
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "<private-run>/static.py"
+    ],
+    "check": "static",
+    "duration_seconds": 0.7655642280001302,
+    "exit_code": 0,
+    "output_sha256": "3c19f6bb04ccd1a70d9d1f4ad99151f2357578923bd9bc446e9d80d7284469e6",
+    "utc_ns": 1793236581404541304
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "<private-run>/verify_after.py"
+    ],
+    "check": "verify-after",
+    "duration_seconds": 0.8655066169999373,
+    "exit_code": 0,
+    "output_sha256": "686ae0415b70b8c34446307ec8fc6c94673572dccda1fa2804eb4c3bdccaec5b",
+    "utc_ns": 1793236438313185069
+  }
+]

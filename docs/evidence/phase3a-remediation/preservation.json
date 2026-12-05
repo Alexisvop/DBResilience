@@ -1,0 +1,13 @@
+{
+  "containers_unchanged": true,
+  "volumes_unchanged": true,
+  "networks_unchanged": true,
+  "images_unchanged": true,
+  "all_containers_stopped": true,
+  "container_count": 3,
+  "volume_count": 4,
+  "network_count": 7,
+  "preexisting_untracked_unchanged": true,
+  "no_sql_access": true,
+  "capacity_final_output": "Filesystem        1B-blocks        Used   Available Use% Mounted on\n/dev/nvme0n1p5 116426747904 97011085312 13454245888  88% /\n/dev/nvme0n1p5 116426747904 97011085312 13454245888  88% /\n/dev/nvme0n1p5 116426747904 97011085312 13454245888  88% /\n"
+}

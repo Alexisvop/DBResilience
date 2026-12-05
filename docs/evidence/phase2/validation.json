@@ -1,0 +1,22 @@
+{
+  "scope": "Current unstaged public candidates; no database operations",
+  "files_scanned": 335,
+  "local_links_resolve": 172,
+  "run_artifact_hashes_verified": 100,
+  "command_raw_and_public_hash_pairs_verified": 24,
+  "phase1_derivative_hashes_verified": 40,
+  "known_secret_and_personal_path_findings": 0,
+  "private_paths_ignored": [
+    ".env",
+    ".local/phase2/.env",
+    ".local/phase2/identity.json",
+    ".local/fresh-phase1/.env",
+    ".venv/pyvenv.cfg",
+    "PROJECT_SPEC.md"
+  ],
+  "index_empty": true,
+  "head": "a390c8da9a31dd3f1871b637493d6f59d1545195",
+  "branch": "main",
+  "current_manifest": "Generated and independently checked after this record; this record does not self-attest its hash.",
+  "latest_executed_source_matches_current": true
+}

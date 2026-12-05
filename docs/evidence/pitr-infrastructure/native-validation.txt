@@ -1,0 +1,5 @@
+validate_container(primary): OK
+validate_volume(primary_data): OK
+validate_volume(repository): OK
+validate_volume(wal_archive): OK
+volume recovery_data: not created yet (created with the recovery profile)

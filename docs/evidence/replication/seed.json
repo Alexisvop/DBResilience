@@ -1,0 +1,28 @@
+{
+  "run_id": "20261205T155038Z-seed-3c74b6",
+  "command": "seed",
+  "status": "passed",
+  "started_utc": "2026-12-05T15:50:38.817371Z",
+  "finished_utc": "2026-12-05T15:50:39.096284Z",
+  "error": null,
+  "events": [
+    {
+      "event": "rng-seed",
+      "utc": "2026-12-05T15:50:38.942378Z"
+    }
+  ],
+  "output": {
+    "accounts_inserted": 10,
+    "transfers": 5,
+    "integrity": {
+      "accounts": 10,
+      "total_cents": 1000000,
+      "initial_total_cents": 1000000,
+      "negative_accounts": 0,
+      "transfers": 5,
+      "unreconciled_accounts": 0,
+      "unbalanced_transfers": 0,
+      "ok": true
+    }
+  }
+}

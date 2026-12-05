@@ -1,0 +1,30 @@
+# Sanitized historical derivative S04; not unmodified raw execution output. Original input: docs/evidence/corrections/healthcheck-application.txt. See the provenance catalog in docs/evidence/sanitized/. Personal paths are project-relative or <USER_HOME>; unrelated resources/ports use stable placeholders. Commands assume the project root; statuses, timestamps, counts, lab identities and money are preserved.
+
+COMMAND: ["docker", "compose", "--project-name", "dbresilience_lab", "--file", "./compose.yaml", "stop", "--timeout", "-1", "postgres"]
+ Container dbresilience_lab-postgres-1 Stopping 
+ Container dbresilience_lab-postgres-1 Stopped 
+COMMAND: ["docker", "compose", "--project-name", "dbresilience_lab", "--file", "./compose.yaml", "up", "--detach", "--no-deps", "--wait", "--wait-timeout", "90", "postgres"]
+ Container dbresilience_lab-postgres-1 Recreate 
+ Container dbresilience_lab-postgres-1 Recreated 
+ Container dbresilience_lab-postgres-1 Starting 
+ Container dbresilience_lab-postgres-1 Started 
+ Container dbresilience_lab-postgres-1 Waiting 
+ Container dbresilience_lab-postgres-1 Healthy 
+COMMAND: ["docker", "exec", "dd402dfe6fce5d8e43662d8a93dededf6ba5d9ac5bc7587a7ddf3bceede56b87", "pg_isready", "-h", "127.0.0.1", "-p", "5432", "-U", "dbresilience_admin", "-d", "dbresilience"]
+127.0.0.1:5432 - accepting connections
+{
+  "old_container": "ba722e2c18128432ebab6504963efd351757d95c070768cdc448422398566235",
+  "new_container": "dd402dfe6fce5d8e43662d8a93dededf6ba5d9ac5bc7587a7ddf3bceede56b87",
+  "health": "healthy",
+  "both_database_snapshots_and_cluster_unchanged": true,
+  "effective_healthcheck": {
+    "Interval": 2000000000,
+    "Retries": 30,
+    "StartPeriod": 10000000000,
+    "Test": [
+      "CMD-SHELL",
+      "pg_isready -h 127.0.0.1 -p 5432 -U dbresilience_admin -d dbresilience"
+    ],
+    "Timeout": 3000000000
+  }
+}

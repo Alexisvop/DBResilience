@@ -1,0 +1,26 @@
+Images space usage:
+
+REPOSITORY              TAG             IMAGE ID       CREATED         SIZE      SHARED SIZE   UNIQUE SIZE   CONTAINERS
+postgres                18.6-bookworm   bbf83594798e   6 days ago      630MB     0B            629.7MB       3
+gvenzl/oracle-free      slim            6d61d267a3b9   8 weeks ago     2.84GB    0B            2.838GB       0
+quay.io/centos/centos   stream9         2a6d1b737d86   8 months ago    248MB     0B            248.3MB       0
+hello-world             latest          ef54e839ef54   14 months ago   25.9kB    0B            25.9kB        0
+
+Containers space usage:
+
+CONTAINER ID   IMAGE                    COMMAND                  LOCAL VOLUMES   SIZE      CREATED      STATUS                    NAMES
+f4f0527322c9   postgres:18.6-bookworm   "docker-entrypoint.s…"   1               32.8kB    2 days ago   Exited (0) 19 hours ago   dbresilience_phase2_crash-postgres-1
+d28803f46f60   postgres:18.6-bookworm   "docker-entrypoint.s…"   1               32.8kB    2 days ago   Exited (0) 2 days ago     dbresilience_fresh_phase1_20261024-postgres-1
+dd402dfe6fce   postgres:18.6-bookworm   "docker-entrypoint.s…"   1               32.8kB    3 days ago   Exited (0) 2 days ago     dbresilience_lab-postgres-1
+
+Local Volumes space usage:
+
+VOLUME NAME                                 LINKS     SIZE
+dbresilience_phase2_crash_pgdata            1         73.82MB
+proyectoschamba_oracle_data                 0         3.174GB
+dbresilience_fresh_phase1_20261024_pgdata   1         74.1MB
+dbresilience_lab_pgdata                     1         74.11MB
+
+Build cache usage: 0B
+
+CACHE ID   CACHE TYPE   SIZE      CREATED   LAST USED   USAGE     SHARED

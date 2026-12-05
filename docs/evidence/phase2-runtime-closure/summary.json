@@ -1,0 +1,394 @@
+{
+  "actual_compose_renderer_validation": "passed",
+  "checks": {
+    "ipc_timeout": {
+      "empty_receive_timeout": true,
+      "measurement": {
+        "completed_monotonic": 12210.546202727,
+        "completion": "inside_allowed_bound",
+        "configured_deadline_monotonic": 12210.545721843,
+        "deadline_met": true,
+        "elapsed_seconds": 0.1004808840007172,
+        "maximum_duration_seconds": 0.11,
+        "nominal_budget_seconds": 0.1,
+        "nominal_deadline_expired": true,
+        "operation_outcome": "deadline_expired",
+        "stage": "ipc",
+        "started_monotonic": 12210.445721843,
+        "tolerance_seconds": 0.01
+      },
+      "round_trip": true
+    },
+    "owned_cleanup": {
+      "cleanup_budget_seconds": 5,
+      "exit_code": -9,
+      "measurement": {
+        "completed_monotonic": 12213.800489281,
+        "completion": "inside_allowed_bound",
+        "configured_deadline_monotonic": 12215.792170319,
+        "deadline_met": true,
+        "elapsed_seconds": 3.0083189619999757,
+        "maximum_duration_seconds": 5.05,
+        "nominal_budget_seconds": 5.0,
+        "nominal_deadline_expired": false,
+        "operation_outcome": "cleaned_and_reaped",
+        "stage": "cleanup",
+        "started_monotonic": 12210.792170319,
+        "tolerance_seconds": 0.05
+      },
+      "pid": 48469,
+      "released": true
+    },
+    "query_timeout": {
+      "backend": {
+        "backend_start": "2026-10-26 02:58:41.134591+00:00",
+        "database_oid": "16387",
+        "pid": 546
+      },
+      "backend_gone": true,
+      "cleanup_observations": [
+        {
+          "observed": {
+            "backend_start": "2026-10-26 02:58:41.134591+00:00",
+            "database_oid": "16387",
+            "pid": 546
+          },
+          "observer_identity": {
+            "backend_start": "2026-10-26 02:58:41.832278+00:00",
+            "cluster_identifier": "7700426461194825772",
+            "database": "dbresilience_test",
+            "database_name": "dbresilience_test",
+            "database_oid": "16387",
+            "phase": 2,
+            "pid": 550,
+            "project": "dbresilience_phase2_crash",
+            "role": "dbresilience_admin",
+            "server_port": 5432,
+            "token_matches": true,
+            "version": 180006
+          },
+          "original_backend_present": true
+        },
+        {
+          "observed": {
+            "backend_start": "2026-10-26 02:58:41.134591+00:00",
+            "database_oid": "16387",
+            "pid": 546
+          },
+          "observer_identity": {
+            "backend_start": "2026-10-26 02:58:42.090224+00:00",
+            "cluster_identifier": "7700426461194825772",
+            "database": "dbresilience_test",
+            "database_name": "dbresilience_test",
+            "database_oid": "16387",
+            "phase": 2,
+            "pid": 552,
+            "project": "dbresilience_phase2_crash",
+            "role": "dbresilience_admin",
+            "server_port": 5432,
+            "token_matches": true,
+            "version": 180006
+          },
+          "original_backend_present": true
+        },
+        {
+          "observed": {
+            "backend_start": "2026-10-26 02:58:41.134591+00:00",
+            "database_oid": "16387",
+            "pid": 546
+          },
+          "observer_identity": {
+            "backend_start": "2026-10-26 02:58:42.357734+00:00",
+            "cluster_identifier": "7700426461194825772",
+            "database": "dbresilience_test",
+            "database_name": "dbresilience_test",
+            "database_oid": "16387",
+            "phase": 2,
+            "pid": 554,
+            "project": "dbresilience_phase2_crash",
+            "role": "dbresilience_admin",
+            "server_port": 5432,
+            "token_matches": true,
+            "version": 180006
+          },
+          "original_backend_present": true
+        },
+        {
+          "observed": {
+            "backend_start": "2026-10-26 02:58:41.134591+00:00",
+            "database_oid": "16387",
+            "pid": 546
+          },
+          "observer_identity": {
+            "backend_start": "2026-10-26 02:58:42.636132+00:00",
+            "cluster_identifier": "7700426461194825772",
+            "database": "dbresilience_test",
+            "database_name": "dbresilience_test",
+            "database_oid": "16387",
+            "phase": 2,
+            "pid": 563,
+            "project": "dbresilience_phase2_crash",
+            "role": "dbresilience_admin",
+            "server_port": 5432,
+            "token_matches": true,
+            "version": 180006
+          },
+          "original_backend_present": true
+        },
+        {
+          "observed": {
+            "backend_start": "2026-10-26 02:58:41.134591+00:00",
+            "database_oid": "16387",
+            "pid": 546
+          },
+          "observer_identity": {
+            "backend_start": "2026-10-26 02:58:42.895390+00:00",
+            "cluster_identifier": "7700426461194825772",
+            "database": "dbresilience_test",
+            "database_name": "dbresilience_test",
+            "database_oid": "16387",
+            "phase": 2,
+            "pid": 566,
+            "project": "dbresilience_phase2_crash",
+            "role": "dbresilience_admin",
+            "server_port": 5432,
+            "token_matches": true,
+            "version": 180006
+          },
+          "original_backend_present": true
+        },
+        {
+          "observed": {
+            "backend_start": "2026-10-26 02:58:41.134591+00:00",
+            "database_oid": "16387",
+            "pid": 546
+          },
+          "observer_identity": {
+            "backend_start": "2026-10-26 02:58:43.153516+00:00",
+            "cluster_identifier": "7700426461194825772",
+            "database": "dbresilience_test",
+            "database_name": "dbresilience_test",
+            "database_oid": "16387",
+            "phase": 2,
+            "pid": 568,
+            "project": "dbresilience_phase2_crash",
+            "role": "dbresilience_admin",
+            "server_port": 5432,
+            "token_matches": true,
+            "version": 180006
+          },
+          "original_backend_present": true
+        },
+        {
+          "observed": null,
+          "observer_identity": {
+            "backend_start": "2026-10-26 02:58:43.408619+00:00",
+            "cluster_identifier": "7700426461194825772",
+            "database": "dbresilience_test",
+            "database_name": "dbresilience_test",
+            "database_oid": "16387",
+            "phase": 2,
+            "pid": 570,
+            "project": "dbresilience_phase2_crash",
+            "role": "dbresilience_admin",
+            "server_port": 5432,
+            "token_matches": true,
+            "version": 180006
+          },
+          "original_backend_present": false
+        }
+      ],
+      "closed": true,
+      "exception": {
+        "sqlstate": null,
+        "type": "_WaitTimeout"
+      },
+      "identity": {
+        "backend_start": "2026-10-26 02:58:41.134591+00:00",
+        "cluster_identifier": "7700426461194825772",
+        "database": "dbresilience_test",
+        "database_name": "dbresilience_test",
+        "database_oid": "16387",
+        "phase": 2,
+        "pid": 546,
+        "project": "dbresilience_phase2_crash",
+        "role": "dbresilience_app",
+        "server_port": 5432,
+        "token_matches": true,
+        "version": 180006
+      },
+      "measurement": {
+        "completed_monotonic": 12208.6373279,
+        "completion": "inside_allowed_bound",
+        "configured_deadline_monotonic": 12208.636842809,
+        "deadline_met": true,
+        "elapsed_seconds": 0.2504850909990637,
+        "maximum_duration_seconds": 0.275,
+        "nominal_budget_seconds": 0.25,
+        "nominal_deadline_expired": true,
+        "operation_outcome": "exception",
+        "stage": "query",
+        "started_monotonic": 12208.386842809,
+        "tolerance_seconds": 0.025
+      },
+      "timeout_origin": "psycopg_3.3.6_wait_timeout"
+    }
+  },
+  "derivative": true,
+  "evidence": {
+    "helper_signal_evidence": "Helper exit -9 and reviewed owned cleanup path; no independent syscall signal trace",
+    "manifest_artifacts_verified": 5,
+    "result_published_last": true
+  },
+  "generated_at_utc": "2026-10-26T03:10:59.919775+00:00",
+  "git_commit": "52e7cf985fda7a1da9737cce721743adbd25d98b",
+  "harness_sha256": "f91f51c0e0afd44e5d2bb863adec68159316a0b6423472318a1ae5086ac68ee4",
+  "historical_crash_cycles": {
+    "count": 4,
+    "executed_in_this_session": false,
+    "latest_corrected_crash_path_reexecuted": false
+  },
+  "integrity": {
+    "dbresilience": {
+      "integrity": {
+        "accounts": 10,
+        "ledger_entries": 120,
+        "ok": true,
+        "total_cents": 1000000,
+        "transfers": 60
+      },
+      "sha256": "20d62b03cb62f5d3b2895e777e00e70523d614d8e64137612c340489515ec097",
+      "snapshot_byte_identical": true
+    },
+    "dbresilience_test": {
+      "integrity": {
+        "accounts": 10,
+        "ledger_entries": 2,
+        "ok": true,
+        "total_cents": 1000000,
+        "transfers": 1
+      },
+      "sha256": "1c18516ed6a65752ae39cc7b1defa32ed82ccb687d79493fac4c41d1976c3d0e",
+      "snapshot_byte_identical": true
+    }
+  },
+  "invocation": {
+    "argv": [
+      ".venv/bin/python",
+      "scripts/check_phase2_runtime.py",
+      "--env-file",
+      ".local/phase2/.env",
+      "--container-id",
+      "f4f0527322c97dc60c3c4c5f1c0f4ae17f2ee084eefd33a73f5c348b55b29851",
+      "--cluster-id",
+      "7700426461194825772",
+      "--execute"
+    ],
+    "completed_utc": "2026-10-26T02:58:47.455674+00:00",
+    "elapsed_seconds": 7.347196710999924,
+    "environment_overrides": {
+      "DBR_CRASH_TESTS": "0",
+      "DBR_INTEGRATION": "0",
+      "DBR_PHASE2_TESTS": "0",
+      "DBR_RESTART": "0",
+      "GIT_OPTIONAL_LOCKS": "0",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "exit_code": 0,
+    "started_utc": "2026-10-26T02:58:40.108056+00:00"
+  },
+  "limits": [
+    "One measured runtime sample; no hard real-time guarantee",
+    "Corrected fresh bootstrap and corrected server-crash/recovery path not executed",
+    "No physical power/storage failure or genuine PostgreSQL-to-driver lost ACK reproduced",
+    "Python 3.12/3.13 unverified",
+    "No hostile concurrent host administrator guarantee",
+    "Signal escalation inferred from reviewed code/handshake and helper exit -9; no syscall-level trace"
+  ],
+  "new_safe_tests": {
+    "bash_syntax_files": 4,
+    "failed": 0,
+    "passed": 385,
+    "pip_check_exit_code": 0,
+    "pytest_reported_seconds": 1.86,
+    "python_ast_files": 45,
+    "ruff_exit_code": 0,
+    "ruff_format_files": 45,
+    "skipped": 0
+  },
+  "preservation": {
+    "container_started_at_unchanged": true,
+    "event_audit_limit": "Finite daemon event retention; complemented by unchanged container/postmaster start times",
+    "forbidden_container_events_observed": [],
+    "orphaned_clients": [],
+    "postmaster_started_at_unchanged": true,
+    "protected_phase1_metadata_unchanged": true,
+    "protected_phase1_sql": "NOT RUN: containers remained stopped"
+  },
+  "previous_gate_b": {
+    "executed_in_this_session": false,
+    "financial_passed": 41,
+    "financial_seconds": 6.04,
+    "scenario_runs": {
+      "CR-01": {
+        "matching_source_files": 21,
+        "run_id": "7ab8ec12-6418-4212-847c-12f403f39ea3",
+        "status": "passed"
+      },
+      "CR-03": {
+        "matching_source_files": 21,
+        "run_id": "f1ae78fd-8116-4cd6-83d9-30b461cc62eb",
+        "status": "passed"
+      },
+      "WAL-01": {
+        "matching_source_files": 21,
+        "run_id": "f9e0c288-0a51-4c34-bfde-42455c0f12b7",
+        "status": "passed"
+      }
+    }
+  },
+  "raw_private_run": ".local/phase2-runtime-validation/runtime-probes-76e4d80bdb6144608a8395231cd4697a",
+  "raw_private_validation": ".local/phase2-runtime-validation/post-reboot-20261026T025436Z-edd997c915e444f3aa49cf506464f973",
+  "run_id": "runtime-probes-76e4d80bdb6144608a8395231cd4697a",
+  "runtime": {
+    "compose": "5.6.1",
+    "docker_engine": "29.9.2",
+    "kernel": "7.2.11-arch1-1",
+    "postgresql": "18.6",
+    "psycopg": "3.3.6",
+    "psycopg-binary": "3.3.6",
+    "pytest": "9.1.1",
+    "python": "3.14.8",
+    "ruff": "0.17.2"
+  },
+  "runtime_source_sha256": {
+    "database.py": "cfdda36f513cb9dbcd9fe9fb3aad4b7d6dd7f232af05d5d85f5cba8e5fe84c9d",
+    "execution.py": "577fa1f590981315fc49787e5e59ea674da0a0ccf730378e7a4028270879b1e0",
+    "owned_clients.py": "1337008010f19108a12aa6ed8e224c434868cadd776bdf94d800c19145b1be12"
+  },
+  "schema_version": 1,
+  "source_result_sha256": "aa4e1d2fc9f5556d5b26dcd3d96320834a7797ac93959677bd820228ac65aa9e",
+  "startup": {
+    "command": [
+      "docker",
+      "start",
+      "f4f0527322c97dc60c3c4c5f1c0f4ae17f2ee084eefd33a73f5c348b55b29851"
+    ],
+    "container_initial_start_utc": "2026-10-26T02:56:27.232492473Z",
+    "container_initial_state": "exited (0)",
+    "docker_initial_state": "active; no service action performed",
+    "not_a_crash_experiment": true,
+    "postmaster_initial_start_utc": "2026-10-26 02:56:27.860655+00:00",
+    "separate_explicit_start_approval": true
+  },
+  "status": "passed",
+  "target": {
+    "cluster_identifier": "7700426461194825772",
+    "container_id": "f4f0527322c97dc60c3c4c5f1c0f4ae17f2ee084eefd33a73f5c348b55b29851",
+    "image": "postgres:18.6-bookworm@sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc",
+    "port": 55434,
+    "project": "dbresilience_phase2_crash",
+    "volume": "dbresilience_phase2_crash_pgdata"
+  },
+  "transformation": "Whitelisted engineering observations; no private configuration, environment arrays or enrollment receipt copied"
+}

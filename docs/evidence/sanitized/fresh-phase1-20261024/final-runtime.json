@@ -1,0 +1,165 @@
+{
+  "application_connection": {
+    "database": "dbresilience",
+    "hostaddr": "127.0.0.1",
+    "port": 55433,
+    "role": "dbresilience_app"
+  },
+  "cluster": 7700126836146188331,
+  "container": "d28803f46f60322bdc82c0f1ec6c3d8de54b2b1e528460390787f05d745cae1c",
+  "cross_endpoint_refusal": {
+    "admin": true,
+    "application": true
+  },
+  "data_directory": "/var/lib/postgresql/18/docker",
+  "durability": [
+    {
+      "name": "fsync",
+      "setting": "on"
+    },
+    {
+      "name": "full_page_writes",
+      "setting": "on"
+    },
+    {
+      "name": "synchronous_commit",
+      "setting": "on"
+    }
+  ],
+  "fresh_application_unchanged_by_integration": true,
+  "git_entries": [],
+  "health": "healthy",
+  "healthcheck": {
+    "Interval": 2000000000,
+    "Retries": 30,
+    "StartPeriod": 10000000000,
+    "Test": [
+      "CMD-SHELL",
+      "pg_isready -h 127.0.0.1 -p 5432 -U dbresilience_admin -d dbresilience"
+    ],
+    "Timeout": 3000000000
+  },
+  "integrity": {
+    "dbresilience": {
+      "accounts": 10,
+      "initial_total_cents": 1000000,
+      "negative_accounts": 0,
+      "ok": true,
+      "total_cents": 1000000,
+      "transfers": 1,
+      "unbalanced_transfers": 0,
+      "unreconciled_accounts": 0
+    },
+    "dbresilience_test": {
+      "accounts": 10,
+      "initial_total_cents": 1000000,
+      "negative_accounts": 0,
+      "ok": true,
+      "total_cents": 1000000,
+      "transfers": 1,
+      "unbalanced_transfers": 0,
+      "unreconciled_accounts": 0
+    }
+  },
+  "marker": {
+    "database_name": "dbresilience",
+    "phase": 1,
+    "project": "dbresilience_fresh_phase1_20261024"
+  },
+  "original": {
+    "container": "dd402dfe6fce5d8e43662d8a93dededf6ba5d9ac5bc7587a7ddf3bceede56b87",
+    "databases": {
+      "dbresilience": {
+        "cluster": 7700042295218901035,
+        "counts": {
+          "accounts": 10,
+          "ledger_entries": 2,
+          "transfers": 1
+        },
+        "sha256": "81d729ddec247caf0ccb7437a2b73c7738042eee5ebdcb3b8d7ffdf5a2a1007e",
+        "total_cents": 1000000
+      },
+      "dbresilience_test": {
+        "cluster": 7700042295218901035,
+        "counts": {
+          "accounts": 10,
+          "ledger_entries": 2,
+          "transfers": 1
+        },
+        "sha256": "b7d3cbb7bad12c60ebc814a6a00356628dc4ed3d9c4f7e7de2f256d47fe8accf",
+        "total_cents": 1000000
+      }
+    },
+    "mounts": [
+      {
+        "Destination": "/docker-entrypoint-initdb.d/001-bootstrap.sh",
+        "Mode": "ro",
+        "Propagation": "rprivate",
+        "RW": false,
+        "Source": "./infra/postgres/001-bootstrap.sh",
+        "Type": "bind"
+      },
+      {
+        "Destination": "/opt/dbresilience/sql",
+        "Mode": "ro",
+        "Propagation": "rprivate",
+        "RW": false,
+        "Source": "./sql",
+        "Type": "bind"
+      },
+      {
+        "Destination": "/var/lib/postgresql",
+        "Driver": "local",
+        "Mode": "rw",
+        "Name": "dbresilience_lab_pgdata",
+        "Propagation": "",
+        "RW": true,
+        "Source": "/var/lib/docker/volumes/dbresilience_lab_pgdata/_data",
+        "Type": "volume"
+      }
+    ],
+    "ports": {
+      "5432/tcp": [
+        {
+          "HostIp": "127.0.0.1",
+          "HostPort": "55432"
+        }
+      ]
+    },
+    "restart_count": 0,
+    "started_at": "2026-10-24T02:43:05.729798625Z"
+  },
+  "original_unchanged": true,
+  "port": 55433,
+  "ports": {
+    "5432/tcp": [
+      {
+        "HostIp": "127.0.0.1",
+        "HostPort": "55433"
+      }
+    ]
+  },
+  "private_modes": {
+    ".env": "0o600",
+    "./.local/fresh-phase1/.env": "0o600"
+  },
+  "project": "dbresilience_fresh_phase1_20261024",
+  "snapshot_sha256": "7d0c1d881deba311956cc41f6d6490af66c198cae0c22b4e7218af647859c18e",
+  "spec_sha256": "11b024e9b824ec168018505ac9b342bcda2475814c5e978034e8bf3bceaeb615",
+  "versions": {
+    "compose": "Docker Compose version 5.6.1",
+    "docker": "Docker version 29.9.2, build a82e528901",
+    "git": "git version 2.56.0",
+    "kernel": "Linux 7.2.11-arch1-1 x86_64 GNU/Linux",
+    "python": "Python 3.14.8"
+  },
+  "volume": "dbresilience_fresh_phase1_20261024_pgdata",
+  "volume_labels": {
+    "com.docker.compose.config-hash": "cd7a1b3e60008d7f8d0c29e0548a77f20fe4dad00ba3dbfb1468071e392f9410",
+    "com.docker.compose.project": "dbresilience_fresh_phase1_20261024",
+    "com.docker.compose.version": "5.6.1",
+    "com.docker.compose.volume": "pgdata",
+    "org.dbresilience.scope": "phase1"
+  },
+  "wrong_project_marker_refused": true
+}

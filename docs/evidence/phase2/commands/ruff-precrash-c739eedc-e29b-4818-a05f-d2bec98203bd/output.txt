@@ -1,0 +1,23 @@
+E501 Line too long (102 > 100)
+  --> scripts/verify_phase2_preservation.py:43:101
+   |
+41 |         "sql_snapshot_comparison": "NOT RUN: protected labs were already stopped at preflight",
+42 |     }
+43 | # Phase 1 raw/derived captures, original SQL, Compose and transfer implementation stay byte-identical.
+   |                                                                                                     ^^
+44 | paths = subprocess.check_output(
+45 |     ["git", "ls-tree", "-r", "--name-only", "HEAD"], cwd=ROOT, text=True
+   |
+
+E501 Line too long (101 > 100)
+  --> scripts/verify_phase2_preservation.py:62:101
+   |
+60 |     }
+61 | ]
+62 | # The provenance README may gain a historical-manifest note; capture bytes themselves stay unchanged.
+   |                                                                                                     ^
+63 | protected_paths.remove("docs/evidence/sanitized/README.md")
+64 | for path in protected_paths:
+   |
+
+Found 2 errors.

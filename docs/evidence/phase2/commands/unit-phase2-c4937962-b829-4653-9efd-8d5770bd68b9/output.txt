@@ -1,0 +1,6 @@
+........................................................................ [ 47%]
+........................................................................ [ 95%]
+...ssss                                                                  [100%]
+=========================== short test summary info ============================
+SKIPPED [4] tests/crash/test_crash_scenarios.py:20: SIGKILL requires explicit authorization and DBR_CRASH_TESTS=1
+147 passed, 4 skipped in 0.81s

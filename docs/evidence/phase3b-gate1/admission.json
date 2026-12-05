@@ -1,0 +1,156 @@
+{
+  "decision": "PASS",
+  "observed_at_utc": "2026-10-27T03:44:45.294986+00:00",
+  "gates": {
+    "A": "PASS",
+    "B": "PASS",
+    "C": "PASS",
+    "D": "PASS",
+    "E": "PASS",
+    "F": "PASS",
+    "G": "PASS",
+    "H": "PASS",
+    "I": "PASS",
+    "J": "PASS",
+    "K": "PASS",
+    "L": "PASS"
+  },
+  "available_bytes": 20118597632,
+  "filesystem_free_bytes": 26080014336,
+  "protected_future_lab_budget_bytes": 16106127360,
+  "incremental_build_peak_budget_bytes": 3221225472,
+  "estimated_available_after_peak_bytes": 16897372160,
+  "estimate_is_reservation": false,
+  "peak_budget_basis": {
+    "base_content_reused": true,
+    "base_export_bytes": 163518464,
+    "pgbackrest_download_bytes": 500544,
+    "pgbackrest_installed_bytes": 1304576,
+    "expected_additional_dependency": "libssh2-1, Debian Bookworm signed APT source",
+    "apt_index_workspace_allowance_bytes": 536870912,
+    "package_unpack_and_dependency_allowance_bytes": 268435456,
+    "base_snapshot_reuse_or_duplicate_allowance_bytes": 805306368,
+    "snapshot_export_and_build_metadata_allowance_bytes": 805306368,
+    "safety_allowance_bytes": 805306368,
+    "final_increment_expected_below_bytes": 268435456,
+    "limits": "Conservative estimate, not filesystem quota; monitor available bytes every second. No hard reservation against unrelated host writers."
+  },
+  "dependencies": [
+    {
+      "requirement": "postgresql-common",
+      "installed_version": "293.pgdg12+1"
+    },
+    {
+      "requirement": "libbz2-1.0",
+      "installed_version": "1.0.8-5+b1"
+    },
+    {
+      "requirement": "libc6 (>= 2.34)",
+      "installed_version": "2.36-9+deb12u14"
+    },
+    {
+      "requirement": "libgcc-s1 (>= 4.2)",
+      "installed_version": "12.2.0-14+deb12u1"
+    },
+    {
+      "requirement": "liblz4-1 (>= 0.0~r127)",
+      "installed_version": "1.9.4-1"
+    },
+    {
+      "requirement": "libpq5",
+      "installed_version": "18.6-1.pgdg12+2"
+    },
+    {
+      "requirement": "libssh2-1 (>= 1.5.0)",
+      "installed_version": null
+    },
+    {
+      "requirement": "libssl3 (>= 3.0.0)",
+      "installed_version": "3.0.22-1~deb12u1"
+    },
+    {
+      "requirement": "libsystemd0",
+      "installed_version": "252.39-1~deb12u2"
+    },
+    {
+      "requirement": "libxml2 (>= 2.7.4)",
+      "installed_version": "2.9.14+dfsg-1.3~deb12u6"
+    },
+    {
+      "requirement": "libzstd1 (>= 1.5.2)",
+      "installed_version": "1.5.4+dfsg2-5"
+    },
+    {
+      "requirement": "zlib1g (>= 1:1.1.4)",
+      "installed_version": "1:1.2.13.dfsg-1"
+    }
+  ],
+  "context": [
+    {
+      "path": "infra/pgbackrest/Dockerfile",
+      "bytes": 963,
+      "mode": "0o644",
+      "sha256": "285175fe799bb70e877d0ffd37227dfdb43cd41f17f3becc1c00db70908cb7a5"
+    },
+    {
+      "path": "infra/pgbackrest/pgbackrest.conf",
+      "bytes": 465,
+      "mode": "0o644",
+      "sha256": "c09ead622da34904454cbd04a20ae696900a576fc0b3ba16a26e5311f715c8a3"
+    },
+    {
+      "path": "infra/pgbackrest/recovery.conf",
+      "bytes": 310,
+      "mode": "0o644",
+      "sha256": "7bded4f3587ed5ead3eec206789dffbc9aaece2d07ce678a140c75d555ccc57c"
+    },
+    {
+      "path": "infra/pgbackrest/postgresql.conf",
+      "bytes": 601,
+      "mode": "0o644",
+      "sha256": "5dfa4663f96f09c6b20c65e85763363be56a2cff9d1362c79bdba2a4d334db01"
+    },
+    {
+      "path": "infra/pgbackrest/pg_hba.conf",
+      "bytes": 236,
+      "mode": "0o644",
+      "sha256": "5b39ce539833fe39df42dca75ae074293fedcdb7055b686ca158ae045a8ad0b5"
+    },
+    {
+      "path": "infra/pgbackrest/pg_ident.conf",
+      "bytes": 36,
+      "mode": "0o644",
+      "sha256": "3e92536b2ffcd63f77ac1347add526637f6a1f8dacdf16ef0abe60ac01bca15b"
+    },
+    {
+      "path": "infra/pgbackrest/stage3a-lock.sh",
+      "bytes": 187,
+      "mode": "0o644",
+      "sha256": "0ce7b8fa7c78ea057063961d4c82a98a520dfa7093afe03ba48b90d08bf60808"
+    }
+  ],
+  "context_bytes": 10240,
+  "context_sha256": "f34182421e7a75240f9a0ba9e42072efbed188667fa05fac221070b804782c96",
+  "argv": [
+    "docker",
+    "--config",
+    "<PROJECT_ROOT>/.local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/docker-config",
+    "--host=unix:///var/run/docker.sock",
+    "build",
+    "--platform=linux/amd64",
+    "--pull=false",
+    "--progress=plain",
+    "--file",
+    "infra/pgbackrest/Dockerfile",
+    "--tag",
+    "dbresilience-phase3:pg18.6-pgbackrest2.60.0-3a",
+    "--iidfile",
+    "<PROJECT_ROOT>/.local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/built-image.id",
+    "-"
+  ],
+  "timeout_seconds": 600,
+  "monitor_stop_available_bytes": 16897372160,
+  "cleanup_seconds": 5,
+  "cleanup_signal": "SIGTERM to owned Docker CLI only; no SIGKILL",
+  "runtime_authorized": false
+}

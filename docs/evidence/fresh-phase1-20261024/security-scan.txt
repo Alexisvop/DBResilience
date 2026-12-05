@@ -1,0 +1,2 @@
+Scanned 143 deliverable files: no current local secret or 16-character prefix found.
+This is an exact local-secret check, not a comprehensive secret-detection product.

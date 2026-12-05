@@ -1,0 +1,33 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.8, pytest-9.1.1, pluggy-1.7.0 -- <PROJECT_ROOT>/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: <PROJECT_ROOT>
+configfile: pyproject.toml
+collecting ... collected 4 items
+
+tests/crash/test_crash_scenarios.py::test_authorized_recovery[1-CR-02] {
+  "evidence": "docs/evidence/phase2/runs/CR-02-feaf8a44-48c9-4526-985f-06e727db9993",
+  "scenario": "CR-02",
+  "status": "passed"
+}
+PASSED
+tests/crash/test_crash_scenarios.py::test_authorized_recovery[1-CR-LOAD] {
+  "evidence": "docs/evidence/phase2/runs/CR-LOAD-1b98194c-10f1-4020-8428-6451c4ce017d",
+  "scenario": "CR-LOAD",
+  "status": "passed"
+}
+PASSED
+tests/crash/test_crash_scenarios.py::test_authorized_recovery[2-CR-02] {
+  "evidence": "docs/evidence/phase2/runs/CR-02-97889913-3213-46a6-8f9e-c5810963f545",
+  "scenario": "CR-02",
+  "status": "passed"
+}
+PASSED
+tests/crash/test_crash_scenarios.py::test_authorized_recovery[2-CR-LOAD] {
+  "evidence": "docs/evidence/phase2/runs/CR-LOAD-16f34d46-3bc9-44d3-a4f9-91de8ff6960e",
+  "scenario": "CR-LOAD",
+  "status": "passed"
+}
+PASSED
+
+============================== 4 passed in 31.69s ==============================

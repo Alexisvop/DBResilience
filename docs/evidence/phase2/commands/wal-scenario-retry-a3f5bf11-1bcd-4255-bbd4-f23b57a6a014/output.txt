@@ -1,0 +1,5 @@
+{
+  "evidence": "docs/evidence/phase2/runs/WAL-01-b92d6194-9dd1-4be1-912f-cdb7bf885668",
+  "scenario": "WAL-01",
+  "status": "passed"
+}

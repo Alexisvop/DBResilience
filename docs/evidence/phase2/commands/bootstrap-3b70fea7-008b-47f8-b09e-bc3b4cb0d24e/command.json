@@ -1,0 +1,14 @@
+{
+  "argv": [
+    ".venv/bin/python",
+    "scripts/bootstrap_phase2.py"
+  ],
+  "started_at_utc": "2026-10-25T02:27:27.711341+00:00",
+  "finished_at_utc": "2026-10-25T02:27:35.038476+00:00",
+  "exit_code": 0,
+  "raw_sha256": "ebb3eccd3e6b1c1c004c7ad23f80e6402d5b7ca22b3f2c3ffc1fcf9fc1e69665",
+  "public_sha256": "ebb3eccd3e6b1c1c004c7ad23f80e6402d5b7ca22b3f2c3ffc1fcf9fc1e69665",
+  "derivative": true,
+  "redactions": "Project/home paths replaced; configured secrets and prefixes suppressed.",
+  "private_original": ".local/phase2/commands/bootstrap-3b70fea7-008b-47f8-b09e-bc3b4cb0d24e/output.txt"
+}

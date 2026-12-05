@@ -1,0 +1,7 @@
+# Sanitized historical derivative S18; not unmodified raw execution output. Original input: docs/evidence/fresh-phase1-20261024/bootstrap/networks-before.txt. See the provenance catalog in docs/evidence/sanitized/. Personal paths are project-relative or <USER_HOME>; unrelated resources/ports use stable placeholders. Commands assume the project root; statuses, timestamps, counts, lab identities and money are preserved.
+
+UNRELATED_NETWORK_01
+bridge
+dbresilience_lab_lab
+host
+none

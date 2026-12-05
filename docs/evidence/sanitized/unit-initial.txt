@@ -1,0 +1,53 @@
+# Sanitized historical derivative S37; not unmodified raw execution output. Original input: docs/evidence/unit-initial.txt. See the provenance catalog in docs/evidence/sanitized/. Personal paths are project-relative or <USER_HOME>; unrelated resources/ports use stable placeholders. Commands assume the project root; statuses, timestamps, counts, lab identities and money are preserved.
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.8, pytest-9.1.1, pluggy-1.7.0 -- ./.venv/bin/python
+cachedir: .pytest_cache
+rootdir: .
+configfile: pyproject.toml
+collecting ... collected 42 items
+
+tests/unit/test_config_safety.py::test_config_keeps_secrets_out_of_repr PASSED [  2%]
+tests/unit/test_config_safety.py::test_unsafe_ports_are_rejected[0] PASSED [  4%]
+tests/unit/test_config_safety.py::test_unsafe_ports_are_rejected[543] PASSED [  7%]
+tests/unit/test_config_safety.py::test_unsafe_ports_are_rejected[65536] PASSED [  9%]
+tests/unit/test_config_safety.py::test_unsafe_ports_are_rejected[invalid] PASSED [ 11%]
+tests/unit/test_config_safety.py::test_public_config_permissions_are_rejected PASSED [ 14%]
+tests/unit/test_config_safety.py::test_symlink_config_is_rejected PASSED [ 16%]
+tests/unit/test_config_safety.py::test_marker_mismatch_fails_closed PASSED [ 19%]
+tests/unit/test_config_safety.py::test_missing_container_fails_closed PASSED [ 21%]
+tests/unit/test_config_safety.py::test_source_has_only_phase1_infrastructure PASSED [ 23%]
+tests/unit/test_errors.py::test_lost_commit_ack_is_unknown_and_never_reported_as_rollback[error0] PASSED [ 26%]
+tests/unit/test_errors.py::test_lost_commit_ack_is_unknown_and_never_reported_as_rollback[error1] PASSED [ 28%]
+tests/unit/test_errors.py::test_exception_before_commit_rolls_back PASSED [ 30%]
+tests/unit/test_errors.py::test_server_commit_rejection_is_not_unknown PASSED [ 33%]
+tests/unit/test_errors.py::test_success_waits_for_commit PASSED          [ 35%]
+tests/unit/test_errors.py::test_cli_exit_codes_and_redaction[error0-2-rejected] PASSED [ 38%]
+tests/unit/test_errors.py::test_cli_exit_codes_and_redaction[error1-3-unknown] PASSED [ 40%]
+tests/unit/test_errors.py::test_cli_exit_codes_and_redaction[error2-4-rolled_back] PASSED [ 42%]
+tests/unit/test_errors.py::test_cli_exit_codes_and_redaction[error3-5-database_error] PASSED [ 45%]
+tests/unit/test_validation.py::test_reject_invalid_inputs[0-2-10] PASSED [ 47%]
+tests/unit/test_validation.py::test_reject_invalid_inputs[-1-2-10] PASSED [ 50%]
+tests/unit/test_validation.py::test_reject_invalid_inputs[True-2-10] PASSED [ 52%]
+tests/unit/test_validation.py::test_reject_invalid_inputs[1.0-2-10] PASSED [ 54%]
+tests/unit/test_validation.py::test_reject_invalid_inputs[9223372036854775808-2-10] PASSED [ 57%]
+tests/unit/test_validation.py::test_reject_invalid_inputs[1-0-10] PASSED [ 59%]
+tests/unit/test_validation.py::test_reject_invalid_inputs[1--2-10] PASSED [ 61%]
+tests/unit/test_validation.py::test_reject_invalid_inputs[1-False-10] PASSED [ 64%]
+tests/unit/test_validation.py::test_reject_invalid_inputs[1-1-10] PASSED [ 66%]
+tests/unit/test_validation.py::test_reject_invalid_inputs[1-2-0] PASSED  [ 69%]
+tests/unit/test_validation.py::test_reject_invalid_inputs[1-2--1] PASSED [ 71%]
+tests/unit/test_validation.py::test_reject_invalid_inputs[1-2-True] PASSED [ 73%]
+tests/unit/test_validation.py::test_reject_invalid_inputs[1-2-1.5] PASSED [ 76%]
+tests/unit/test_validation.py::test_reject_invalid_inputs[1-2-10] PASSED [ 78%]
+tests/unit/test_validation.py::test_reject_invalid_inputs[1-2-9223372036854775808] PASSED [ 80%]
+tests/unit/test_validation.py::test_reject_invalid_uuid[] PASSED         [ 83%]
+tests/unit/test_validation.py::test_reject_invalid_uuid[not-a-uuid] PASSED [ 85%]
+tests/unit/test_validation.py::test_reject_invalid_uuid[None] PASSED     [ 88%]
+tests/unit/test_validation.py::test_reject_invalid_uuid[42] PASSED       [ 90%]
+tests/unit/test_validation.py::test_reject_invalid_uuid[invalid] PASSED  [ 92%]
+tests/unit/test_validation.py::test_exact_bigint_boundary[1] PASSED      [ 95%]
+tests/unit/test_validation.py::test_exact_bigint_boundary[9223372036854775807] PASSED [ 97%]
+tests/unit/test_validation.py::test_uuid_object_is_supported PASSED      [100%]
+
+============================== 42 passed in 0.14s ==============================

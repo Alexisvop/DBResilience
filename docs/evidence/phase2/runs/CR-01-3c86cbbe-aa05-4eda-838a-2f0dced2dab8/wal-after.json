@@ -1,0 +1,194 @@
+{
+  "limitations": [
+    "Cluster-wide counters may lag; no statistics reset or forced checkpoint.",
+    "LSN samples are successive observations, not an atomic WAL snapshot.",
+    "Background writes prevent exact per-transfer WAL attribution."
+  ],
+  "observed_at_utc": "2026-10-25T02:31:27.740658+00:00",
+  "pg_control_checkpoint": {
+    "checkpoint_lsn": "0/2188F40",
+    "checkpoint_time": "2026-10-25 02:29:54+00:00",
+    "full_page_writes": true,
+    "newest_commit_ts_xid": "0",
+    "next_multi_offset": "0",
+    "next_multixact_id": "1",
+    "next_oid": 17051,
+    "next_xid": "0:946",
+    "oldest_active_xid": "0",
+    "oldest_commit_ts_xid": "0",
+    "oldest_multi_dbid": 1,
+    "oldest_multi_xid": "1",
+    "oldest_xid": "745",
+    "oldest_xid_dbid": 1,
+    "prev_timeline_id": 1,
+    "redo_lsn": "0/2188F40",
+    "redo_wal_file": "000000010000000000000002",
+    "timeline_id": 1
+  },
+  "pg_control_recovery": {
+    "backup_end_lsn": "0/0",
+    "backup_start_lsn": "0/0",
+    "end_of_backup_record_required": false,
+    "min_recovery_end_lsn": "0/0",
+    "min_recovery_end_timeline": 0
+  },
+  "pg_stat_checkpointer": {
+    "buffers_written": 2092,
+    "num_done": 0,
+    "num_requested": 2,
+    "num_timed": 0,
+    "restartpoints_done": 0,
+    "restartpoints_req": 0,
+    "restartpoints_timed": 0,
+    "slru_written": 6,
+    "stats_reset": "2026-10-25 02:27:29.391827+00:00",
+    "sync_time": 81.0,
+    "write_time": 38.0
+  },
+  "pg_stat_wal": {
+    "stats_reset": "2026-10-25 02:27:29.391827+00:00",
+    "wal_buffers_full": 61,
+    "wal_bytes": "18569426",
+    "wal_fpi": 3088,
+    "wal_records": 36439
+  },
+  "positions": {
+    "flush_lsn": "0/21D3F18",
+    "insert_lsn": "0/21D3F18",
+    "write_lsn": "0/21D3F18"
+  },
+  "segment": {
+    "file_name": "000000010000000000000002",
+    "file_offset": 1916696
+  },
+  "server": {
+    "in_recovery": false,
+    "postgres_version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+    "started_at": "2026-10-25 02:29:55.263375+00:00",
+    "version_number": 180006
+  },
+  "settings": [
+    {
+      "name": "checkpoint_completion_target",
+      "pending_restart": false,
+      "setting": "0.9",
+      "source": "default",
+      "unit": null
+    },
+    {
+      "name": "checkpoint_flush_after",
+      "pending_restart": false,
+      "setting": "32",
+      "source": "default",
+      "unit": "8kB"
+    },
+    {
+      "name": "checkpoint_timeout",
+      "pending_restart": false,
+      "setting": "300",
+      "source": "default",
+      "unit": "s"
+    },
+    {
+      "name": "checkpoint_warning",
+      "pending_restart": false,
+      "setting": "30",
+      "source": "default",
+      "unit": "s"
+    },
+    {
+      "name": "data_checksums",
+      "pending_restart": false,
+      "setting": "on",
+      "source": "default",
+      "unit": null
+    },
+    {
+      "name": "fsync",
+      "pending_restart": false,
+      "setting": "on",
+      "source": "default",
+      "unit": null
+    },
+    {
+      "name": "full_page_writes",
+      "pending_restart": false,
+      "setting": "on",
+      "source": "default",
+      "unit": null
+    },
+    {
+      "name": "log_checkpoints",
+      "pending_restart": false,
+      "setting": "on",
+      "source": "default",
+      "unit": null
+    },
+    {
+      "name": "max_wal_size",
+      "pending_restart": false,
+      "setting": "1024",
+      "source": "configuration file",
+      "unit": "MB"
+    },
+    {
+      "name": "min_wal_size",
+      "pending_restart": false,
+      "setting": "80",
+      "source": "configuration file",
+      "unit": "MB"
+    },
+    {
+      "name": "synchronous_commit",
+      "pending_restart": false,
+      "setting": "on",
+      "source": "default",
+      "unit": null
+    },
+    {
+      "name": "wal_buffers",
+      "pending_restart": false,
+      "setting": "512",
+      "source": "default",
+      "unit": "8kB"
+    },
+    {
+      "name": "wal_compression",
+      "pending_restart": false,
+      "setting": "off",
+      "source": "default",
+      "unit": null
+    },
+    {
+      "name": "wal_level",
+      "pending_restart": false,
+      "setting": "replica",
+      "source": "default",
+      "unit": null
+    },
+    {
+      "name": "wal_segment_size",
+      "pending_restart": false,
+      "setting": "16777216",
+      "source": "default",
+      "unit": "B"
+    },
+    {
+      "name": "wal_sync_method",
+      "pending_restart": false,
+      "setting": "fdatasync",
+      "source": "default",
+      "unit": null
+    }
+  ],
+  "target": {
+    "cluster_identifier": "7700426461194825772",
+    "container_id": "f4f0527322c97dc60c3c4c5f1c0f4ae17f2ee084eefd33a73f5c348b55b29851",
+    "image": "postgres:18.6-bookworm@sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc",
+    "image_id": "sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc",
+    "port": 55434,
+    "project": "dbresilience_phase2_crash",
+    "volume": "dbresilience_phase2_crash_pgdata",
+    "volume_created_at": "2026-10-24T20:27:28-06:00"
+  }
+}

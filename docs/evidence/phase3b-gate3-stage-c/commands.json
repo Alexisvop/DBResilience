@@ -1,0 +1,139 @@
+[
+  {
+    "argv": [
+      ".venv/bin/python",
+      "scripts/phase3_bootstrap.py",
+      "--post-recovery-b",
+      "--execute"
+    ],
+    "check": "execution-outcome",
+    "create_http": 201,
+    "exit_code": 2,
+    "head": "ead09aeda49f031dd3aa6e58ff2a3fc91f68425b",
+    "historical_containers_unchanged": true,
+    "original_controls_and_credentials_preserved": true,
+    "preservation_error": "bootstrap_lab_network_changed",
+    "reservation_hmac_valid": true,
+    "result": "BLOCKED",
+    "shutdown_http": null,
+    "shutdown_outcome": "UNKNOWN; native client deadline",
+    "source_hash": "5df50479bd754d9190967ee60785f73cfe1dae5e085e35fd19a09ed39c416bd4",
+    "start_http": 204,
+    "volume_metadata_unchanged": true
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "<private-run>/final_reconciliation.py"
+    ],
+    "check": "final-readonly",
+    "duration_seconds": 0.9663287020011921,
+    "exit_code": 0,
+    "output_sha256": "820e25f9f88a32f95dc312069109b1732a4e60ee539df26ea7fbd18a3334f9e7",
+    "utc_ns": 1793242058034611800
+  },
+  {
+    "argv": [
+      ".venv/bin/ruff",
+      "format",
+      "--check",
+      "src",
+      "scripts",
+      "tests",
+      "--no-cache"
+    ],
+    "check": "format",
+    "duration_seconds": 0.06390977800037945,
+    "exit_code": 0,
+    "output_sha256": "363910bec9208f1bd80af852c16d0262b268cf6f523e2c5e0f1ccef8ecd55e9d",
+    "utc_ns": 1793242146716986930
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "scripts/phase3_bootstrap.py",
+      "--post-recovery-b"
+    ],
+    "check": "fresh-dry-run",
+    "duration_seconds": 1.0170313410017116,
+    "exit_code": 0,
+    "output_sha256": "dbfad26dfb96a0c70a5b521cff1dcd0f26492cb6f5d8dacd39f2ffe4dd5da48f",
+    "utc_ns": 1793241426759296737
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "<private-run>/stage_a.py"
+    ],
+    "check": "preflight",
+    "duration_seconds": 0.9159849999996368,
+    "exit_code": 0,
+    "output_sha256": "b55aa38ab9f5f156a5e823d7a593a40d9289f301b98837ee4b1e3f1fecd9f6ba",
+    "utc_ns": 1793241419579762651
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "<private-run>/reconcile_failure.py"
+    ],
+    "check": "reconcile-failure",
+    "duration_seconds": 0.5653058829993824,
+    "exit_code": 1,
+    "output_sha256": "04a36692125babda2f4fee206476a0e44435b23d8fb3dc7466c614ac53efc1b9",
+    "utc_ns": 1793241635366803588
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "<private-run>/reconcile_failure.py"
+    ],
+    "check": "reconcile-observations",
+    "duration_seconds": 0.9662923510004475,
+    "exit_code": 0,
+    "output_sha256": "64d7a47d14d84fc27f23669bed0c70f8ca553fca1b2e4344aedd9e2a8c758dfe",
+    "utc_ns": 1793241676584521458
+  },
+  {
+    "argv": [
+      ".venv/bin/ruff",
+      "check",
+      "src",
+      "scripts",
+      "tests",
+      "--no-cache"
+    ],
+    "check": "ruff",
+    "duration_seconds": 0.06373813800018979,
+    "exit_code": 0,
+    "output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "utc_ns": 1793242146701939863
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "<private-run>/static.py"
+    ],
+    "check": "static-corrected",
+    "duration_seconds": 0.8158501590005471,
+    "exit_code": 0,
+    "output_sha256": "9ecb05490548bd16034033e7603da7cc2b182aee27e6070929851b11a06d4920",
+    "utc_ns": 1793242184502224242
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "<private-run>/static.py"
+    ],
+    "check": "static-final",
+    "duration_seconds": 0.7650620980002714,
+    "exit_code": 1,
+    "output_sha256": "ab3046f8db1250c0c5a760b57a6758fed533f885e4b79a0a2f567c33e187215e",
+    "utc_ns": 1793242147408021631
+  }
+]

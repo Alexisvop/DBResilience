@@ -1,0 +1,19 @@
+F401 [*] `sys` imported but unused
+  --> scripts/validate_fresh_install.py:11:8
+   |
+ 9 | import socket
+10 | import subprocess
+11 | import sys
+   |        ^^^
+12 | from dataclasses import replace
+13 | from pathlib import Path
+   |
+help: Remove unused import: `sys`
+   |
+10 | import subprocess
+   - import sys
+11 | from dataclasses import replace
+   |
+
+Found 1 error.
+[*] 1 fixable with `--fix`.

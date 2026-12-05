@@ -1,0 +1,61 @@
+{
+  "baseline_files": 516,
+  "bash_syntax": 5,
+  "database_operations": "NOT RUN",
+  "gate2": "NOT RUN; explicit authorization pending",
+  "git_diff_check": {
+    "exit_code": 0
+  },
+  "head": "b7e14bf1aa451d73be79fe2f63c910d965121110",
+  "historical_evidence_files_unchanged": 407,
+  "index_empty": true,
+  "locked_dependency_versions": {
+    "Pygments": "2.21.0",
+    "iniconfig": "2.3.1",
+    "packaging": "26.3",
+    "pluggy": "1.7.0",
+    "psycopg": "3.3.6",
+    "psycopg-binary": "3.3.6",
+    "pytest": "9.1.1",
+    "ruff": "0.17.2",
+    "setuptools": "84.2.1"
+  },
+  "main_preserved": true,
+  "markdown_documents": 7,
+  "markdown_references": 70,
+  "modified_existing_files": [
+    "docs/engineering-log.md",
+    "docs/limitations.md",
+    "docs/phase3-architecture.md",
+    "docs/security-and-safety.md",
+    "docs/testing.md",
+    "tests/unit/conftest.py"
+  ],
+  "native_discovery": "passed_read_only",
+  "new_credentials_absent_and_ignored": true,
+  "new_files": 11,
+  "original_runtime_locks_preserved": true,
+  "pattern_privacy_scan": "passed; changed/new public text only, no actual secret reads",
+  "phase1_phase2_source_preserved": true,
+  "planner_execute_refusal": {
+    "executed": false,
+    "exit_code": 2
+  },
+  "provisioning": "NOT RUN",
+  "public_json_jsonl": 204,
+  "python_ast": 66,
+  "ruff_format": {
+    "exit_code": 0,
+    "python_files": 66
+  },
+  "ruff_lint": {
+    "exit_code": 0
+  },
+  "unit_tests": {
+    "failed": 0,
+    "new_cases": 86,
+    "passed": 1009,
+    "pytest_seconds": 2.66,
+    "skipped": 0
+  }
+}

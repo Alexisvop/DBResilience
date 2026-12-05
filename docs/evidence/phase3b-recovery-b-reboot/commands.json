@@ -1,0 +1,217 @@
+[
+  {
+    "argv": [
+      ".venv/bin/python",
+      "scripts/phase3_recovery_b.py"
+    ],
+    "check": "dry-run",
+    "duration_seconds": 1.0160571390001678,
+    "exit_code": 0,
+    "output_sha256": "f779d46693551851a7ab90fdf0e596dfa03a72a308ced26f74160f4e3ea8ce61",
+    "utc_ns": 1793235696973509813
+  },
+  {
+    "argv": [
+      "systemctl",
+      "is-active",
+      "docker"
+    ],
+    "check": "engine-state",
+    "duration_seconds": 0.008027416999993875,
+    "exit_code": 0,
+    "output_sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659",
+    "utc_ns": 1793235668095141205
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "tests/unit/test_phase3_retirement.py",
+      "tests/unit/test_phase3_reconciliation.py",
+      "-p",
+      "no:cacheprovider",
+      "--basetemp=<private-run>/pytest-focused-final"
+    ],
+    "check": "focused-final",
+    "duration_seconds": 1.1165252420000797,
+    "exit_code": 0,
+    "output_sha256": "5906ed9fe6a66f6504062ba0a73049f266491b9991332ebd8e3364ae228515cf",
+    "utc_ns": 1793235503660520742
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "tests/unit/test_phase3_retirement.py",
+      "tests/unit/test_phase3_reconciliation.py",
+      "-p",
+      "no:cacheprovider",
+      "--basetemp=<private-run>/pytest-focused-first"
+    ],
+    "check": "focused-first",
+    "duration_seconds": 1.3168845309996868,
+    "exit_code": 0,
+    "output_sha256": "ba3c28c6da7faac51d0f7a9d556a0679124fa4c1456e2da37f5b901c18ddbb08",
+    "utc_ns": 1793235466813228799
+  },
+  {
+    "argv": [
+      ".venv/bin/ruff",
+      "format",
+      "src/dbresilience/phase3_retirement.py",
+      "scripts/phase3_recovery_b.py",
+      "tests/unit/test_phase3_retirement.py"
+    ],
+    "check": "format-edited",
+    "duration_seconds": 0.11510364900004788,
+    "exit_code": 0,
+    "output_sha256": "44b7183e1f210a4817679f52d6f965f5de6331fb1c9174e863b4b0fc479a3e24",
+    "utc_ns": 1793235465426173075
+  },
+  {
+    "argv": [
+      ".venv/bin/ruff",
+      "format",
+      "src/dbresilience/phase3_retirement.py",
+      "scripts/phase3_recovery_b.py",
+      "tests/unit/test_phase3_retirement.py"
+    ],
+    "check": "format-final",
+    "duration_seconds": 0.015868121000039537,
+    "exit_code": 0,
+    "output_sha256": "44b7183e1f210a4817679f52d6f965f5de6331fb1c9174e863b4b0fc479a3e24",
+    "utc_ns": 1793235502472010817
+  },
+  {
+    "argv": [
+      ".venv/bin/ruff",
+      "format",
+      "--check",
+      "src",
+      "scripts",
+      "tests",
+      "--no-cache"
+    ],
+    "check": "ruff-format-code",
+    "duration_seconds": 0.06419035699991582,
+    "exit_code": 0,
+    "output_sha256": "7586f3a0d458f21b4bd49fa3262806c13262c3000e0b29a6e9ec969c0419b2ab",
+    "utc_ns": 1793235556505616041
+  },
+  {
+    "argv": [
+      ".venv/bin/ruff",
+      "format",
+      "--check",
+      ".",
+      "--no-cache"
+    ],
+    "check": "ruff-format",
+    "duration_seconds": 0.06424784199998612,
+    "exit_code": 1,
+    "output_sha256": "e7fafcb8e0a5e6e63b1891cb5b936f26646360abeb6d4d64dc98c6b86bc85292",
+    "utc_ns": 1793235524888130009
+  },
+  {
+    "argv": [
+      ".venv/bin/ruff",
+      "check",
+      ".",
+      "--no-cache"
+    ],
+    "check": "ruff",
+    "duration_seconds": 0.06581507700002476,
+    "exit_code": 0,
+    "output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "utc_ns": 1793235524885191608
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "<private-run>/static.py"
+    ],
+    "check": "static-before-dry-run",
+    "duration_seconds": 0.8167927630001941,
+    "exit_code": 0,
+    "output_sha256": "018c034f18846eeb18ef849cb413f489623712088c5b7c71860c8e49138dfd84",
+    "utc_ns": 1793235656189455007
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "tests/unit",
+      "-p",
+      "no:cacheprovider",
+      "--basetemp=<private-run>/pytest-full"
+    ],
+    "check": "units-full",
+    "duration_seconds": 6.380325712000285,
+    "exit_code": 0,
+    "output_sha256": "d53bd056d8713a5bab49a37d4fe8354f3fc9a8cbe7c810c8a885c64d85a81887",
+    "utc_ns": 1793235531215591559
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "<private-run>/check.py",
+      "native-preflight",
+      ".venv/bin/python",
+      "-B",
+      "<private-run>/preflight.py"
+    ],
+    "check": "native-preflight-recorder",
+    "child_exit_code": null,
+    "child_output_result": "PASS",
+    "diagnostic": "FileExistsError: recorder metadata filename collided with preserved raw snapshot",
+    "exit_code": 1,
+    "output_sha256": "b773ea5e3626e7927348d8a6a8707eec95e6ad85508a7b8427fe55cb27e49a6a"
+  },
+  {
+    "argv": [
+      "git",
+      "--no-optional-locks",
+      "diff",
+      "--check"
+    ],
+    "check": "final-diff",
+    "duration_seconds": 0.016125849999752973,
+    "exit_code": 0,
+    "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "utc_ns": 1793235857092163369
+  },
+  {
+    "argv": [
+      "git",
+      "--no-optional-locks",
+      "status",
+      "--short",
+      "--untracked-files=all"
+    ],
+    "check": "final-git",
+    "duration_seconds": 0.007972710999638366,
+    "exit_code": 0,
+    "output_sha256": "94379f47496e9026d866132ba84af2b78983e2512990e5c352adc2e4180e72e3",
+    "utc_ns": 1793235857015406637
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "<private-run>/static.py"
+    ],
+    "check": "static-final",
+    "duration_seconds": 0.7654045670001324,
+    "exit_code": 0,
+    "output_sha256": "a3c0e0c46d558c981ed9eb47e35e4a3316906a6e9a0b67a62eaf47725ed842e1",
+    "utc_ns": 1793235829822000758
+  }
+]

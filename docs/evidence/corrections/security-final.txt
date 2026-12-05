@@ -1,0 +1,8 @@
+Scanned 81 deliverable files: no current local secret or 16-character prefix found.
+This is an exact local-secret check, not a comprehensive secret-detection product.
+.env permissions: 0600; current configuration is excluded from deliverable scans.
+Expected .gitignore rules present; Git index/history verification unavailable.
+Additional credential-shaped URI/hex-assignment scan: no matches.
+PROJECT_SPEC.md unchanged: 11b024e9b824ec168018505ac9b342bcda2475814c5e978034e8bf3bceaeb615
+Original evidence files unchanged; no historical test output replaced.
+Reviewed changes: only Phase 1 transaction, CLI, tests, TCP healthcheck and documentation.

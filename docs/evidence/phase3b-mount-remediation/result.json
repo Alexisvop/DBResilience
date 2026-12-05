@@ -1,0 +1,59 @@
+{
+  "after_validation": "PASS",
+  "agent_committed": false,
+  "all_gate2_volume_bytes": {
+    "dbresilience_phase3_pitr_primary_data": 0,
+    "dbresilience_phase3_pitr_recovery_data": 0,
+    "dbresilience_phase3_pitr_repository": 0,
+    "dbresilience_phase3_pitr_wal_archive": 0
+  },
+  "alternative_A": "Documented only; requires new resume controls",
+  "alternative_B": "Recommended; documented only; requires explicitly authorized retirement and resolution controls",
+  "available_bytes_after": 18416730112,
+  "available_bytes_before": 18427215872,
+  "before_validation": "bootstrap_mount_configuration_changed",
+  "branch": "Fase_3",
+  "container_id": "dc023e3823d3b21052fc6c75c7a5b56894943a1436200220ae6b812d689341f8",
+  "container_state": {
+    "Dead": false,
+    "Error": "",
+    "ExitCode": 0,
+    "FinishedAt": "0001-01-01T00:00:00Z",
+    "OOMKilled": false,
+    "Paused": false,
+    "Pid": 0,
+    "Restarting": false,
+    "Running": false,
+    "StartedAt": "0001-01-01T00:00:00Z",
+    "Status": "created"
+  },
+  "credential_hmac_and_modes_verified": true,
+  "docker_mutations": 0,
+  "focused_tests": {
+    "passed": 132,
+    "pytest_seconds": 1.66
+  },
+  "gate3_bootstrap": "NOT VERIFIED",
+  "git_staged": false,
+  "head": "92d29cd16727a151336f293b0cea9cdf711d74a6",
+  "hold_and_permit_session_hashes_unchanged": true,
+  "hold_matches_original_manifest": true,
+  "native_snapshots_unchanged": true,
+  "new_execution_authorizations": 0,
+  "permit_expired": true,
+  "permit_historical_creation_hash": "NOT AVAILABLE",
+  "postgresql_sql_wal_backup_restore": "NOT RUN",
+  "private_control_directory_modes": "0700",
+  "private_file_modes": "0600",
+  "ruff_format": 0,
+  "ruff_lint": 0,
+  "scope": "Mount serialization remediation only",
+  "unit_tests": {
+    "failed": 0,
+    "new_cases": 46,
+    "passed": 1174,
+    "pytest_seconds": 5.05,
+    "skipped": 0
+  },
+  "verdict": "PASS; operational Gate 3 remains BLOCKED"
+}

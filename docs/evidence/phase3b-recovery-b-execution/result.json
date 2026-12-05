@@ -1,0 +1,33 @@
+{
+  "after_available_bytes": 16521093120,
+  "before_available_bytes": 16521637888,
+  "bootstrap_authorized": false,
+  "branch": "Fase_3",
+  "conservative_admission_bytes": 16106127360,
+  "counts": {
+    "containers": 3,
+    "images": 5,
+    "networks": 8,
+    "volumes": 8
+  },
+  "execution_exit_code": 0,
+  "expired_permit_preserved": true,
+  "gate4": "NOT RUN",
+  "head": "d8bbcdc595f66dee9abb7ca2c38e13a654df8444",
+  "http_status": 204,
+  "interactive_approval": "Operator-provided exact fresh TTY challenge response, consumed once",
+  "original_controls_preserved": true,
+  "original_hold_preserved": true,
+  "plan_hash": "6a3cb71ae6e86983949674f762cf1d76c51090980badc9456dd35169e4533e87",
+  "postgresql_bootstrap": "NOT RUN",
+  "prior_qualification": {
+    "new_unit_run": false,
+    "unit_passed": 1268
+  },
+  "real_delete_requests": 1,
+  "receipt_hmac_valid": true,
+  "result": "REMOVED_CONFIRMED",
+  "retirement_intent_resolution": "Present, private, 0600; replay blocked",
+  "target_absent": true,
+  "target_id": "dc023e3823d3b21052fc6c75c7a5b56894943a1436200220ae6b812d689341f8"
+}

@@ -1,0 +1,32 @@
+2026-12-05 15:11:43.363 UTC [59] LOG:  database system was shut down at 2026-12-05 15:11:43 UTC
+2026-12-05 15:11:43.369 UTC [53] LOG:  database system is ready to accept connections
+2026-12-05 15:11:43.720 UTC [57] LOG:  shutting down
+2026-12-05 15:11:43.764 UTC [62] LOG:  archive command failed with exit code 103
+2026-12-05 15:11:43.777 UTC [57] LOG:  checkpoint complete: wrote 964 buffers (5.9%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.016 s, sync=0.017 s, total=0.049 s; sync files=325, longest=0.001 s, average=0.001 s; distance=8859 kB, estimate=8859 kB; lsn=0/2000028, redo lsn=0/2000028
+2026-12-05 15:11:43.808 UTC [62] LOG:  archive command failed with exit code 103
+2026-12-05 15:11:44.844 UTC [62] LOG:  archive command failed with exit code 103
+2026-12-05 15:11:44.844 UTC [62] WARNING:  archiving write-ahead log file "000000010000000000000001" failed too many times, will try again later
+2026-12-05 15:11:44.876 UTC [62] LOG:  archive command failed with exit code 103
+2026-12-05 15:11:45.912 UTC [62] LOG:  archive command failed with exit code 103
+2026-12-05 15:11:46.947 UTC [62] LOG:  archive command failed with exit code 103
+2026-12-05 15:11:46.947 UTC [62] WARNING:  archiving write-ahead log file "000000010000000000000001" failed too many times, will try again later
+2026-12-05 15:11:46.970 UTC [53] LOG:  database system is shut down
+2026-12-05 15:11:47.063 UTC [1] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-05 15:11:47.071 UTC [93] LOG:  database system was shut down at 2026-12-05 15:11:43 UTC
+2026-12-05 15:11:47.077 UTC [1] LOG:  database system is ready to accept connections
+2026-12-05 15:11:47.111 UTC [96] LOG:  archive command failed with exit code 103
+2026-12-05 15:11:48.136 UTC [96] LOG:  archive command failed with exit code 103
+2026-12-05 15:11:49.167 UTC [96] LOG:  archive command failed with exit code 103
+2026-12-05 15:11:49.167 UTC [96] WARNING:  archiving write-ahead log file "000000010000000000000001" failed too many times, will try again later
+2026-12-05 15:12:42.644 UTC [1] LOG:  received fast shutdown request
+2026-12-05 15:12:42.647 UTC [91] LOG:  shutting down
+2026-12-05 15:12:42.692 UTC [91] LOG:  checkpoint complete: wrote 55 buffers (0.3%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.003 s, total=0.025 s; sync files=21, longest=0.001 s, average=0.001 s; distance=16384 kB, estimate=16384 kB; lsn=0/3000028, redo lsn=0/3000028
+2026-12-05 15:12:42.702 UTC [96] LOG:  archive command failed with exit code 103
+2026-12-05 15:12:43.737 UTC [96] LOG:  archive command failed with exit code 103
+2026-12-05 15:12:44.773 UTC [96] LOG:  archive command failed with exit code 103
+2026-12-05 15:12:44.773 UTC [96] WARNING:  archiving write-ahead log file "000000010000000000000001" failed too many times, will try again later
+2026-12-05 15:12:44.810 UTC [96] LOG:  archive command failed with exit code 103
+2026-12-05 15:12:45.843 UTC [96] LOG:  archive command failed with exit code 103
+2026-12-05 15:12:46.875 UTC [96] LOG:  archive command failed with exit code 103
+2026-12-05 15:12:46.875 UTC [96] WARNING:  archiving write-ahead log file "000000010000000000000001" failed too many times, will try again later
+2026-12-05 15:12:46.897 UTC [1] LOG:  database system is shut down

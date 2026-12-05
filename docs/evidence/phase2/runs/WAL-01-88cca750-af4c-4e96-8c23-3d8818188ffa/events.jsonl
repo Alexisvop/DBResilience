@@ -1,0 +1,6 @@
+{"utc": "2026-10-25T02:31:25.856771+00:00", "event": "scenario_started", "scenario": "WAL-01"}
+{"utc": "2026-10-25T02:31:25.889686+00:00", "event": "acknowledged", "request": {"transfer_id": "4958bbe0-dff5-59dd-ab09-64b006d2a403", "from_account": 1, "to_account": 2, "amount_cents": 100}}
+{"utc": "2026-10-25T02:31:25.915386+00:00", "event": "acknowledged", "request": {"transfer_id": "803152cb-5e42-50c9-ad47-5b3bb045e40d", "from_account": 1, "to_account": 2, "amount_cents": 101}}
+{"utc": "2026-10-25T02:31:25.941651+00:00", "event": "acknowledged", "request": {"transfer_id": "6005e09c-6263-5e8d-a910-83cf87b9ff47", "from_account": 1, "to_account": 2, "amount_cents": 102}}
+{"utc": "2026-10-25T02:31:25.965434+00:00", "event": "acknowledged", "request": {"transfer_id": "e2a9183b-896a-595f-a5ba-18293106b4eb", "from_account": 1, "to_account": 2, "amount_cents": 103}}
+{"utc": "2026-10-25T02:31:26.024068+00:00", "event": "rejected", "reason": "insufficient funds"}

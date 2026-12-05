@@ -1,0 +1,8 @@
+# Sanitized historical derivative S27; not unmodified raw execution output. Original input: docs/evidence/fresh-phase1-20261024/reuse-refusal/containers-before.txt. See the provenance catalog in docs/evidence/sanitized/. Personal paths are project-relative or <USER_HOME>; unrelated resources/ports use stable placeholders. Commands assume the project root; statuses, timestamps, counts, lab identities and money are preserved.
+
+dbresilience_fresh_phase1_20261024-postgres-1
+dbresilience_lab-postgres-1
+UNRELATED_CONTAINER_01
+UNRELATED_CONTAINER_02
+UNRELATED_CONTAINER_03
+UNRELATED_CONTAINER_04

@@ -1,0 +1,58 @@
+{
+  "available_bytes": 18968395776,
+  "bk01_pitr_rpo_rto": "NOT VERIFIED",
+  "bootstrap_default_live_dry_run_exit_code": 0,
+  "bootstrap_permit": "ABSENT",
+  "branch": "Fase_3",
+  "bridge_reconciliation": {
+    "accepted_fields": [
+      "Id",
+      "Created"
+    ],
+    "current_canonical_sha256": "96692b9b8ec61fa652825694991e26897e519143a663a501458fe250bdc320f4",
+    "historical_canonical_sha256": "166c7a23a62417b73728ad02fc49c0c176bebfc4d934c39b627ec9119a8b150b",
+    "provenance": "fresh root-peer native discovery; current boot/invocation journal; kernel interface/route"
+  },
+  "byte_for_byte_database_preservation": "NOT VERIFIED",
+  "committed": false,
+  "gate2_hmac_credentials_and_modes": "VERIFIED privately; no values published",
+  "git_staged": false,
+  "head": "b7e14bf1aa451d73be79fe2f63c910d965121110",
+  "image_id": "sha256:4719a8c7563c0d9b949809589710046cec0da3bfce7a29ba665c57c848f4701a",
+  "inventory_counts": {
+    "containers": 3,
+    "images": 5,
+    "networks": 8,
+    "volumes": 8
+  },
+  "limitations": [
+    "Shared filesystem; no capacity reservation",
+    "Docker administrator and host remain trusted",
+    "Actual mount permissions, initdb and SQL bootstrap not yet tested",
+    "No SQL WAL metrics during early initialization",
+    "Finite 300-second monitoring; HOLD does not stop primary",
+    "No Gate 4 archive authorization; retained WAL may fill disk",
+    "Some initial terminal diagnostics lack independent complete captures"
+  ],
+  "metadata_preserved": true,
+  "minimum_admission_bytes": 16106127360,
+  "nftables_ruleset": "visual operator screenshot only; complete JSON and network behavior NOT VERIFIED",
+  "original_planner_execution_refused_exit_code": 2,
+  "postgresql_init_start_sql": "NOT RUN",
+  "prepared_bootstrap_authorization": "Fresh explicit human approval plus one-use interactive challenge required; no grant issued",
+  "protected_labs_exited_restart_zero": true,
+  "reserve_threshold_bytes": 3221225472,
+  "reviewed_final_plan_hash": "902fae5f51e547267595750795b3945979d4b0f4e68773cd40572867d6164158",
+  "ruff_format_exit_code": 0,
+  "ruff_lint_exit_code": 0,
+  "scope": "Gate 3 preparation; no operational execution authorization",
+  "stanza_wal_backup_restore": "NOT RUN",
+  "unit_tests": {
+    "exit_code": 0,
+    "failed": 0,
+    "new_cases": 88,
+    "passed": 1111,
+    "pytest_seconds": 2.96,
+    "skipped": 0
+  }
+}

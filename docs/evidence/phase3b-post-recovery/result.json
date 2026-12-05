@@ -1,0 +1,44 @@
+{
+  "bootstrap_executed": false,
+  "capacity": {
+    "available": 16444821504,
+    "filesystem_device": 66309
+  },
+  "capacity_assessment": {
+    "admission_headroom_bytes": 338694144,
+    "bootstrap_allowance_bytes": 2147483648,
+    "hard_stop_bytes": 3221225472,
+    "projected_available_bytes": 14297337856,
+    "reservation": false
+  },
+  "dry_run": true,
+  "final_available_bytes": 16448573440,
+  "git_branch": "Fase_3",
+  "git_head": "881fb55ab4bb7d11e3fd228e07d9c0f01f38198d",
+  "historical_permit_preserved": true,
+  "image_id": "sha256:4719a8c7563c0d9b949809589710046cec0da3bfce7a29ba665c57c848f4701a",
+  "new_execution_grant_issued": false,
+  "original_hold_preserved": true,
+  "plan_hash": "547c6a29867aac17642769e6c42c62b2b3e0cc41029191eae83fb09f9c84aa40",
+  "qualification": {
+    "failed": 0,
+    "focused_passed": 293,
+    "focused_seconds": 3.15,
+    "new_cases": 51,
+    "seconds": 6.21,
+    "skipped": 0,
+    "unit_passed": 1319
+  },
+  "real_mutations": 0,
+  "recovery_b_verified": true,
+  "resources_preserved": {
+    "containers": 3,
+    "images": 5,
+    "networks": 8,
+    "new_permit_reservation_absent": true,
+    "original_controls": true,
+    "volumes": 8
+  },
+  "result": "READY FOR INDEPENDENT GATE 3 BOOTSTRAP AUTHORIZATION",
+  "volume_identities_verified": true
+}

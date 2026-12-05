@@ -1,0 +1,268 @@
+{
+  "accounts": [
+    {
+      "account_id": 1,
+      "balance_cents": 98942,
+      "created_at": "2026-10-25 02:27:34.849158+00:00",
+      "initial_balance_cents": 100000,
+      "owner_label": "Synthetic owner 1",
+      "updated_at": "2026-10-25 02:31:28.413120+00:00"
+    },
+    {
+      "account_id": 2,
+      "balance_cents": 101058,
+      "created_at": "2026-10-25 02:27:34.849158+00:00",
+      "initial_balance_cents": 100000,
+      "owner_label": "Synthetic owner 2",
+      "updated_at": "2026-10-25 02:31:28.413232+00:00"
+    },
+    {
+      "account_id": 3,
+      "balance_cents": 100000,
+      "created_at": "2026-10-25 02:27:34.849158+00:00",
+      "initial_balance_cents": 100000,
+      "owner_label": "Synthetic owner 3",
+      "updated_at": "2026-10-25 02:27:34.849158+00:00"
+    },
+    {
+      "account_id": 4,
+      "balance_cents": 100000,
+      "created_at": "2026-10-25 02:27:34.849158+00:00",
+      "initial_balance_cents": 100000,
+      "owner_label": "Synthetic owner 4",
+      "updated_at": "2026-10-25 02:27:34.849158+00:00"
+    },
+    {
+      "account_id": 5,
+      "balance_cents": 100000,
+      "created_at": "2026-10-25 02:27:34.849158+00:00",
+      "initial_balance_cents": 100000,
+      "owner_label": "Synthetic owner 5",
+      "updated_at": "2026-10-25 02:27:34.849158+00:00"
+    },
+    {
+      "account_id": 6,
+      "balance_cents": 100000,
+      "created_at": "2026-10-25 02:27:34.849158+00:00",
+      "initial_balance_cents": 100000,
+      "owner_label": "Synthetic owner 6",
+      "updated_at": "2026-10-25 02:27:34.849158+00:00"
+    },
+    {
+      "account_id": 7,
+      "balance_cents": 100000,
+      "created_at": "2026-10-25 02:27:34.849158+00:00",
+      "initial_balance_cents": 100000,
+      "owner_label": "Synthetic owner 7",
+      "updated_at": "2026-10-25 02:27:34.849158+00:00"
+    },
+    {
+      "account_id": 8,
+      "balance_cents": 100000,
+      "created_at": "2026-10-25 02:27:34.849158+00:00",
+      "initial_balance_cents": 100000,
+      "owner_label": "Synthetic owner 8",
+      "updated_at": "2026-10-25 02:27:34.849158+00:00"
+    },
+    {
+      "account_id": 9,
+      "balance_cents": 100000,
+      "created_at": "2026-10-25 02:27:34.849158+00:00",
+      "initial_balance_cents": 100000,
+      "owner_label": "Synthetic owner 9",
+      "updated_at": "2026-10-25 02:27:34.849158+00:00"
+    },
+    {
+      "account_id": 10,
+      "balance_cents": 100000,
+      "created_at": "2026-10-25 02:27:34.849158+00:00",
+      "initial_balance_cents": 100000,
+      "owner_label": "Synthetic owner 10",
+      "updated_at": "2026-10-25 02:27:34.849158+00:00"
+    }
+  ],
+  "ledger_entries": [
+    {
+      "account_id": 1,
+      "delta_cents": -123,
+      "transfer_id": "3681cec9-810f-5bd3-9984-0ef663314545"
+    },
+    {
+      "account_id": 2,
+      "delta_cents": 123,
+      "transfer_id": "3681cec9-810f-5bd3-9984-0ef663314545"
+    },
+    {
+      "account_id": 1,
+      "delta_cents": -101,
+      "transfer_id": "48fa73c4-4f4e-5c92-808b-180c6c4b664a"
+    },
+    {
+      "account_id": 2,
+      "delta_cents": 101,
+      "transfer_id": "48fa73c4-4f4e-5c92-808b-180c6c4b664a"
+    },
+    {
+      "account_id": 1,
+      "delta_cents": -100,
+      "transfer_id": "4958bbe0-dff5-59dd-ab09-64b006d2a403"
+    },
+    {
+      "account_id": 2,
+      "delta_cents": 100,
+      "transfer_id": "4958bbe0-dff5-59dd-ab09-64b006d2a403"
+    },
+    {
+      "account_id": 1,
+      "delta_cents": -123,
+      "transfer_id": "50026abb-aa3c-5311-b7a3-12ebe3a4d5f6"
+    },
+    {
+      "account_id": 2,
+      "delta_cents": 123,
+      "transfer_id": "50026abb-aa3c-5311-b7a3-12ebe3a4d5f6"
+    },
+    {
+      "account_id": 1,
+      "delta_cents": -102,
+      "transfer_id": "6005e09c-6263-5e8d-a910-83cf87b9ff47"
+    },
+    {
+      "account_id": 2,
+      "delta_cents": 102,
+      "transfer_id": "6005e09c-6263-5e8d-a910-83cf87b9ff47"
+    },
+    {
+      "account_id": 1,
+      "delta_cents": -101,
+      "transfer_id": "803152cb-5e42-50c9-ad47-5b3bb045e40d"
+    },
+    {
+      "account_id": 2,
+      "delta_cents": 101,
+      "transfer_id": "803152cb-5e42-50c9-ad47-5b3bb045e40d"
+    },
+    {
+      "account_id": 1,
+      "delta_cents": -100,
+      "transfer_id": "98cb7402-7086-5b3c-9608-38c53841e446"
+    },
+    {
+      "account_id": 2,
+      "delta_cents": 100,
+      "transfer_id": "98cb7402-7086-5b3c-9608-38c53841e446"
+    },
+    {
+      "account_id": 1,
+      "delta_cents": -102,
+      "transfer_id": "a372758f-fd22-53e5-9e3a-736bed06189c"
+    },
+    {
+      "account_id": 2,
+      "delta_cents": 102,
+      "transfer_id": "a372758f-fd22-53e5-9e3a-736bed06189c"
+    },
+    {
+      "account_id": 1,
+      "delta_cents": -103,
+      "transfer_id": "c57948f7-b5ad-5bb7-b030-bcde6e3decd0"
+    },
+    {
+      "account_id": 2,
+      "delta_cents": 103,
+      "transfer_id": "c57948f7-b5ad-5bb7-b030-bcde6e3decd0"
+    },
+    {
+      "account_id": 1,
+      "delta_cents": -103,
+      "transfer_id": "e2a9183b-896a-595f-a5ba-18293106b4eb"
+    },
+    {
+      "account_id": 2,
+      "delta_cents": 103,
+      "transfer_id": "e2a9183b-896a-595f-a5ba-18293106b4eb"
+    }
+  ],
+  "transfers": [
+    {
+      "amount_cents": 123,
+      "confirmed_at": "2026-10-25 02:30:47.138710+00:00",
+      "from_account": 1,
+      "state": "confirmed",
+      "to_account": 2,
+      "transfer_id": "3681cec9-810f-5bd3-9984-0ef663314545"
+    },
+    {
+      "amount_cents": 101,
+      "confirmed_at": "2026-10-25 02:30:09.213061+00:00",
+      "from_account": 1,
+      "state": "confirmed",
+      "to_account": 2,
+      "transfer_id": "48fa73c4-4f4e-5c92-808b-180c6c4b664a"
+    },
+    {
+      "amount_cents": 100,
+      "confirmed_at": "2026-10-25 02:31:25.872973+00:00",
+      "from_account": 1,
+      "state": "confirmed",
+      "to_account": 2,
+      "transfer_id": "4958bbe0-dff5-59dd-ab09-64b006d2a403"
+    },
+    {
+      "amount_cents": 123,
+      "confirmed_at": "2026-10-25 02:31:28.409148+00:00",
+      "from_account": 1,
+      "state": "confirmed",
+      "to_account": 2,
+      "transfer_id": "50026abb-aa3c-5311-b7a3-12ebe3a4d5f6"
+    },
+    {
+      "amount_cents": 102,
+      "confirmed_at": "2026-10-25 02:31:25.931710+00:00",
+      "from_account": 1,
+      "state": "confirmed",
+      "to_account": 2,
+      "transfer_id": "6005e09c-6263-5e8d-a910-83cf87b9ff47"
+    },
+    {
+      "amount_cents": 101,
+      "confirmed_at": "2026-10-25 02:31:25.906617+00:00",
+      "from_account": 1,
+      "state": "confirmed",
+      "to_account": 2,
+      "transfer_id": "803152cb-5e42-50c9-ad47-5b3bb045e40d"
+    },
+    {
+      "amount_cents": 100,
+      "confirmed_at": "2026-10-25 02:30:09.179021+00:00",
+      "from_account": 1,
+      "state": "confirmed",
+      "to_account": 2,
+      "transfer_id": "98cb7402-7086-5b3c-9608-38c53841e446"
+    },
+    {
+      "amount_cents": 102,
+      "confirmed_at": "2026-10-25 02:30:09.241754+00:00",
+      "from_account": 1,
+      "state": "confirmed",
+      "to_account": 2,
+      "transfer_id": "a372758f-fd22-53e5-9e3a-736bed06189c"
+    },
+    {
+      "amount_cents": 103,
+      "confirmed_at": "2026-10-25 02:30:09.271551+00:00",
+      "from_account": 1,
+      "state": "confirmed",
+      "to_account": 2,
+      "transfer_id": "c57948f7-b5ad-5bb7-b030-bcde6e3decd0"
+    },
+    {
+      "amount_cents": 103,
+      "confirmed_at": "2026-10-25 02:31:25.956506+00:00",
+      "from_account": 1,
+      "state": "confirmed",
+      "to_account": 2,
+      "transfer_id": "e2a9183b-896a-595f-a5ba-18293106b4eb"
+    }
+  ]
+}

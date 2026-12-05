@@ -1,0 +1,10 @@
+{
+  "run_id": "20261205T155141Z-up-25f54c",
+  "command": "up",
+  "status": "refused",
+  "started_utc": "2026-12-05T15:51:41.788244Z",
+  "finished_utc": "2026-12-05T15:51:41.788483Z",
+  "error": "lab_failed_over_old_primary_must_not_restart",
+  "events": [],
+  "output": null
+}

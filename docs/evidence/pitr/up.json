@@ -1,0 +1,34 @@
+{
+  "run_id": "20261205T152653Z-up-f70228",
+  "command": "up",
+  "status": "passed",
+  "started_utc": "2026-12-05T15:26:53.768914Z",
+  "finished_utc": "2026-12-05T15:26:59.968010Z",
+  "error": null,
+  "events": [
+    {
+      "event": "primary-up",
+      "utc": "2026-12-05T15:26:59.772241Z",
+      "exit_code": 0,
+      "seconds": 5.958
+    }
+  ],
+  "output": {
+    "cluster_id": "7715837891726467115",
+    "settings": {
+      "archive_mode": "on",
+      "wal_level": "replica",
+      "fsync": "on",
+      "data_checksums": "on",
+      "version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit"
+    },
+    "archiver": {
+      "archived_count": 0,
+      "failed_count": 18,
+      "last_archived_wal": null,
+      "last_failed_wal": "000000010000000000000001",
+      "last_archived_time": null,
+      "last_failed_time": "2026-12-05 15:26:56.420275+00:00"
+    }
+  }
+}

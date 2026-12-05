@@ -1,0 +1,12 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.8, pytest-9.1.1, pluggy-1.7.0 -- <PROJECT_ROOT>/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: <PROJECT_ROOT>
+configfile: pyproject.toml
+collecting ... collected 3 items
+
+tests/phase2/test_observations.py::test_observation_and_client_scenarios[WAL-01] PASSED [ 33%]
+tests/phase2/test_observations.py::test_observation_and_client_scenarios[CR-01] PASSED [ 66%]
+tests/phase2/test_observations.py::test_observation_and_client_scenarios[CR-03] PASSED [100%]
+
+============================== 3 passed in 3.30s ===============================

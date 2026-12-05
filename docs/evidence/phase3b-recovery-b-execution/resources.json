@@ -1,0 +1,78 @@
+{
+  "after_counts": {
+    "containers": 3,
+    "images": 5,
+    "networks": 8,
+    "volumes": 8
+  },
+  "before_counts": {
+    "containers": 4,
+    "images": 5,
+    "networks": 8,
+    "volumes": 8
+  },
+  "images_preserved": true,
+  "networks_unchanged": true,
+  "phase3_image_id": "sha256:4719a8c7563c0d9b949809589710046cec0da3bfce7a29ba665c57c848f4701a",
+  "phase3_volume_sizes": {
+    "dbresilience_phase3_pitr_primary_data": 0,
+    "dbresilience_phase3_pitr_recovery_data": 0,
+    "dbresilience_phase3_pitr_repository": 0,
+    "dbresilience_phase3_pitr_wal_archive": 0
+  },
+  "protected_containers": [
+    {
+      "metadata_unchanged": true,
+      "name": "/dbresilience_fresh_phase1_20261024-postgres-1",
+      "restart_count": 0,
+      "state": "exited"
+    },
+    {
+      "metadata_unchanged": true,
+      "name": "/dbresilience_lab-postgres-1",
+      "restart_count": 0,
+      "state": "exited"
+    },
+    {
+      "metadata_unchanged": true,
+      "name": "/dbresilience_phase2_crash-postgres-1",
+      "restart_count": 0,
+      "state": "exited"
+    }
+  ],
+  "verification_limit": "Native metadata and observed volume sizes, not byte-for-byte data preservation",
+  "volumes": [
+    {
+      "metadata_unchanged": true,
+      "name": "dbresilience_fresh_phase1_20261024_pgdata"
+    },
+    {
+      "metadata_unchanged": true,
+      "name": "dbresilience_lab_pgdata"
+    },
+    {
+      "metadata_unchanged": true,
+      "name": "dbresilience_phase2_crash_pgdata"
+    },
+    {
+      "metadata_unchanged": true,
+      "name": "dbresilience_phase3_pitr_primary_data"
+    },
+    {
+      "metadata_unchanged": true,
+      "name": "dbresilience_phase3_pitr_recovery_data"
+    },
+    {
+      "metadata_unchanged": true,
+      "name": "dbresilience_phase3_pitr_repository"
+    },
+    {
+      "metadata_unchanged": true,
+      "name": "dbresilience_phase3_pitr_wal_archive"
+    },
+    {
+      "metadata_unchanged": true,
+      "name": "proyectoschamba_oracle_data"
+    }
+  ]
+}

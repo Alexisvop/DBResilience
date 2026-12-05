@@ -1,0 +1,26 @@
+[
+  {
+    "period": "initial",
+    "public_manifest": "docs/evidence/deliverable-sha256.txt",
+    "manifest_sha256": "823f2c75065fff30a761755c463215152fbd41905e088900200e9e5dfbd09afa",
+    "files_verified": 55,
+    "private_snapshot": ".local/privacy-review/historical/initial",
+    "meaning": "Historical snapshot, not a checksum of the current release tree"
+  },
+  {
+    "period": "corrective",
+    "public_manifest": "docs/evidence/corrections/deliverable-sha256.txt",
+    "manifest_sha256": "aeb79ad8371427c2046f7cede7f8cfe5e1094cb071fa179c5fe93e72af35e524",
+    "files_verified": 82,
+    "private_snapshot": ".local/privacy-review/historical/corrective",
+    "meaning": "Historical snapshot, not a checksum of the current release tree"
+  },
+  {
+    "period": "fresh",
+    "public_manifest": "docs/evidence/fresh-phase1-20261024/deliverable-sha256.txt",
+    "manifest_sha256": "58729b14186ffe7a5a872e8f3725e1da8763a3fbd0dec40998e11f40a259cea2",
+    "files_verified": 148,
+    "private_snapshot": ".local/privacy-review/historical/fresh",
+    "meaning": "Historical snapshot, not a checksum of the current release tree"
+  }
+]

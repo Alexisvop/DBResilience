@@ -1,0 +1,850 @@
+[
+  {
+    "argv": [
+      "python",
+      "-c",
+      "import json,platform,os,shutil,sys; from pathlib import Path; print(json.dumps({\"distribution\":Path(\"/etc/os-release\").read_text(),\"kernel\":platform.release(),\"shell_env\":os.getenv(\"SHELL\"),\"python\":sys.version,\"venv_python\":str(Path(\".venv/bin/python\").resolve()),\"executables\":{x:shutil.which(x) for x in [\"python\",\"psql\",\"pgbackrest\",\"docker\",\"git\",\"fish\"]},\"disk\":list(shutil.disk_usage(\".\")),\"memory\":Path(\"/proc/meminfo\").read_text()},indent=2))"
+    ],
+    "started_at_utc": "2026-10-26T20:36:11.297140+00:00",
+    "finished_at_utc": "2026-10-26T20:36:11.392311+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-c4b4ea5d61cb4f9288aef720b0389c4f",
+    "raw_output_sha256": "59546c6ff7a2f313a7688b41453d042554121250ea8634c934727532a4dea61e"
+  },
+  {
+    "argv": [
+      "docker",
+      "ps",
+      "-a",
+      "--format",
+      "{{.ID}}\\t{{.Names}}\\t{{.Status}}\\t{{.Ports}}"
+    ],
+    "started_at_utc": "2026-10-26T20:37:37.210234+00:00",
+    "finished_at_utc": "2026-10-26T20:37:37.328687+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-5fe1a1386e644154bb9f5ddb47acb54c",
+    "raw_output_sha256": "6d8b10003edda3fb64eb2b110ad66c5b4090af37edb87d5ecbd9478b7d598ae5"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      ".local/phase3/inventory.py"
+    ],
+    "started_at_utc": "2026-10-26T20:39:38.930480+00:00",
+    "finished_at_utc": "2026-10-26T20:39:39.827172+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-4603252349df4d878f0a3a360ba7fd15",
+    "raw_output_sha256": "1754bf44d8376f89c5bbcaa3d47c98dd02c81363f162618d126d748d689c86b2"
+  },
+  {
+    "argv": [
+      "docker",
+      "compose",
+      "--env-file",
+      "/dev/null",
+      "-f",
+      "compose.phase3.yaml",
+      "--profile",
+      "inspection",
+      "--profile",
+      "recovery",
+      "config",
+      "--quiet"
+    ],
+    "started_at_utc": "2026-10-26T20:45:26.119295+00:00",
+    "finished_at_utc": "2026-10-26T20:45:26.251399+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-3860eb88c6694f3c91f10b99e7a87ad6",
+    "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "ruff",
+      "check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "started_at_utc": "2026-10-26T20:45:26.128560+00:00",
+    "finished_at_utc": "2026-10-26T20:45:26.226112+00:00",
+    "exit_code": 1,
+    "private_capture": ".local/phase3/command-11c354ea96384018b400cdcfe46531db",
+    "raw_output_sha256": "79dff0a3d6e22f6e6ea463ae95f21b4e44e31fa51c9b155806c5f2cd44405965"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "tests/unit",
+      "-q",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "started_at_utc": "2026-10-26T20:45:26.139045+00:00",
+    "finished_at_utc": "2026-10-26T20:45:28.818616+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-ccf5175cde954e2bb42d20b86780371e",
+    "raw_output_sha256": "4aa8363d837a959fd9d099b45970ba742c9d3520e1910d4e2efc40982a940d66"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "ruff",
+      "format",
+      "--check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "started_at_utc": "2026-10-26T20:45:26.289428+00:00",
+    "finished_at_utc": "2026-10-26T20:45:26.339780+00:00",
+    "exit_code": 1,
+    "private_capture": ".local/phase3/command-841eb88bfd714fbf885ff96e70ed2c3b",
+    "raw_output_sha256": "b818969cb6c1f03166067a35a10c72ccaf87f410a1bf82c47b628934506ec0f9"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "ruff",
+      "check",
+      "--select",
+      "I",
+      "--fix",
+      "src/dbresilience/backup.py",
+      "src/dbresilience/backup_safety.py",
+      "src/dbresilience/recovery.py",
+      "scripts/phase3_plan.py",
+      "tests/unit/conftest.py",
+      "tests/unit/test_phase3_backup.py",
+      "tests/unit/test_phase3_safety.py",
+      "tests/unit/test_phase3_recovery.py"
+    ],
+    "started_at_utc": "2026-10-26T20:46:16.164523+00:00",
+    "finished_at_utc": "2026-10-26T20:46:16.227365+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-251753f27416467583740ecd95ef605f",
+    "raw_output_sha256": "aac3a0503d8b95052cc85fb9f1717dc82b74aa55853a5aa9749b41e30275d472"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "ruff",
+      "format",
+      "src/dbresilience/backup.py",
+      "src/dbresilience/backup_safety.py",
+      "src/dbresilience/recovery.py",
+      "scripts/phase3_plan.py",
+      "tests/unit/conftest.py",
+      "tests/unit/test_phase3_backup.py",
+      "tests/unit/test_phase3_safety.py",
+      "tests/unit/test_phase3_recovery.py"
+    ],
+    "started_at_utc": "2026-10-26T20:46:16.306120+00:00",
+    "finished_at_utc": "2026-10-26T20:46:16.353227+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-3d98653c742640e09792b82c3a385730",
+    "raw_output_sha256": "e403cb4a6d2ddd145072064fd2716a3f6647ed81696b66b7d729b53cd05f60a8"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "tests/unit",
+      "-q",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "started_at_utc": "2026-10-26T20:49:52.254033+00:00",
+    "finished_at_utc": "2026-10-26T20:49:54.686420+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-39299349610142e49c5abf84111da3b2",
+    "raw_output_sha256": "93cb27b32bb4ca5c86f3ab34bf49f4b15573c91d627642b6cec531acbc45979a"
+  },
+  {
+    "argv": [
+      "docker",
+      "compose",
+      "--env-file",
+      "/dev/null",
+      "-f",
+      "compose.phase3.yaml",
+      "--profile",
+      "inspection",
+      "--profile",
+      "recovery",
+      "config",
+      "--quiet"
+    ],
+    "started_at_utc": "2026-10-26T20:49:52.259836+00:00",
+    "finished_at_utc": "2026-10-26T20:49:52.375105+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-71a53e015f9c4c118b27393a579bbe84",
+    "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "public_output": "docs/evidence/phase3a/compose-static.txt",
+    "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "ruff",
+      "format",
+      "src/dbresilience/backup_safety.py",
+      "tests/unit/test_phase3_safety.py"
+    ],
+    "started_at_utc": "2026-10-26T20:49:52.261704+00:00",
+    "finished_at_utc": "2026-10-26T20:49:52.317950+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-3571ecced57a489cb9388dceb19e570b",
+    "raw_output_sha256": "10869b88a75066aa23546ef1f95fcd4678c3fb92a56ed46ef91688052b67976a"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "ruff",
+      "check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "started_at_utc": "2026-10-26T20:49:52.375713+00:00",
+    "finished_at_utc": "2026-10-26T20:49:52.421439+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-16edb6b8222941439e33e25ed559e589",
+    "raw_output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "scripts/phase3_plan.py",
+      "full"
+    ],
+    "started_at_utc": "2026-10-26T20:49:52.438737+00:00",
+    "finished_at_utc": "2026-10-26T20:49:52.708776+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-f6cab7e57f0f4b9da43b070859bc9a41",
+    "raw_output_sha256": "e55259c51e63c3ee8cc6abc65403cc55f3efeb0210363b9ada02b98cb51ee51c",
+    "public_output": "docs/evidence/phase3a/planner-full.json",
+    "public_sha256": "e55259c51e63c3ee8cc6abc65403cc55f3efeb0210363b9ada02b98cb51ee51c"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "ruff",
+      "format",
+      "--check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "started_at_utc": "2026-10-26T20:49:52.470485+00:00",
+    "finished_at_utc": "2026-10-26T20:49:52.512242+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-5d3a5535e8fb497dbc9187566f4d23c9",
+    "raw_output_sha256": "d29644cebc037e2a733db225b8964bef215b4d0e037a4d4d2ce1aeb46f05a78c"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "scripts/phase3_plan.py",
+      "full",
+      "--execute"
+    ],
+    "started_at_utc": "2026-10-26T20:49:52.752927+00:00",
+    "finished_at_utc": "2026-10-26T20:49:52.996586+00:00",
+    "exit_code": 2,
+    "private_capture": ".local/phase3/command-c93e9dbdeb6f4d349d6e2caa9848932e",
+    "raw_output_sha256": "815be68c08e3babbf6ddf1a30f33efc431cf02ab5ed5320e9642bd50f9e19b59",
+    "public_output": "docs/evidence/phase3a/planner-refusal.json",
+    "public_sha256": "815be68c08e3babbf6ddf1a30f33efc431cf02ab5ed5320e9642bd50f9e19b59"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "tests/unit/test_phase3_backup.py",
+      "tests/unit/test_phase3_safety.py",
+      "tests/unit/test_phase3_recovery.py",
+      "-v",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "started_at_utc": "2026-10-26T20:49:54.731119+00:00",
+    "finished_at_utc": "2026-10-26T20:49:55.475939+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-b652c18841e249bc8d22bc386a792af2",
+    "raw_output_sha256": "2129a22e0b5937241ac261d4bffb81841a7897086213ed6f5518bcbbd7396815"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      ".local/phase3/static_checks.py"
+    ],
+    "started_at_utc": "2026-10-26T20:53:42.224729+00:00",
+    "finished_at_utc": "2026-10-26T20:53:42.637364+00:00",
+    "exit_code": 1,
+    "private_capture": ".local/phase3/command-9ea0d4658c624c4eaa3942ccea74eb61",
+    "raw_output_sha256": "ae4fdd80bf8d1f22608e923aa97927f31474e0d16e5d7d921bbd054a6ca7dd5a"
+  },
+  {
+    "argv": [
+      "bash",
+      "-n",
+      "infra/pgbackrest/stage3a-lock.sh"
+    ],
+    "started_at_utc": "2026-10-26T20:53:42.702619+00:00",
+    "finished_at_utc": "2026-10-26T20:53:42.705594+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-8f4cf2b224d64f90bfca68eeeaa607d6",
+    "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "scripts/check_secrets.py",
+      "--env-file",
+      ".local/phase2/.env",
+      "--env-file",
+      ".local/fresh-phase1/.env"
+    ],
+    "started_at_utc": "2026-10-26T20:53:42.757680+00:00",
+    "finished_at_utc": "2026-10-26T20:53:43.480272+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-c810f132250444eca92dfa28fd4809da",
+    "raw_output_sha256": "883ea91797c4124d8e342c7d3624ae9907de965a8c63ebed26e9f003f71e901d"
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "started_at_utc": "2026-10-26T20:53:43.555889+00:00",
+    "finished_at_utc": "2026-10-26T20:53:43.563341+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-5ad077f158c448e49cfa5513d9616f93",
+    "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      ".local/phase3/static_checks.py"
+    ],
+    "started_at_utc": "2026-10-26T20:54:19.238078+00:00",
+    "finished_at_utc": "2026-10-26T20:54:19.568125+00:00",
+    "exit_code": 1,
+    "private_capture": ".local/phase3/command-d48ff06705e745af8f3d5dc25712d3e9",
+    "raw_output_sha256": "567c732ffa4707c498f0cfa08b9b8317b3302e8e83401954e3f0244035003bde"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      ".local/phase3/inventory.py"
+    ],
+    "started_at_utc": "2026-10-26T20:54:26.511482+00:00",
+    "finished_at_utc": "2026-10-26T20:54:27.315107+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-325e3fc383d84c0998a93bc41d20dee4",
+    "raw_output_sha256": "d9b766a7c9525449fe62d46fa5f533c02aa59cb6dc8d54e90e7c1959f9f6f5ea"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "ruff",
+      "format",
+      "src/dbresilience/backup.py",
+      "src/dbresilience/backup_safety.py",
+      "src/dbresilience/recovery.py",
+      "tests/unit/test_phase3_recovery.py",
+      "tests/unit/test_phase3_safety.py"
+    ],
+    "started_at_utc": "2026-10-26T20:55:33.445477+00:00",
+    "finished_at_utc": "2026-10-26T20:55:33.500430+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-3773df3f257541b8b85b0d100958fde5",
+    "raw_output_sha256": "8e2386a91e134d7c59880fba6492f92667e157bfb1bbece84b5f0b61066c4964"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "ruff",
+      "check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "started_at_utc": "2026-10-26T20:55:33.580270+00:00",
+    "finished_at_utc": "2026-10-26T20:55:33.637526+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-1d2df0899973490c97acb416fd7b78a5",
+    "raw_output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "ruff",
+      "format",
+      "--check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "started_at_utc": "2026-10-26T20:55:33.706230+00:00",
+    "finished_at_utc": "2026-10-26T20:55:33.758273+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-e2678f0c049c49dca0f727cf04cfeca4",
+    "raw_output_sha256": "d29644cebc037e2a733db225b8964bef215b4d0e037a4d4d2ce1aeb46f05a78c"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "tests/unit",
+      "-q",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "started_at_utc": "2026-10-26T20:55:57.336331+00:00",
+    "finished_at_utc": "2026-10-26T20:55:59.758324+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-0f1624ac2ca148a0a9f8c037d7c395be",
+    "raw_output_sha256": "db952ada34f58b00aae13dfb0543bcd0499ef76109bdd1f08674a5fc6438a669"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "tests/unit/test_phase3_backup.py",
+      "tests/unit/test_phase3_safety.py",
+      "tests/unit/test_phase3_recovery.py",
+      "-v",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "started_at_utc": "2026-10-26T20:55:57.346197+00:00",
+    "finished_at_utc": "2026-10-26T20:55:58.069345+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-a8d966ab4bf341919644206a2ccbfae3",
+    "raw_output_sha256": "56d7860a8080079208a7a2c21050a92e312c766a0395c9c38ebf48f0e38fadcc"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      ".local/phase3/compare_inventory.py"
+    ],
+    "started_at_utc": "2026-10-26T20:56:42.587228+00:00",
+    "finished_at_utc": "2026-10-26T20:56:42.650844+00:00",
+    "exit_code": 1,
+    "private_capture": ".local/phase3/command-ea6339f503c241c18e82091f93b6ab67",
+    "raw_output_sha256": "be891ca0b880514b20efad384bd3a7267abed60c6e933dff765983d1f0bf4cd5"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      ".local/phase3/static_checks.py"
+    ],
+    "started_at_utc": "2026-10-26T20:56:42.694398+00:00",
+    "finished_at_utc": "2026-10-26T20:56:43.035157+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-7a88d1c99db94bb0a8c641c9f54dfd8a",
+    "raw_output_sha256": "ec43c1cb31b2fc9e3724ca1bbdc018e0fe8ab4683c06ded08142dbd2935987a9"
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--short",
+      "--branch"
+    ],
+    "started_at_utc": "2026-10-26T20:56:43.114986+00:00",
+    "finished_at_utc": "2026-10-26T20:56:43.122269+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-cdec0411ab924c859dac40d3b2b744d6",
+    "raw_output_sha256": "9a36dcf1ce57952a04e603d12934262472ea73a3d218f23ac5bfd7d490cd871d"
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--cached",
+      "--exit-code"
+    ],
+    "started_at_utc": "2026-10-26T20:56:43.188652+00:00",
+    "finished_at_utc": "2026-10-26T20:56:43.192304+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-dc0cb817c253475b8e2e729c6054dacd",
+    "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      ".local/phase3/compare_inventory.py"
+    ],
+    "started_at_utc": "2026-10-26T20:57:43.950310+00:00",
+    "finished_at_utc": "2026-10-26T20:57:44.015333+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-321bb55629be48bc8e8faba603b9ca16",
+    "raw_output_sha256": "6d471c2a8f13ef10dd285325605dea1b3a3bcd2072895405c6106d6d9fcb26e8",
+    "public_output": "docs/evidence/phase3a/resource-preservation.json",
+    "public_sha256": "6d471c2a8f13ef10dd285325605dea1b3a3bcd2072895405c6106d6d9fcb26e8"
+  },
+  {
+    "argv": [
+      "sh",
+      "-n",
+      "infra/pgbackrest/stage3a-lock.sh"
+    ],
+    "started_at_utc": "2026-10-26T20:57:44.085474+00:00",
+    "finished_at_utc": "2026-10-26T20:57:44.088896+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-7228422271754c568c46b619dd38ce24",
+    "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "public_output": "docs/evidence/phase3a/shell-syntax.txt",
+    "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "sh",
+      "infra/pgbackrest/stage3a-lock.sh"
+    ],
+    "started_at_utc": "2026-10-26T20:57:44.148573+00:00",
+    "finished_at_utc": "2026-10-26T20:57:44.151630+00:00",
+    "exit_code": 78,
+    "private_capture": ".local/phase3/command-878daa2181b04289916e1903ac19d1de",
+    "raw_output_sha256": "48428b030eb25475d210d838cf1ce3714839b1086f557dfc7385e9d24aba603c",
+    "public_output": "docs/evidence/phase3a/startup-lock.txt",
+    "public_sha256": "48428b030eb25475d210d838cf1ce3714839b1086f557dfc7385e9d24aba603c"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      ".local/phase3/static_checks.py"
+    ],
+    "started_at_utc": "2026-10-26T20:58:39.509223+00:00",
+    "finished_at_utc": "2026-10-26T20:58:39.904854+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-b1a2b4c9827347b5a745799fca6cf237",
+    "raw_output_sha256": "4a305eb3550627e7f2327662383685a825a7437e44e9fbde69ea94dc3f2ca040"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "scripts/check_secrets.py",
+      "--env-file",
+      ".local/phase2/.env",
+      "--env-file",
+      ".local/fresh-phase1/.env"
+    ],
+    "started_at_utc": "2026-10-26T20:58:39.961116+00:00",
+    "finished_at_utc": "2026-10-26T20:58:40.613539+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-69dab8f89c9b411981a62b2a92c00c6a",
+    "raw_output_sha256": "b552e96fc3f0381ed7dbeb79951401055a66b4bf8c26e9b9a50d1860de745c65"
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "started_at_utc": "2026-10-26T20:58:40.668019+00:00",
+    "finished_at_utc": "2026-10-26T20:58:40.676385+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-5580adb808574ffbafa0c5cc3f22f6e9",
+    "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "ruff",
+      "format",
+      "src/dbresilience/backup.py",
+      "tests/unit/test_phase3_backup.py"
+    ],
+    "started_at_utc": "2026-10-26T20:59:51.289785+00:00",
+    "finished_at_utc": "2026-10-26T20:59:51.340943+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-56a7b8fa3332412da341fde9779e88ea",
+    "raw_output_sha256": "10869b88a75066aa23546ef1f95fcd4678c3fb92a56ed46ef91688052b67976a"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "ruff",
+      "check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "started_at_utc": "2026-10-26T20:59:51.436227+00:00",
+    "finished_at_utc": "2026-10-26T20:59:51.519449+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-3ce3c812272e4acdb4ebebce42aec297",
+    "raw_output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "public_output": "docs/evidence/phase3a/ruff-check.txt",
+    "public_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "ruff",
+      "format",
+      "--check",
+      "src",
+      "tests",
+      "scripts"
+    ],
+    "started_at_utc": "2026-10-26T20:59:51.580284+00:00",
+    "finished_at_utc": "2026-10-26T20:59:51.627279+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-8c0cb97c648d4850be0af2023c199e87",
+    "raw_output_sha256": "d29644cebc037e2a733db225b8964bef215b4d0e037a4d4d2ce1aeb46f05a78c",
+    "public_output": "docs/evidence/phase3a/ruff-format.txt",
+    "public_sha256": "d29644cebc037e2a733db225b8964bef215b4d0e037a4d4d2ce1aeb46f05a78c"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "tests/unit",
+      "-q",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "started_at_utc": "2026-10-26T20:59:51.829524+00:00",
+    "finished_at_utc": "2026-10-26T20:59:54.426564+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-345b7b8832ed4033b7da8eb9d42c6d42",
+    "raw_output_sha256": "cccd56fdd32b143f1bb503553278ecac0039e062a1a205b709b15f71af233bf2",
+    "public_output": "docs/evidence/phase3a/unit-output.txt",
+    "public_sha256": "cccd56fdd32b143f1bb503553278ecac0039e062a1a205b709b15f71af233bf2"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "tests/unit/test_phase3_backup.py",
+      "tests/unit/test_phase3_safety.py",
+      "tests/unit/test_phase3_recovery.py",
+      "-v",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "started_at_utc": "2026-10-26T20:59:51.833029+00:00",
+    "finished_at_utc": "2026-10-26T20:59:52.559228+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-bc58d6c1cc0143648309e61e84f515bf",
+    "raw_output_sha256": "0678e1b47c155289ccadbffc1336f0f3ce90c5d975d1cd0d9e32ce434073724c",
+    "public_output": "docs/evidence/phase3a/phase3-unit-output.txt",
+    "public_sha256": "2d342d459e8e4f04f0468f928ed22678b57bda28d597a15b262f282e7e93ff65"
+  },
+  {
+    "argv": [
+      "git",
+      "rev-list",
+      "--parents",
+      "-n",
+      "1",
+      "4d278e6cd3b76d6f8c1c34e0a744cbf2ebff069f"
+    ],
+    "started_at_utc": "2026-10-26T21:00:29.114528+00:00",
+    "finished_at_utc": "2026-10-26T21:00:29.117527+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-73a2b0e5c0f24e9392774e32cd0bc319",
+    "raw_output_sha256": "96a50d3a7bd94aad102fbaf6e7cbe830a9745e3b46545f85b80ad3dbff9c3a91"
+  },
+  {
+    "argv": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "9c3257e6220da2e6cce65465a380182f45009b32",
+      "4d278e6cd3b76d6f8c1c34e0a744cbf2ebff069f"
+    ],
+    "started_at_utc": "2026-10-26T21:00:29.176039+00:00",
+    "finished_at_utc": "2026-10-26T21:00:29.179329+00:00",
+    "exit_code": 1,
+    "private_capture": ".local/phase3/command-ad89eda6fc7841a29a4d7d0d98a5549d",
+    "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--name-status",
+      "9c3257e6220da2e6cce65465a380182f45009b32",
+      "4d278e6cd3b76d6f8c1c34e0a744cbf2ebff069f"
+    ],
+    "started_at_utc": "2026-10-26T21:00:39.825033+00:00",
+    "finished_at_utc": "2026-10-26T21:00:39.828423+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-46819971111346149c614181a37c26ac",
+    "raw_output_sha256": "1d063ddff7e400facf180bacecc12e4fc6e7547e7477fdbcbc5a82f62ed1b3b0"
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD",
+      "main",
+      "origin/main"
+    ],
+    "started_at_utc": "2026-10-26T21:00:39.892078+00:00",
+    "finished_at_utc": "2026-10-26T21:00:39.894239+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-d229eb23c20846c29006a41f2ccc8fef",
+    "raw_output_sha256": "f54ea9fb80f700b352f62f29377a83212788186349619f30e86a6fe71e469df1"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      ".local/phase3/static_checks.py"
+    ],
+    "started_at_utc": "2026-10-26T21:01:33.033765+00:00",
+    "finished_at_utc": "2026-10-26T21:01:33.405612+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-fdefdbcda5a9401eb103a5ebd4a6a571",
+    "raw_output_sha256": "25634533b3b7fc648fd09a8546308e3ec0a9aad75a1ac5dd37f95280e4ea8a06"
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--short",
+      "--branch"
+    ],
+    "started_at_utc": "2026-10-26T21:01:33.474595+00:00",
+    "finished_at_utc": "2026-10-26T21:01:33.480261+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-ff3413a252be4b14bbd8df15d46d58fc",
+    "raw_output_sha256": "9a36dcf1ce57952a04e603d12934262472ea73a3d218f23ac5bfd7d490cd871d",
+    "public_output": "docs/evidence/phase3a/git-status.txt",
+    "public_sha256": "9a36dcf1ce57952a04e603d12934262472ea73a3d218f23ac5bfd7d490cd871d"
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--cached",
+      "--exit-code"
+    ],
+    "started_at_utc": "2026-10-26T21:01:33.544472+00:00",
+    "finished_at_utc": "2026-10-26T21:01:33.549354+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-b3b801a4109541089b15e3f980bcee63",
+    "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "public_output": "docs/evidence/phase3a/index-diff.txt",
+    "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "started_at_utc": "2026-10-26T21:01:33.608607+00:00",
+    "finished_at_utc": "2026-10-26T21:01:33.617481+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-4ede5cd70aad4b72a395a7c9ed017d90",
+    "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      ".local/phase3/static_checks.py"
+    ],
+    "started_at_utc": "2026-10-26T21:03:11.332257+00:00",
+    "finished_at_utc": "2026-10-26T21:03:11.736137+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-8575bb79ee38490cb6dbee02bceacf72",
+    "raw_output_sha256": "25634533b3b7fc648fd09a8546308e3ec0a9aad75a1ac5dd37f95280e4ea8a06",
+    "public_output": "docs/evidence/phase3a/static-checks.txt",
+    "public_sha256": "25634533b3b7fc648fd09a8546308e3ec0a9aad75a1ac5dd37f95280e4ea8a06"
+  },
+  {
+    "argv": [
+      ".venv/bin/python",
+      "-B",
+      "scripts/check_secrets.py",
+      "--env-file",
+      ".local/phase2/.env",
+      "--env-file",
+      ".local/fresh-phase1/.env"
+    ],
+    "started_at_utc": "2026-10-26T21:03:11.800401+00:00",
+    "finished_at_utc": "2026-10-26T21:03:12.458872+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-efd260ad4b984d19a3ca06658d35aba9",
+    "raw_output_sha256": "b552e96fc3f0381ed7dbeb79951401055a66b4bf8c26e9b9a50d1860de745c65",
+    "public_output": "docs/evidence/phase3a/secret-scan.txt",
+    "public_sha256": "b552e96fc3f0381ed7dbeb79951401055a66b4bf8c26e9b9a50d1860de745c65"
+  },
+  {
+    "argv": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "started_at_utc": "2026-10-26T21:03:12.509822+00:00",
+    "finished_at_utc": "2026-10-26T21:03:12.514535+00:00",
+    "exit_code": 0,
+    "private_capture": ".local/phase3/command-442bb64ced04461a8b63bedf3202d705",
+    "raw_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "public_output": "docs/evidence/phase3a/diff-check.txt",
+    "public_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

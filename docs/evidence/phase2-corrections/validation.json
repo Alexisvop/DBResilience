@@ -1,0 +1,78 @@
+{
+  "utc_timestamp": "2026-10-25T18:09:01.249209+00:00",
+  "scope": "static corrective closure; no resource access",
+  "probe_sha256": "b71f317d559f79144b4f97d80ca789e066499da4c9665b90b515174174a7179e",
+  "git": {
+    "branch": "Fase_2",
+    "head": "e5bd1d8761d94fc5ab32dd6fd7f03bcc5a93a8a8",
+    "main": "a390c8da9a31dd3f1871b637493d6f59d1545195",
+    "origin_phase2": "e5bd1d8761d94fc5ab32dd6fd7f03bcc5a93a8a8",
+    "staged_paths": 0,
+    "modified_tracked_paths": 17,
+    "new_public_paths": 56,
+    "current_public_paths": 391
+  },
+  "preservation": {
+    "baseline_paths": 335,
+    "protected_byte_identical_paths": 288,
+    "historical_phase2_manifest_entries": 334,
+    "historical_run_directories": 10,
+    "historical_run_artifacts": 100,
+    "privacy_derivatives": 40,
+    "provenance_originals": 40,
+    "command_pairs": {
+      "phase2": 24,
+      "phase2-corrections": 19
+    },
+    "specifications_unchanged": true
+  },
+  "security": {
+    "configured_secret_or_prefix_matches": [],
+    "unexpected_personal_path_files": [],
+    "synthetic_test_path_files": [
+      "docs/evidence/phase2-corrections/README.md",
+      "tests/unit/test_phase2_outcomes_privacy_paths.py"
+    ],
+    "ignored_private_paths": {
+      ".local/phase2/.env": true,
+      ".venv/pyvenv.cfg": true,
+      "PROJECT_SPEC.md": true
+    },
+    "public_symlinks": 0,
+    "private_key_header_files": []
+  },
+  "local_markdown_file_links_checked": 230,
+  "local_heading_links_checked": 2,
+  "broken_local_links": [],
+  "tracked_diff_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limitations": [
+    "No live Docker or PostgreSQL verification",
+    "No network, SQL, restart, reset or SIGKILL",
+    "Historical integration results do not validate corrected runtime",
+    "Private baseline/original verification requires retained local archives",
+    "Local Markdown targets and heading anchors checked; external destinations not fetched"
+  ],
+  "preserved_terminal_whitespace": [
+    {
+      "path": "docs/evidence/phase2-corrections/commands/unit-complete-97533511-f411-4cf7-8d3b-e7dcc2b6401c/output.txt",
+      "lines": 2
+    },
+    {
+      "path": "docs/evidence/phase2-corrections/commands/unit-regressions-first-53074c21-d22e-48dc-9237-bb656c7f3f82/output.txt",
+      "lines": 20
+    },
+    {
+      "path": "docs/evidence/phase2-corrections/commands/unit-regressions-third-bd2a2b47-10f2-468c-a240-bedfa79cfea2/output.txt",
+      "lines": 8
+    },
+    {
+      "path": "docs/evidence/phase2-corrections/commands/unit-verified-98d05038-8c68-4a0d-a88e-a445416a4557/output.txt",
+      "lines": 2
+    }
+  ],
+  "errors": [],
+  "ok": true
+}

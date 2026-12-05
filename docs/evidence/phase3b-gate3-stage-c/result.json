@@ -1,0 +1,50 @@
+{
+  "after_available_bytes": 23121551360,
+  "argv": [
+    ".venv/bin/python",
+    "scripts/phase3_bootstrap.py",
+    "--post-recovery-b",
+    "--execute"
+  ],
+  "authenticated_sql_readiness": "NOT VERIFIED",
+  "before_available_bytes": 23206592512,
+  "container_id": "e2b6f82f39e85025fafcbf9aac0e84d5543eb4632113d978b610a1fabe3fae50",
+  "create_http": 201,
+  "exit_code": 2,
+  "final_graceful_shutdown": "NOT VERIFIED; still running",
+  "gate4_backup_restore_pitr": "NOT RUN",
+  "head": "ead09aeda49f031dd3aa6e58ff2a3fc91f68425b",
+  "historical_containers_unchanged": true,
+  "historical_unit_qualification": 1319,
+  "initialization": "VERIFIED from initdb/entrypoint logs",
+  "monitor_300_seconds": "NOT RUN",
+  "native_counts": {
+    "containers": 4,
+    "images": 5,
+    "networks": 8,
+    "volumes": 8
+  },
+  "new_unit_run": false,
+  "no_further_signal_or_retry": true,
+  "oom_killed": false,
+  "operator_response_verified": true,
+  "original_controls_and_credentials_preserved": true,
+  "postgresql_version": "18.6 from live server logs",
+  "preservation_error": "bootstrap_lab_network_changed",
+  "reservation_hmac_valid": true,
+  "restart_count": 0,
+  "result": "BLOCKED",
+  "shutdown_http": null,
+  "shutdown_outcome": "UNKNOWN; native client deadline",
+  "source_hash": "5df50479bd754d9190967ee60785f73cfe1dae5e085e35fd19a09ed39c416bd4",
+  "start_http": 204,
+  "state": "running",
+  "system_identifier": "NOT VERIFIED",
+  "volume_metadata_unchanged": true,
+  "volume_sizes": {
+    "dbresilience_phase3_pitr_primary_data": 82393400,
+    "dbresilience_phase3_pitr_recovery_data": 0,
+    "dbresilience_phase3_pitr_repository": 0,
+    "dbresilience_phase3_pitr_wal_archive": 0
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "artifacts": [
+    {
+      "path": "docs/evidence/phase2/runs/CR-02-feaf8a44-48c9-4526-985f-06e727db9993/after.json",
+      "sha256": "5eadf3e1960def2b40ec50d84a843ba6bbd6312644e8eae8ce86a25a64e710ba"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-02-feaf8a44-48c9-4526-985f-06e727db9993/before.json",
+      "sha256": "52e51eaf3eff1f1cdea2ad626ebedc16be1a7028a3894a1623308abac360b597"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-02-feaf8a44-48c9-4526-985f-06e727db9993/events.jsonl",
+      "sha256": "2e8ed15823e6fe2a6723628c5b162b7fb8115c0e4830e6c637b75d523666f936"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-02-feaf8a44-48c9-4526-985f-06e727db9993/fault.json",
+      "sha256": "1f5b68c75ae6bb8805323ee3a34f71f01aff59bc605838076ddaea0ddfbb5b05"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-02-feaf8a44-48c9-4526-985f-06e727db9993/initial.json",
+      "sha256": "d8125ac0953cddda5d3785fc8d6f4eeb209ae2d8a9812774e7bd19dd4d4d7950"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-02-feaf8a44-48c9-4526-985f-06e727db9993/pre-crash.json",
+      "sha256": "5eadf3e1960def2b40ec50d84a843ba6bbd6312644e8eae8ce86a25a64e710ba"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-02-feaf8a44-48c9-4526-985f-06e727db9993/recovered-before-reconciliation.json",
+      "sha256": "5eadf3e1960def2b40ec50d84a843ba6bbd6312644e8eae8ce86a25a64e710ba"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-02-feaf8a44-48c9-4526-985f-06e727db9993/recovery-logs.json",
+      "sha256": "84c8affbe86f9d3a630fd245fa870c80e7f30910354b56a7a8d5a15a75fcfb4e"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-02-feaf8a44-48c9-4526-985f-06e727db9993/result.json",
+      "sha256": "b68ec75df9daca7009d5ba9de249f3cf559c57b871db9a8b0dbb17dea7d96c2f"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-02-feaf8a44-48c9-4526-985f-06e727db9993/sha256.json",
+      "sha256": "d235428aa42cd1f8d4e1320c23aa04d0f00f2b145a27a924973a1e97b8b8be14"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-02-feaf8a44-48c9-4526-985f-06e727db9993/summary.md",
+      "sha256": "ca40ba7fa3b37f1b56949b2ab1c6cada3bc5106f07b87dfe7f0cd66aa09be96b"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-02-feaf8a44-48c9-4526-985f-06e727db9993/wal-after.json",
+      "sha256": "d9234dc316631fd739d57eee546121ec73cc5c6c2e8c9e1ff4815b363e71f0ea"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-02-feaf8a44-48c9-4526-985f-06e727db9993/wal-before.json",
+      "sha256": "2c704422ed8cc797fe76199fa4eb1c70f77988cfdf2810cbf3ac3789bcf650b0"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-02-feaf8a44-48c9-4526-985f-06e727db9993/wal-pre-crash.json",
+      "sha256": "08bea8d0d42fa8fa04eae01f585c324f828a32be79b076936e097f1bba2cf9ec"
+    }
+  ],
+  "checks": {},
+  "failure_method": null,
+  "finished_at_utc": "2026-10-25T02:34:00.649469Z",
+  "integrity_checks": {
+    "accounts": 10,
+    "initial_total_cents": 1000000,
+    "negative_accounts": 0,
+    "ok": true,
+    "total_cents": 1000000,
+    "transfers": 13,
+    "unbalanced_transfers": 0,
+    "unreconciled_accounts": 0
+  },
+  "measurements": [
+    {
+      "definition": "client-acknowledged synthetic transfers in the run",
+      "name": "acknowledged_transfers",
+      "unit": "count",
+      "value": 3
+    },
+    {
+      "definition": "not recorded by this run",
+      "name": "recovery_duration",
+      "unit": "ms",
+      "value": null
+    }
+  ],
+  "notes": [
+    "Container SIGKILL does not simulate power loss, disk failure or lost kernel caches.",
+    "Workload final COMMITs were gated before send; actual ambiguous network ACK loss was not reproduced.",
+    "Raw run status; see the scenario verdict for the current assessment."
+  ],
+  "phase": 2,
+  "postgres_version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+  "run_id": "feaf8a44-48c9-4526-985f-06e727db9993",
+  "scenario_id": "CR-02",
+  "schema_version": 1,
+  "source_commit": "a390c8da9a31dd3f1871b637493d6f59d1545195",
+  "started_at_utc": "2026-10-25T02:33:53.457084Z",
+  "status": "passed",
+  "status_reason": null,
+  "target": null,
+  "tooling": {
+    "image_digest": "sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc"
+  },
+  "working_tree_dirty": true
+}

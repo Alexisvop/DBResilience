@@ -1,0 +1,112 @@
+{
+  "artifacts": [
+    {
+      "path": "docs/evidence/replication/primary-log-tail.txt",
+      "sha256": "e8cbb536276c4f6d76b2297e787d53d6f025cff3ab66b7c44132fe47bd0efce9"
+    },
+    {
+      "path": "docs/evidence/replication/repl02.json",
+      "sha256": "9d69f17965cc4d90cbf2f5e79a11f86a682772f6da5b956d97ce283b57addfbb"
+    },
+    {
+      "path": "docs/evidence/replication/standby-log.txt",
+      "sha256": "0b2cd284fdb6a28744f1e8b6769df654e00eef1fb53ff104de55cce0ab37bde7"
+    }
+  ],
+  "checks": {
+    "fenced_before_promotion": true,
+    "first_write_ok": true,
+    "integrity_ok": true,
+    "load_active_at_failure": true,
+    "promoted": true,
+    "single_writer": true,
+    "timeline_advanced": true
+  },
+  "failure_method": "docker kill -s KILL of the primary under synthetic load",
+  "finished_at_utc": "2026-12-05T15:51:24.965525Z",
+  "integrity_checks": {
+    "accounts": 10,
+    "initial_total_cents": 1000000,
+    "negative_accounts": 0,
+    "ok": true,
+    "total_cents": 1000000,
+    "transfers": 167,
+    "unbalanced_transfers": 0,
+    "unreconciled_accounts": 0
+  },
+  "measurements": [
+    {
+      "definition": "ACKed before the kill",
+      "name": "acknowledged_transfers",
+      "unit": "count",
+      "value": 140
+    },
+    {
+      "definition": "ACKed transfers missing on the promoted standby (observed RPO)",
+      "name": "excluded_acknowledged_transfers",
+      "unit": "count",
+      "value": 0
+    },
+    {
+      "definition": "commit outcome unknown",
+      "name": "uncertain_transfers",
+      "unit": "count",
+      "value": 0
+    },
+    {
+      "definition": "new primary timeline",
+      "name": "timeline_after",
+      "unit": "id",
+      "value": 2
+    },
+    {
+      "definition": "includes a 1 s pause",
+      "name": "kill_to_fenced",
+      "unit": "s",
+      "value": 1.2258
+    },
+    {
+      "definition": "replay drain",
+      "name": "fenced_to_drained",
+      "unit": "s",
+      "value": 0.0148
+    },
+    {
+      "definition": "mostly the 3 s reachability-probe timeout; pg_promote about 0.12 s",
+      "name": "drained_to_promoted",
+      "unit": "s",
+      "value": 3.3477
+    },
+    {
+      "definition": "first validated write on the new primary",
+      "name": "promoted_to_first_write",
+      "unit": "s",
+      "value": 0.043
+    },
+    {
+      "definition": "kill decision until validated write; excludes failure detection",
+      "name": "total_rto",
+      "unit": "s",
+      "value": 4.856
+    }
+  ],
+  "notes": [
+    "run from an uncommitted working tree; evidence committed in 89923649545776a4de7e46beaa55fea08096b1c1",
+    "postgres_version not captured by the run; image pins 18.6"
+  ],
+  "phase": 4,
+  "postgres_version": null,
+  "run_id": "20261205T155113Z-repl02-598265",
+  "scenario_id": "REPL-02",
+  "schema_version": 1,
+  "source_commit": null,
+  "started_at_utc": "2026-12-05T15:51:13.675674Z",
+  "status": "passed",
+  "status_reason": null,
+  "target": null,
+  "tooling": {
+    "image": "dbresilience-repl:pg18.6",
+    "replication": "asynchronous"
+  },
+  "working_tree_dirty": true
+}

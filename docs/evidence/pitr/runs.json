@@ -1,0 +1,554 @@
+[
+  {
+    "run_id": "20261205T152653Z-up-f70228",
+    "command": "up",
+    "status": "passed",
+    "started_utc": "2026-12-05T15:26:53.768914Z",
+    "finished_utc": "2026-12-05T15:26:59.968010Z",
+    "error": null,
+    "events": [
+      {
+        "event": "primary-up",
+        "utc": "2026-12-05T15:26:59.772241Z",
+        "exit_code": 0,
+        "seconds": 5.958
+      }
+    ]
+  },
+  {
+    "run_id": "20261205T152702Z-stanza-add0c2",
+    "command": "stanza",
+    "status": "passed",
+    "started_utc": "2026-12-05T15:27:02.259802Z",
+    "finished_utc": "2026-12-05T15:27:03.009829Z",
+    "error": null,
+    "events": [
+      {
+        "event": "pgbackrest-stanza-create",
+        "utc": "2026-12-05T15:27:02.526365Z",
+        "exit_code": 0,
+        "seconds": 0.154
+      },
+      {
+        "event": "pgbackrest-check",
+        "utc": "2026-12-05T15:27:02.988454Z",
+        "exit_code": 0,
+        "seconds": 0.462
+      }
+    ]
+  },
+  {
+    "run_id": "20261205T152707Z-backup-6afda1",
+    "command": "backup",
+    "status": "passed",
+    "started_utc": "2026-12-05T15:27:07.961538Z",
+    "finished_utc": "2026-12-05T15:27:12.933610Z",
+    "error": null,
+    "events": [
+      {
+        "event": "backup-started",
+        "utc": "2026-12-05T15:27:08.120030Z"
+      },
+      {
+        "event": "pgbackrest-full",
+        "utc": "2026-12-05T15:27:12.379328Z",
+        "exit_code": 0,
+        "seconds": 4.259
+      },
+      {
+        "event": "backup-finished",
+        "utc": "2026-12-05T15:27:12.379357Z"
+      },
+      {
+        "event": "pgbackrest-info",
+        "utc": "2026-12-05T15:27:12.494541Z",
+        "exit_code": 0,
+        "seconds": 0.115
+      },
+      {
+        "event": "pgbackrest-verify",
+        "utc": "2026-12-05T15:27:12.932913Z",
+        "exit_code": 0,
+        "seconds": 0.438
+      }
+    ]
+  },
+  {
+    "run_id": "20261205T152707Z-seed-c94b3c",
+    "command": "seed",
+    "status": "passed",
+    "started_utc": "2026-12-05T15:27:07.422628Z",
+    "finished_utc": "2026-12-05T15:27:07.690195Z",
+    "error": null,
+    "events": [
+      {
+        "event": "rng-seed",
+        "utc": "2026-12-05T15:27:07.555973Z"
+      }
+    ]
+  },
+  {
+    "run_id": "20261205T152715Z-bk01-9b4493",
+    "command": "bk01",
+    "status": "failed",
+    "started_utc": "2026-12-05T15:27:15.620924Z",
+    "finished_utc": "2026-12-05T15:27:16.880384Z",
+    "error": "pgbackrest-restore_failed_exit_31",
+    "events": [
+      {
+        "event": "recovery-decision",
+        "utc": "2026-12-05T15:27:15.621138Z"
+      },
+      {
+        "event": "destination-check",
+        "utc": "2026-12-05T15:27:16.234359Z",
+        "exit_code": 0,
+        "seconds": 0.474
+      },
+      {
+        "event": "pgbackrest-info",
+        "utc": "2026-12-05T15:27:16.359639Z",
+        "exit_code": 0,
+        "seconds": 0.102
+      },
+      {
+        "event": "restore-started",
+        "utc": "2026-12-05T15:27:16.402454Z"
+      },
+      {
+        "event": "pgbackrest-restore",
+        "utc": "2026-12-05T15:27:16.880343Z",
+        "exit_code": 31,
+        "seconds": 0.478
+      }
+    ]
+  },
+  {
+    "run_id": "20261205T152804Z-bk01-d64e42",
+    "command": "bk01",
+    "status": "passed",
+    "started_utc": "2026-12-05T15:28:04.648230Z",
+    "finished_utc": "2026-12-05T15:28:15.017374Z",
+    "error": null,
+    "events": [
+      {
+        "event": "recovery-decision",
+        "utc": "2026-12-05T15:28:04.648433Z"
+      },
+      {
+        "event": "destination-check",
+        "utc": "2026-12-05T15:28:05.424043Z",
+        "exit_code": 0,
+        "seconds": 0.599
+      },
+      {
+        "event": "pgbackrest-info",
+        "utc": "2026-12-05T15:28:05.595172Z",
+        "exit_code": 0,
+        "seconds": 0.131
+      },
+      {
+        "event": "restore-started",
+        "utc": "2026-12-05T15:28:05.654177Z"
+      },
+      {
+        "event": "pgbackrest-restore",
+        "utc": "2026-12-05T15:28:07.386806Z",
+        "exit_code": 0,
+        "seconds": 1.733
+      },
+      {
+        "event": "restore-finished",
+        "utc": "2026-12-05T15:28:07.386857Z"
+      },
+      {
+        "event": "restored-auto-conf",
+        "utc": "2026-12-05T15:28:08.086755Z",
+        "exit_code": 0,
+        "seconds": 0.7
+      },
+      {
+        "event": "recovery-up",
+        "utc": "2026-12-05T15:28:14.169144Z",
+        "exit_code": 0,
+        "seconds": 6.082
+      },
+      {
+        "event": "recovery-paused",
+        "utc": "2026-12-05T15:28:14.241611Z"
+      },
+      {
+        "event": "validated",
+        "utc": "2026-12-05T15:28:14.282407Z"
+      },
+      {
+        "event": "logs-dbresilience_pitr-recovery-1",
+        "utc": "2026-12-05T15:28:14.308175Z",
+        "exit_code": 0,
+        "seconds": 0.026
+      },
+      {
+        "event": "recovery-stop",
+        "utc": "2026-12-05T15:28:15.017279Z",
+        "exit_code": 0,
+        "seconds": 0.709
+      }
+    ]
+  },
+  {
+    "run_id": "20261205T152820Z-reset-recovery-b53cb6",
+    "command": "reset-recovery",
+    "status": "passed",
+    "started_utc": "2026-12-05T15:28:20.945077Z",
+    "finished_utc": "2026-12-05T15:28:21.321776Z",
+    "error": null,
+    "events": [
+      {
+        "event": "remove-disposable-containers",
+        "utc": "2026-12-05T15:28:21.109780Z",
+        "exit_code": 0,
+        "seconds": 0.165
+      },
+      {
+        "event": "remove-volume-recovery_data",
+        "utc": "2026-12-05T15:28:21.186026Z",
+        "exit_code": 0,
+        "seconds": 0.049
+      }
+    ]
+  },
+  {
+    "run_id": "20261205T152821Z-pitr01-a877c0",
+    "command": "pitr01",
+    "status": "passed",
+    "started_utc": "2026-12-05T15:28:21.568393Z",
+    "finished_utc": "2026-12-05T15:28:33.036530Z",
+    "error": null,
+    "events": [
+      {
+        "event": "rng-seed",
+        "utc": "2026-12-05T15:28:21.703531Z"
+      },
+      {
+        "event": "rng-seed",
+        "utc": "2026-12-05T15:28:21.953043Z"
+      },
+      {
+        "event": "synthetic-damage",
+        "utc": "2026-12-05T15:28:22.088924Z"
+      },
+      {
+        "event": "pgbackrest-check",
+        "utc": "2026-12-05T15:28:22.397117Z",
+        "exit_code": 0,
+        "seconds": 0.273
+      },
+      {
+        "event": "recovery-decision",
+        "utc": "2026-12-05T15:28:22.414535Z"
+      },
+      {
+        "event": "destination-check",
+        "utc": "2026-12-05T15:28:23.182156Z",
+        "exit_code": 0,
+        "seconds": 0.596
+      },
+      {
+        "event": "pgbackrest-info",
+        "utc": "2026-12-05T15:28:23.372471Z",
+        "exit_code": 0,
+        "seconds": 0.156
+      },
+      {
+        "event": "restore-started",
+        "utc": "2026-12-05T15:28:23.419705Z"
+      },
+      {
+        "event": "pgbackrest-restore",
+        "utc": "2026-12-05T15:28:25.197514Z",
+        "exit_code": 0,
+        "seconds": 1.778
+      },
+      {
+        "event": "restore-finished",
+        "utc": "2026-12-05T15:28:25.197560Z"
+      },
+      {
+        "event": "restored-auto-conf",
+        "utc": "2026-12-05T15:28:25.937322Z",
+        "exit_code": 0,
+        "seconds": 0.74
+      },
+      {
+        "event": "recovery-up",
+        "utc": "2026-12-05T15:28:32.056388Z",
+        "exit_code": 0,
+        "seconds": 6.119
+      },
+      {
+        "event": "recovery-paused",
+        "utc": "2026-12-05T15:28:32.120755Z"
+      },
+      {
+        "event": "validated",
+        "utc": "2026-12-05T15:28:32.159680Z"
+      },
+      {
+        "event": "logs-dbresilience_pitr-recovery-1",
+        "utc": "2026-12-05T15:28:32.189365Z",
+        "exit_code": 0,
+        "seconds": 0.03
+      },
+      {
+        "event": "recovery-stop",
+        "utc": "2026-12-05T15:28:33.036388Z",
+        "exit_code": 0,
+        "seconds": 0.847
+      }
+    ]
+  },
+  {
+    "run_id": "20261205T152837Z-reset-recovery-0fb2b6",
+    "command": "reset-recovery",
+    "status": "passed",
+    "started_utc": "2026-12-05T15:28:37.881826Z",
+    "finished_utc": "2026-12-05T15:28:38.274258Z",
+    "error": null,
+    "events": [
+      {
+        "event": "remove-disposable-containers",
+        "utc": "2026-12-05T15:28:38.048155Z",
+        "exit_code": 0,
+        "seconds": 0.166
+      },
+      {
+        "event": "remove-volume-recovery_data",
+        "utc": "2026-12-05T15:28:38.130491Z",
+        "exit_code": 0,
+        "seconds": 0.059
+      }
+    ]
+  },
+  {
+    "run_id": "20261205T152838Z-pitr02-52bebe",
+    "command": "pitr02",
+    "status": "failed",
+    "started_utc": "2026-12-05T15:28:38.533239Z",
+    "finished_utc": "2026-12-05T15:28:45.221914Z",
+    "error": null,
+    "events": [
+      {
+        "event": "destination-check",
+        "utc": "2026-12-05T15:28:39.453354Z",
+        "exit_code": 0,
+        "seconds": 0.698
+      },
+      {
+        "event": "pitr02-copy",
+        "utc": "2026-12-05T15:28:40.235633Z",
+        "exit_code": 0,
+        "seconds": 0.734
+      },
+      {
+        "event": "pitr02-delete-segment",
+        "utc": "2026-12-05T15:28:40.790373Z",
+        "exit_code": 0,
+        "seconds": 0.501
+      },
+      {
+        "event": "pgbackrest-info",
+        "utc": "2026-12-05T15:28:40.905371Z",
+        "exit_code": 0,
+        "seconds": 0.115
+      },
+      {
+        "event": "pgbackrest-restore-from-copy",
+        "utc": "2026-12-05T15:28:42.718683Z",
+        "exit_code": 0,
+        "seconds": 1.656
+      },
+      {
+        "event": "pitr02-start",
+        "utc": "2026-12-05T15:28:43.127460Z",
+        "exit_code": 0,
+        "seconds": 0.409
+      },
+      {
+        "event": "logs-dbresilience_pitr-pitr02-1",
+        "utc": "2026-12-05T15:28:45.221744Z",
+        "exit_code": 0,
+        "seconds": 0.032
+      }
+    ]
+  },
+  {
+    "run_id": "20261205T152929Z-pitr02-5b3c3a",
+    "command": "pitr02",
+    "status": "passed",
+    "started_utc": "2026-12-05T15:29:29.939254Z",
+    "finished_utc": "2026-12-05T15:29:36.508734Z",
+    "error": null,
+    "events": [
+      {
+        "event": "destination-check",
+        "utc": "2026-12-05T15:29:30.755041Z",
+        "exit_code": 0,
+        "seconds": 0.587
+      },
+      {
+        "event": "pitr02-copy",
+        "utc": "2026-12-05T15:29:31.407032Z",
+        "exit_code": 0,
+        "seconds": 0.621
+      },
+      {
+        "event": "pitr02-delete-segment",
+        "utc": "2026-12-05T15:29:32.015818Z",
+        "exit_code": 0,
+        "seconds": 0.553
+      },
+      {
+        "event": "pgbackrest-info",
+        "utc": "2026-12-05T15:29:32.139824Z",
+        "exit_code": 0,
+        "seconds": 0.124
+      },
+      {
+        "event": "pgbackrest-restore-from-copy",
+        "utc": "2026-12-05T15:29:33.969946Z",
+        "exit_code": 0,
+        "seconds": 1.668
+      },
+      {
+        "event": "pitr02-start",
+        "utc": "2026-12-05T15:29:34.407028Z",
+        "exit_code": 0,
+        "seconds": 0.437
+      },
+      {
+        "event": "logs-dbresilience_pitr-pitr02-1",
+        "utc": "2026-12-05T15:29:36.508563Z",
+        "exit_code": 0,
+        "seconds": 0.03
+      }
+    ]
+  },
+  {
+    "run_id": "20261205T152929Z-reset-recovery-ef5f8f",
+    "command": "reset-recovery",
+    "status": "passed",
+    "started_utc": "2026-12-05T15:29:29.210082Z",
+    "finished_utc": "2026-12-05T15:29:29.685618Z",
+    "error": null,
+    "events": [
+      {
+        "event": "remove-disposable-containers",
+        "utc": "2026-12-05T15:29:29.382294Z",
+        "exit_code": 0,
+        "seconds": 0.172
+      },
+      {
+        "event": "remove-volume-recovery_data",
+        "utc": "2026-12-05T15:29:29.469357Z",
+        "exit_code": 0,
+        "seconds": 0.058
+      },
+      {
+        "event": "remove-volume-pitr02_repository",
+        "utc": "2026-12-05T15:29:29.548761Z",
+        "exit_code": 0,
+        "seconds": 0.056
+      },
+      {
+        "event": "remove-volume-pitr02_wal_archive",
+        "utc": "2026-12-05T15:29:29.606246Z",
+        "exit_code": 0,
+        "seconds": 0.03
+      }
+    ]
+  },
+  {
+    "run_id": "20261205T152942Z-archive-fail-ac4b24",
+    "command": "archive-fail",
+    "status": "passed",
+    "started_utc": "2026-12-05T15:29:42.555230Z",
+    "finished_utc": "2026-12-05T15:29:47.034974Z",
+    "error": null,
+    "events": [
+      {
+        "event": "archive-dir-modes",
+        "utc": "2026-12-05T15:29:42.766609Z",
+        "exit_code": 0,
+        "seconds": 0.11
+      },
+      {
+        "event": "archive-lock",
+        "utc": "2026-12-05T15:29:42.892961Z",
+        "exit_code": 0,
+        "seconds": 0.111
+      },
+      {
+        "event": "archive-lock",
+        "utc": "2026-12-05T15:29:43.005047Z",
+        "exit_code": 0,
+        "seconds": 0.112
+      },
+      {
+        "event": "archive-lock",
+        "utc": "2026-12-05T15:29:43.110588Z",
+        "exit_code": 0,
+        "seconds": 0.105
+      },
+      {
+        "event": "rng-seed",
+        "utc": "2026-12-05T15:29:43.110623Z"
+      },
+      {
+        "event": "archive-unlock",
+        "utc": "2026-12-05T15:29:44.369136Z",
+        "exit_code": 0,
+        "seconds": 0.12
+      },
+      {
+        "event": "archive-unlock",
+        "utc": "2026-12-05T15:29:44.478627Z",
+        "exit_code": 0,
+        "seconds": 0.109
+      },
+      {
+        "event": "archive-unlock",
+        "utc": "2026-12-05T15:29:44.588378Z",
+        "exit_code": 0,
+        "seconds": 0.11
+      },
+      {
+        "event": "archive-dir-modes-after",
+        "utc": "2026-12-05T15:29:44.702275Z",
+        "exit_code": 0,
+        "seconds": 0.114
+      },
+      {
+        "event": "pgbackrest-check",
+        "utc": "2026-12-05T15:29:47.034864Z",
+        "exit_code": 0,
+        "seconds": 0.289
+      }
+    ]
+  },
+  {
+    "run_id": "20261205T152952Z-down-74ed1a",
+    "command": "down",
+    "status": "passed",
+    "started_utc": "2026-12-05T15:29:52.195881Z",
+    "finished_utc": "2026-12-05T15:29:52.556083Z",
+    "error": null,
+    "events": [
+      {
+        "event": "stop",
+        "utc": "2026-12-05T15:29:52.556021Z",
+        "exit_code": 0,
+        "seconds": 0.36
+      }
+    ]
+  }
+]

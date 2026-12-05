@@ -1,0 +1,86 @@
+# Sanitized historical derivative S15; not unmodified raw execution output. Original input: docs/evidence/fresh-phase1-20261024/bootstrap/compose-rendered.txt. See the provenance catalog in docs/evidence/sanitized/. Personal paths are project-relative or <USER_HOME>; unrelated resources/ports use stable placeholders. Commands assume the project root; statuses, timestamps, counts, lab identities and money are preserved.
+
+{
+  "name": "dbresilience_fresh_phase1_20261024",
+  "networks": {
+    "lab": {
+      "name": "dbresilience_fresh_phase1_20261024_lab",
+      "driver": "bridge",
+      "ipam": {}
+    }
+  },
+  "services": {
+    "postgres": {
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "DBR_APP_PASSWORD": "[REDACTED]",
+        "DBR_LAB_TOKEN": "[REDACTED]",
+        "DBR_PROJECT": "dbresilience_fresh_phase1_20261024",
+        "POSTGRES_DB": "dbresilience",
+        "POSTGRES_INITDB_ARGS": "--auth-host=scram-sha-256 --auth-local=scram-sha-256",
+        "POSTGRES_PASSWORD": "[REDACTED]",
+        "POSTGRES_USER": "dbresilience_admin"
+      },
+      "image": "postgres:18.6-bookworm@sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc",
+      "labels": {
+        "org.dbresilience.scope": "phase1"
+      },
+      "mem_limit": "536870912",
+      "networks": {
+        "lab": null
+      },
+      "shm_size": "134217728",
+      "stop_grace_period": "2m0s",
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "pgdata",
+          "target": "/var/lib/postgresql",
+          "volume": {}
+        },
+        {
+          "type": "bind",
+          "source": "./infra/postgres/001-bootstrap.sh",
+          "target": "/docker-entrypoint-initdb.d/001-bootstrap.sh",
+          "read_only": true,
+          "bind": {}
+        },
+        {
+          "type": "bind",
+          "source": "./sql",
+          "target": "/opt/dbresilience/sql",
+          "read_only": true,
+          "bind": {}
+        }
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "pg_isready -h 127.0.0.1 -p 5432 -U dbresilience_admin -d dbresilience"
+        ],
+        "timeout": "3s",
+        "interval": "2s",
+        "retries": 30,
+        "start_period": "10s"
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 5432,
+          "published": "55433",
+          "protocol": "tcp"
+        }
+      ]
+    }
+  },
+  "volumes": {
+    "pgdata": {
+      "name": "dbresilience_fresh_phase1_20261024_pgdata",
+      "labels": {
+        "org.dbresilience.scope": "phase1"
+      }
+    }
+  }
+}

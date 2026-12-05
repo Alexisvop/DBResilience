@@ -1,0 +1,72 @@
+{
+  "actual_postgresql_bootstrap": "NOT VERIFIED / NOT RUN",
+  "actual_retirement": "NOT RUN",
+  "available_bytes_after": 18389430272,
+  "available_bytes_before": 18419941376,
+  "bootstrap_authorized": false,
+  "branch": "Fase_3",
+  "delete_path": "/containers/dc023e3823d3b21052fc6c75c7a5b56894943a1436200220ae6b812d689341f8?v=false&force=false&link=false",
+  "delete_requests": 0,
+  "dry_run_exit_code": 0,
+  "execute_invoked": false,
+  "focused_tests": {
+    "passed": 58,
+    "pytest_seconds": 0.38
+  },
+  "four_gate2_volume_sizes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "gate4_backup_restore_pitr": "NOT RUN",
+  "head": "92d29cd16727a151336f293b0cea9cdf711d74a6",
+  "inventory_counts": {
+    "containers": 4,
+    "images": 5,
+    "networks": 8,
+    "volumes": 8
+  },
+  "limitations": [
+    "Docker administrator and host are trusted",
+    "State inspection and DELETE are not atomic",
+    "Unknown results require review; no automatic retry",
+    "Capacity observed, not reserved",
+    "B resolution cannot authorize creation/start"
+  ],
+  "minimum_capacity_bytes": 16106127360,
+  "name": "/dbresilience_phase3_pitr-primary-1",
+  "native_before_after_unchanged": true,
+  "original_hold_and_permit_unchanged": true,
+  "plan_hash": "a656bd73db8658d9462f9230c50d0b31ac7a37efe264334a126546091f1888f6",
+  "real_execution_grants": 0,
+  "real_intent_file": "ABSENT",
+  "real_resolution_file": "ABSENT",
+  "receipt_hmac_verified": true,
+  "restart_count": 0,
+  "result": "READY FOR CONTROLLED RECOVERY B",
+  "ruff_format": 0,
+  "ruff_lint": 0,
+  "source_hash": "7935305e311921b05e10d0f36b6b08ecf954ca81acb3ef8fb103ec245196f1d9",
+  "state": {
+    "Dead": false,
+    "Error": "",
+    "ExitCode": 0,
+    "FinishedAt": "0001-01-01T00:00:00Z",
+    "OOMKilled": false,
+    "Paused": false,
+    "Pid": 0,
+    "Restarting": false,
+    "Running": false,
+    "StartedAt": "0001-01-01T00:00:00Z",
+    "Status": "created"
+  },
+  "target_id": "dc023e3823d3b21052fc6c75c7a5b56894943a1436200220ae6b812d689341f8",
+  "unit_tests": {
+    "failed": 0,
+    "new_cases": 58,
+    "passed": 1232,
+    "pytest_seconds": 5.19,
+    "skipped": 0
+  }
+}

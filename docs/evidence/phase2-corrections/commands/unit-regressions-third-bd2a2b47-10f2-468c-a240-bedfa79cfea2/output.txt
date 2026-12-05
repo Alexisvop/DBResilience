@@ -1,0 +1,200 @@
+........................................................................ [ 23%]
+........................................................................ [ 46%]
+.............F..F....................................................... [ 70%]
+........................FF.............................................. [ 93%]
+....................                                                     [100%]
+=================================== FAILURES ===================================
+_____ test_channel_framing_round_trip_uses_only_a_local_owned_socket_pair ______
+
+    def test_channel_framing_round_trip_uses_only_a_local_owned_socket_pair():
+        first, second = execution.channel_pair()
+        try:
+            with deadline_scope(2):
+                message = {"transfer_id": "synthetic-uuid", "amount_cents": 123}
+>               first.send(message)
+
+tests/unit/test_phase2_deadlines.py:240: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <dbresilience.execution.Channel object at 0x7f83ee507390>
+value = {'transfer_id': 'synthetic-uuid', 'amount_cents': 123}
+
+    def send(self, value):
+        data = json.dumps(value).encode()
+        if len(data) > self.MAX_FRAME:
+            raise ValueError("IPC frame exceeds the bounded message size.")
+        data = memoryview(struct.pack("!I", len(data)) + data)
+        with deadline_scope(30) as budget:
+            while data:
+                if not self._ready(selectors.EVENT_WRITE, budget):
+                    raise DeadlineExpired("IPC send deadline expired.")
+                try:
+>                   sent = self.socket.send(data)
+                           ^^^^^^^^^^^^^^^^^^^^^^
+E                   PermissionError: [Errno 1] Operation not permitted
+
+src/dbresilience/execution.py:162: PermissionError
+____________ test_cleanup_failure_prevents_a_passed_scenario_result ____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f83ee50dda0>
+tmp_path = PosixPath('<PROJECT_ROOT>/.local/phase2-corrections/pytest-third/test_cleanup_failure_prevents_0')
+
+    def test_cleanup_failure_prevents_a_passed_scenario_result(monkeypatch, tmp_path):
+        from dbresilience.owned_clients import CleanupIncomplete
+    
+        key = "11111111-2222-4333-8444-555555555555"
+        record = Mock(value={"run_id": key, "commit_outcomes": [], "known_limitations": []})
+        monkeypatch.setattr(experiments, "Record", lambda *a: record)
+        monkeypatch.setattr(experiments, "verify_target", lambda c: {"image": "postgres@digest"})
+        monkeypatch.setattr(experiments, "snapshot", lambda c: {})
+        wal = [
+            {
+                "server": {"postgres_version": "synthetic"},
+                "settings": [],
+                "positions": {"insert_lsn": "0/1"},
+            },
+            {"positions": {"insert_lsn": "0/2"}},
+        ]
+        monkeypatch.setattr(experiments, "inspect_wal", Mock(side_effect=wal))
+        children = [Mock(exitcode=0), Mock(exitcode=73)]
+        children[0].cleanup.side_effect = CleanupIncomplete("Synthetic cleanup failure")
+        monkeypatch.setattr(experiments, "launch", Mock(side_effect=[(c, Mock()) for c in children]))
+        monkeypatch.setattr(
+            experiments,
+            "wait_ready",
+            lambda *a: ({"commit_sent": False, "uncommitted_ledger_entries": 2}, []),
+        )
+        monkeypatch.setattr(experiments, "assert_open", lambda *a: None)
+        monkeypatch.setattr(experiments, "assert_client_gone", lambda *a: None)
+        monkeypatch.setattr(experiments, "finish_child", lambda *a: [{"event": "unknown"}])
+        monkeypatch.setattr(experiments, "check_extension", lambda *a: None)
+        monkeypatch.setattr(experiments, "verify", lambda c: {"ok": True})
+        with pytest.raises(CleanupIncomplete):
+>           experiments.run_scenario(None, "CR-01", tmp_path)
+
+tests/unit/test_phase2_deadlines.py:295: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/dbresilience/experiments.py:318: in run_scenario
+    return _run_scenario(
+src/dbresilience/experiments.py:569: in _run_scenario
+    raise failure
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+config = None, scenario = 'CR-01'
+directory = PosixPath('<PROJECT_ROOT>/.local/phase2-corrections/pytest-third/test_cleanup_failure_prevents_0')
+execute = False, container = None, cluster = None
+
+    def _run_scenario(config, scenario, directory, *, execute=False, container=None, cluster=None):
+        require(type(scenario) is str and scenario in SCENARIOS, "Unsupported scenario identifier.")
+        require(type(execute) is bool, "Destructive authorization must be an explicit boolean.")
+        if scenario in DESTRUCTIVE_SCENARIOS:
+            require(
+                execute is True and bool(container) and bool(cluster),
+                "Crash scenarios require explicit authorization and both target identifiers.",
+            )
+        target = verify_target(config)
+        if scenario in DESTRUCTIVE_SCENARIOS:
+            require(
+                execute
+                and container == target["container_id"]
+                and cluster == target["cluster_identifier"],
+                "Crash scenarios require opt-in and both explicit enrolled identifiers.",
+            )
+        record = Record(scenario, directory)
+        children = []
+        failure = None
+        try:
+            before = snapshot(config)
+            wal_before = inspect_wal(config)
+            record.save("before.json", before)
+            record.save("wal-before.json", wal_before)
+            record.value.update(
+                {
+                    "target": target,
+                    "postgres_version": wal_before["server"]["postgres_version"],
+                    "docker_image_digest": target["image"].split("@")[1],
+                    "configuration": wal_before["settings"],
+                    "pre_failure_snapshot": "before.json",
+                }
+            )
+            acknowledged = []
+            run_id = record.value["run_id"]
+            record.event("scenario_started", scenario=scenario)
+            if scenario == "WAL-01":
+                for i in range(4):
+                    item = request(run_id, i, amount=100 + i)
+                    require(not apply(config, item)["replayed"], "Unexpected replay.")
+                    acknowledged.append(item)
+                    record.event("acknowledged", request=item)
+                state = snapshot(config)
+                require(apply(config, acknowledged[0])["replayed"], "Idempotent retry failed.")
+                try:
+                    apply(config, request(run_id, 100, amount=2**63 - 1))
+                except transfers.Rejected:
+                    record.event("rejected", reason="insufficient funds")
+                else:
+                    raise AssertionError("Invalid transfer unexpectedly committed.")
+                require(snapshot(config) == state, "Retry or rejection changed committed state.")
+            elif scenario in {"CR-01", "CR-03"}:
+                modes = ("graceful", "abrupt") if scenario == "CR-01" else ("after-driver-ack",)
+                for index, mode in enumerate(modes):
+                    item = request(run_id, index)
+                    process, pipe = launch(config, [item], mode)
+                    children.append((process, pipe))
+                    ready, warmup = wait_ready(process, pipe, record)
+                    require(not warmup, "Unexpected warmup.")
+                    if scenario == "CR-01":
+                        assert_open(config, ready)
+                        require(snapshot(config) == before, "Uncommitted changes became visible.")
+                        messages = finish_child(process, pipe, record, "abort")
+                        require(
+                            process.exitcode == (0 if mode == "graceful" else 73),
+                            "Unexpected client termination.",
+                        )
+>                       assert_client_gone(config, ready["backend_pid"])
+                                                   ^^^^^^^^^^^^^^^^^^^^
+E                       KeyError: 'backend_pid'
+E                       Owned client cleanup failed: CleanupIncomplete
+
+src/dbresilience/experiments.py:390: KeyError
+_______ test_recorder_redacts_actual_synthetic_command_metadata_and_echo _______
+
+tmp_path = PosixPath('<PROJECT_ROOT>/.local/phase2-corrections/pytest-third/test_recorder_redacts_actual_s0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f83ee447000>
+
+    def test_recorder_redacts_actual_synthetic_command_metadata_and_echo(tmp_path, monkeypatch):
+        import json
+        import sys
+    
+>       spec = importlib.util.spec_from_file_location(
+               ^^^^^^^^^
+            "recorder_under_test",
+            Path(__file__).resolve().parents[2] / "scripts/record_phase2_command.py",
+        )
+E       NameError: name 'importlib' is not defined. Did you forget to import 'importlib'?
+
+tests/unit/test_phase2_outcomes_privacy_paths.py:195: NameError
+________ test_parent_swap_during_creation_cannot_write_through_symlink _________
+
+tmp_path = PosixPath('<PROJECT_ROOT>/.local/phase2-corrections/pytest-third/test_parent_swap_during_creati0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f83ee50f460>
+
+    def test_parent_swap_during_creation_cannot_write_through_symlink(tmp_path, monkeypatch):
+        from dbresilience import private_paths
+    
+        root = tmp_path / "project"
+        root.mkdir()
+        (root / ".local").mkdir(mode=0o700)
+        outside = tmp_path / "outside"
+        outside.mkdir()
+>       original_mkdir = os.mkdir
+                         ^^
+E       NameError: name 'os' is not defined. Did you forget to import 'os'?
+
+tests/unit/test_phase2_outcomes_privacy_paths.py:223: NameError
+=========================== short test summary info ============================
+FAILED tests/unit/test_phase2_deadlines.py::test_channel_framing_round_trip_uses_only_a_local_owned_socket_pair
+FAILED tests/unit/test_phase2_deadlines.py::test_cleanup_failure_prevents_a_passed_scenario_result
+FAILED tests/unit/test_phase2_outcomes_privacy_paths.py::test_recorder_redacts_actual_synthetic_command_metadata_and_echo
+FAILED tests/unit/test_phase2_outcomes_privacy_paths.py::test_parent_swap_during_creation_cannot_write_through_symlink
+4 failed, 304 passed in 1.64s

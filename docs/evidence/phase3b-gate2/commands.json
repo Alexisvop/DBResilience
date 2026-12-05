@@ -1,0 +1,794 @@
+{
+  "actual_argv_captures_include_environment_flags_disabled": true,
+  "auxiliary_recording_incident": {
+    "classification": "terminal prompt prefix parser corrected on existing log",
+    "exit_code": 1,
+    "provisioning_retried": false
+  },
+  "expected_refusal": "Original planner --execute exit 2, executed=false",
+  "native_mutations": [
+    {
+      "endpoint": "/v1.56/volumes/create",
+      "method": "POST",
+      "native_metadata_verified": true,
+      "observed_http_status": 201,
+      "private_creation_evidence_sha256": "b3b04d795b4e6be8714eae286e9cf9a1a901cbaf34f7d6e132a0df997e3b1863",
+      "private_intent_sha256": "a0f205e3d74144082227d7f329a6995146b13c1278626e6227aab75df59fa52c",
+      "resource": "dbresilience_phase3_pitr_primary_data"
+    },
+    {
+      "endpoint": "/v1.56/volumes/create",
+      "method": "POST",
+      "native_metadata_verified": true,
+      "observed_http_status": 201,
+      "private_creation_evidence_sha256": "2304f4a2ee3d0a6434eb26fe32d89eccfbe4d076394618a28f266b66d2a2bd25",
+      "private_intent_sha256": "5ae39edcce31c7eb22396f4ba689e5f53af4cdc9934eb041eb3255ad9aa1087e",
+      "resource": "dbresilience_phase3_pitr_recovery_data"
+    },
+    {
+      "endpoint": "/v1.56/volumes/create",
+      "method": "POST",
+      "native_metadata_verified": true,
+      "observed_http_status": 201,
+      "private_creation_evidence_sha256": "321649d396ad85f128cca940a769463a4bcfdad67434aed4a8f53a424f48ae79",
+      "private_intent_sha256": "0acb789949664c81bb96cb95b1d724b820dbc8438efc34b669cabc1eaca95787",
+      "resource": "dbresilience_phase3_pitr_repository"
+    },
+    {
+      "endpoint": "/v1.56/volumes/create",
+      "method": "POST",
+      "native_metadata_verified": true,
+      "observed_http_status": 201,
+      "private_creation_evidence_sha256": "f26ab4aeef391eb36312b343d074d179869a79f8211479374a8f82de9f05dbfb",
+      "private_intent_sha256": "a9ca2aa777db294af410303a72090a46e56afafb594e073489d82d0adf3326bd",
+      "resource": "dbresilience_phase3_pitr_wal_archive"
+    },
+    {
+      "endpoint": "/v1.56/networks/create",
+      "ipam_verified": true,
+      "method": "POST",
+      "native_metadata_verified": true,
+      "observed_http_status": 201,
+      "private_intent_sha256": "ab18dfc1bdef019ece10d6376ab3bab9c9bb35a8df7afb30899dd4fbeb895231",
+      "private_receipt_sha256": "f0b5baa767a62bcbd8b92fc178670d4a7ee8a5f135f4174987d149c37a1d4405",
+      "resource": "dbresilience_phase3_pitr_lab"
+    }
+  ],
+  "provisioning_execution_attempts": 1,
+  "read_only_native_audit_commands": [
+    {
+      "argv": [
+        "systemctl",
+        "is-active",
+        "docker"
+      ],
+      "duration_seconds": 0.004015310998511268,
+      "exit_code": 0,
+      "sample": "before",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659"
+    },
+    {
+      "argv": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "duration_seconds": 0.008465093000268098,
+      "exit_code": 0,
+      "sample": "before",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ff979aa0db123c1a1c59b5bcf826467d0861618d87e619f98b2535862b42b468"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "duration_seconds": 0.0019265000009909272,
+      "exit_code": 0,
+      "sample": "before",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "add602ac00bf94d450302640dafcabeb151bb1a33ca0975658270ea77e9d8e97"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--name-only"
+      ],
+      "duration_seconds": 0.0029597610009659547,
+      "exit_code": 0,
+      "sample": "before",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "docker",
+        "context",
+        "show"
+      ],
+      "duration_seconds": 0.03192649400079972,
+      "exit_code": 0,
+      "sample": "before",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "01666ec060466c14b9fa06c613fbac449163f2a2017558fe16526209ab78c6b0"
+    },
+    {
+      "argv": [
+        "uname",
+        "-a"
+      ],
+      "duration_seconds": 0.0016316609981004149,
+      "exit_code": 0,
+      "sample": "before",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "0b74c2856c783d799b97d34fdb65c297e2ee5045df959cb5ec7af09d0d49725c"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "--version"
+      ],
+      "duration_seconds": 0.0027397659978305455,
+      "exit_code": 0,
+      "sample": "before",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "f615dc9512de8b165e2b595e5cdc608a3ba7927ae92f959c5b42ec3d58e2ffa8"
+    },
+    {
+      "argv": [
+        "git",
+        "--version"
+      ],
+      "duration_seconds": 0.00235136099945521,
+      "exit_code": 0,
+      "sample": "before",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "c9e40977101870d17ec3a0ac1e444ceb5e268d1c0a37d6edd8a5ed477734a53c"
+    },
+    {
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "version"
+      ],
+      "duration_seconds": 0.04856507899967255,
+      "exit_code": 0,
+      "sample": "before",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "5d62e48f942b65c02d1b71be9cfcce7a1bc89a8ddba5da0bc152274e570c5131"
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "version"
+      ],
+      "duration_seconds": 0.08914033100154484,
+      "exit_code": 0,
+      "sample": "before",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "395b2c9d4ec4e7a92c2bd71f5b329384f714ac8af584b35d9649f42f00a409cc"
+    },
+    {
+      "argv": [
+        "df",
+        "-B1",
+        "/",
+        "/var/lib/docker",
+        "/var/lib/containerd"
+      ],
+      "duration_seconds": 0.0017809170021791942,
+      "exit_code": 0,
+      "sample": "before",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "65fc68c6199cdec246556e9ac29407d4fac0512ec83d3afcfe4a7d6c5a883071"
+    },
+    {
+      "argv": [
+        "free",
+        "-b"
+      ],
+      "duration_seconds": 0.003369300000485964,
+      "exit_code": 0,
+      "sample": "before",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "f4f0a31b68e4670c3a88231de026b11c5cdb696de64178337c7d270dee6be240"
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "route",
+        "show",
+        "table",
+        "all"
+      ],
+      "duration_seconds": 0.003529477002302883,
+      "exit_code": 0,
+      "sample": "before",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "9d543ec79bb5520830e82355dd5c8819a458e6fad33f200973def82f3c21bd9e"
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "address",
+        "show"
+      ],
+      "duration_seconds": 0.003676972999528516,
+      "exit_code": 0,
+      "sample": "before",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "7c412cd01552882129d8551943a872133d01e333dbf8beb73d79ed497afc7a6c"
+    },
+    {
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "system",
+        "df",
+        "-v"
+      ],
+      "duration_seconds": 0.33940810099738883,
+      "exit_code": 0,
+      "sample": "before",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "7a94f7e21acdf324c825bb8225feb8e9d04486786c74ee0ecce54cfde461a0a9"
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "--profile",
+        "*",
+        "--env-file",
+        "/dev/null",
+        "-f",
+        "compose.phase3.yaml",
+        "config",
+        "--format",
+        "json",
+        "--no-path-resolution"
+      ],
+      "duration_seconds": 0.14750161199845024,
+      "exit_code": 0,
+      "sample": "before",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "7596534c5a059e45d7085361f99578f5c5126c0f7f49f3b8fe73afc817f425fd"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "is-active",
+        "docker"
+      ],
+      "duration_seconds": 0.003989921999163926,
+      "exit_code": 0,
+      "sample": "after",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659"
+    },
+    {
+      "argv": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "duration_seconds": 0.00195766699835076,
+      "exit_code": 0,
+      "sample": "after",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ff979aa0db123c1a1c59b5bcf826467d0861618d87e619f98b2535862b42b468"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "duration_seconds": 0.001874993002275005,
+      "exit_code": 0,
+      "sample": "after",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "add602ac00bf94d450302640dafcabeb151bb1a33ca0975658270ea77e9d8e97"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--cached",
+        "--name-only"
+      ],
+      "duration_seconds": 0.0025210089988831896,
+      "exit_code": 0,
+      "sample": "after",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "docker",
+        "context",
+        "show"
+      ],
+      "duration_seconds": 0.019383056998776738,
+      "exit_code": 0,
+      "sample": "after",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "01666ec060466c14b9fa06c613fbac449163f2a2017558fe16526209ab78c6b0"
+    },
+    {
+      "argv": [
+        "uname",
+        "-a"
+      ],
+      "duration_seconds": 0.0021881389984628186,
+      "exit_code": 0,
+      "sample": "after",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "0b74c2856c783d799b97d34fdb65c297e2ee5045df959cb5ec7af09d0d49725c"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "--version"
+      ],
+      "duration_seconds": 0.002004825997573789,
+      "exit_code": 0,
+      "sample": "after",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "f615dc9512de8b165e2b595e5cdc608a3ba7927ae92f959c5b42ec3d58e2ffa8"
+    },
+    {
+      "argv": [
+        "git",
+        "--version"
+      ],
+      "duration_seconds": 0.0016680720000294968,
+      "exit_code": 0,
+      "sample": "after",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "c9e40977101870d17ec3a0ac1e444ceb5e268d1c0a37d6edd8a5ed477734a53c"
+    },
+    {
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "version"
+      ],
+      "duration_seconds": 0.03336702799788327,
+      "exit_code": 0,
+      "sample": "after",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "5d62e48f942b65c02d1b71be9cfcce7a1bc89a8ddba5da0bc152274e570c5131"
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "version"
+      ],
+      "duration_seconds": 0.09621994199915207,
+      "exit_code": 0,
+      "sample": "after",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "395b2c9d4ec4e7a92c2bd71f5b329384f714ac8af584b35d9649f42f00a409cc"
+    },
+    {
+      "argv": [
+        "df",
+        "-B1",
+        "/",
+        "/var/lib/docker",
+        "/var/lib/containerd"
+      ],
+      "duration_seconds": 0.002072884002700448,
+      "exit_code": 0,
+      "sample": "after",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "629b41db9da579a526702291c07109b672fb0c9c8cc32a3e40f721cddc92e27c"
+    },
+    {
+      "argv": [
+        "free",
+        "-b"
+      ],
+      "duration_seconds": 0.002661316997546237,
+      "exit_code": 0,
+      "sample": "after",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a4554be14632968941b90ff1450762fdae39eac4b6ac4d5178872d52f1ee9680"
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "route",
+        "show",
+        "table",
+        "all"
+      ],
+      "duration_seconds": 0.0031037020016810857,
+      "exit_code": 0,
+      "sample": "after",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "7cdf8763b8b260acc4b140101c942a1145d464f91d23f749b851c8c7d35d26ae"
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "address",
+        "show"
+      ],
+      "duration_seconds": 0.002853563000826398,
+      "exit_code": 0,
+      "sample": "after",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "541158db4935a865bc30d4d7b60c970ca6971ca4a7f08c32411f15849b0ea078"
+    },
+    {
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "system",
+        "df",
+        "-v"
+      ],
+      "duration_seconds": 0.3386222999979509,
+      "exit_code": 0,
+      "sample": "after",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ce38e4401586126cbb8b36d2bef301f2d16fde24343099c5b30d685b1e8e6c67"
+    },
+    {
+      "argv": [
+        "git",
+        "check-ignore",
+        "--quiet",
+        ".local/phase3/admin_password"
+      ],
+      "duration_seconds": 0.0028855309974460397,
+      "exit_code": 0,
+      "sample": "after",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "check-ignore",
+        "--quiet",
+        ".local/phase3/observer_password"
+      ],
+      "duration_seconds": 0.0031560970019199885,
+      "exit_code": 0,
+      "sample": "after",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "check-ignore",
+        "--quiet",
+        ".local/phase3/app_password"
+      ],
+      "duration_seconds": 0.002867289000278106,
+      "exit_code": 0,
+      "sample": "after",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "check-ignore",
+        "--quiet",
+        ".local/phase3/enrollment_key"
+      ],
+      "duration_seconds": 0.002749660001427401,
+      "exit_code": 0,
+      "sample": "after",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "is-active",
+        "docker"
+      ],
+      "exit_code": 0,
+      "sample": "final",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659"
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--short",
+        "--branch"
+      ],
+      "exit_code": 0,
+      "sample": "final",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "9140310aa3a9d694a54cf05321349af7dd4e78a35aaa29cdf950c916f006d425"
+    },
+    {
+      "argv": [
+        "docker",
+        "--host=unix:///var/run/docker.sock",
+        "ps",
+        "-a",
+        "--no-trunc"
+      ],
+      "exit_code": 0,
+      "sample": "final",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "4d31ceaba0322306305e2ded9551282355a420cad9d230d8fe5fdd7efe7fb9bb"
+    }
+  ],
+  "recorded_launch_environment": {
+    "DBR_CRASH_TESTS": "0",
+    "DBR_INTEGRATION": "0",
+    "DBR_PHASE2_TESTS": "0",
+    "DBR_RESTART": "0",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "safe_checks_and_execution": [
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "<private-run>/audit.py",
+        "before"
+      ],
+      "duration_seconds": 1.3186417190008797,
+      "exit_code": 0,
+      "label": "admission-before",
+      "output_sha256": "060366ba376054c7d4c367ae8208835c3588b2fbde04fcb77c02bb54d26389e2",
+      "utc_ns": 1793085977586404890
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "duration_seconds": 0.008275798998511164,
+      "exit_code": 0,
+      "label": "diff-check",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utc_ns": 1793086665569419578
+    },
+    {
+      "argv": [
+        ".venv/bin/ruff",
+        "format",
+        "--no-cache",
+        "--check",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "duration_seconds": 0.03208547400208772,
+      "exit_code": 0,
+      "label": "format-after",
+      "output_sha256": "60b1abe1dfdcd741df7a1fc710e64e44c702e4ab4e4529c9c4a0ff7a0063f067",
+      "utc_ns": 1793086159819773351
+    },
+    {
+      "argv": [
+        ".venv/bin/ruff",
+        "format",
+        "--no-cache",
+        "--check",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "duration_seconds": 0.03262997199999518,
+      "exit_code": 0,
+      "label": "format-before",
+      "output_sha256": "60b1abe1dfdcd741df7a1fc710e64e44c702e4ab4e4529c9c4a0ff7a0063f067",
+      "utc_ns": 1793085789762257728
+    },
+    {
+      "argv": [
+        ".venv/bin/ruff",
+        "check",
+        "--no-cache",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "duration_seconds": 0.03230531500230427,
+      "exit_code": 0,
+      "label": "lint-after",
+      "output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "utc_ns": 1793086159715580212
+    },
+    {
+      "argv": [
+        ".venv/bin/ruff",
+        "check",
+        "--no-cache",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "duration_seconds": 0.03247373599879211,
+      "exit_code": 0,
+      "label": "lint-before",
+      "output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "utc_ns": 1793085789678598496
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "scripts/phase3_plan.py",
+        "info",
+        "--execute"
+      ],
+      "duration_seconds": 0.26512391600044793,
+      "exit_code": 2,
+      "label": "lock-refusal",
+      "output_sha256": "815be68c08e3babbf6ddf1a30f33efc431cf02ab5ed5320e9642bd50f9e19b59",
+      "utc_ns": 1793086160133137126
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "-u",
+        "scripts/phase3_provision.py",
+        "--model",
+        "<private-run>/compose.json",
+        "--execute"
+      ],
+      "duration_seconds": 107.640970318,
+      "exit_code": 0,
+      "label": "operation-result",
+      "output_sha256": "d14c96d512c05a57c19cef00e7be6f6453290cadb4a54ca3f9604d6697b87128",
+      "utc_ns": 1793086159479316892
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "-u",
+        "scripts/phase3_provision.py",
+        "--model",
+        "<private-run>/compose.json",
+        "--execute"
+      ],
+      "label": "operation-start",
+      "utc_ns": 1793086051838271446
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "<private-run>/audit.py",
+        "after",
+        "run-28734bb1e8254302bf607de24c234bfb"
+      ],
+      "duration_seconds": 1.117794090998359,
+      "exit_code": 0,
+      "label": "preservation-after",
+      "output_sha256": "ddb39af3192724a5a06e3b5c7f3ab52bd5399b03257c18e829cc47ad4aa37b5b",
+      "utc_ns": 1793086108457869376
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "<private-run>/final_inventory.py"
+      ],
+      "duration_seconds": 0.6662496379976801,
+      "exit_code": 0,
+      "label": "preservation-final",
+      "output_sha256": "33404637233a0c390a09154e492ffbfb14e06ba465af61d0523bb08bfcdc0156",
+      "utc_ns": 1793086707392261911
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "<private-run>/static_checks.py"
+      ],
+      "duration_seconds": 0.6667167939995124,
+      "exit_code": 0,
+      "label": "static-checks",
+      "output_sha256": "6209006d5df3e2fb45429e9bc14478731a3e7ea5de24a39afbd46c96e91c9fed",
+      "utc_ns": 1793086665493711551
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "<private-run>/pytest-after",
+        "tests/unit"
+      ],
+      "duration_seconds": 3.9270420470020326,
+      "exit_code": 0,
+      "label": "units-after",
+      "output_sha256": "2823bffe17cb48cc903470cf24476a4b163283f69fbb294ae143d2bf72fdd43a",
+      "utc_ns": 1793086163604939513
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        "<private-run>/pytest-before",
+        "tests/unit"
+      ],
+      "duration_seconds": 3.7778319349999947,
+      "exit_code": 0,
+      "label": "units-before",
+      "output_sha256": "4bc1193a7efae585ee0987820de061a0257d16dcab9712bf49fb07111acb4b30",
+      "utc_ns": 1793085793424439585
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "<private-run>/static_checks.py"
+      ],
+      "duration_seconds": 0.6166646130004665,
+      "exit_code": 0,
+      "label": "final-static-checks",
+      "output_sha256": "ef21603a28b3e899307d02fdcfb314942b8387c63752c87d041260495cc26897",
+      "utc_ns": 1793086751355059746
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "duration_seconds": 0.008335422000527615,
+      "exit_code": 0,
+      "label": "final-diff-check",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "utc_ns": 1793086751425446200
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--short",
+        "--branch"
+      ],
+      "duration_seconds": 0.00817729900154518,
+      "exit_code": 0,
+      "label": "git-final-status",
+      "output_sha256": "9140310aa3a9d694a54cf05321349af7dd4e78a35aaa29cdf950c916f006d425",
+      "utc_ns": 1793086751487422924
+    }
+  ],
+  "scope": "Sanitized operational/validation command templates; full raw output and exact private paths retained privately. Interactive challenge material omitted."
+}

@@ -1,0 +1,11 @@
+Previous evidence artifacts unchanged: 44
+Command registry outputs present: docs/evidence/fresh-phase1-20261024/commands.jsonl 22
+Command registry outputs present: docs/evidence/fresh-phase1-20261024/bootstrap/commands.jsonl 17
+Command registry outputs present: docs/evidence/fresh-phase1-20261024/reuse-refusal/commands.jsonl 4
+PROJECT_SPEC.md unchanged: 11b024e9b824ec168018505ac9b342bcda2475814c5e978034e8bf3bceaeb615
+Both private configurations: mode 0600
+Read-only Git status exit: 128
+fatal: not a git repository (or any of the parent directories): .git
+Git metadata remains empty; no initialization or index/history validation claimed.
+Independent restart snapshots: equal
+Snapshot SHA256: 7d0c1d881deba311956cc41f6d6490af66c198cae0c22b4e7218af647859c18e

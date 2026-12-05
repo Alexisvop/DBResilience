@@ -1,0 +1,4 @@
+# Reviewed gitleaks false positives (SHA-256 hashes and prose); see docs/evidence/phase3b-recovery-c-closure/gitleaks-summary.json
+# Working-tree (gitleaks dir) fingerprints of the same reviewed false positives
+docs/archive/phase3/phase3b-gate1-report.md:generic-api-key:63
+docs/evidence/phase2-audit-remediation/checks.json:generic-api-key:90

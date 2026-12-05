@@ -1,0 +1,102 @@
+{
+  "agent_committed": false,
+  "available_bytes_after": 18428223488,
+  "available_bytes_before": 18461917184,
+  "available_bytes_post_refusal": 18438512640,
+  "available_ram_bytes_preflight": 2800316416,
+  "branch": "Fase_3",
+  "byte_for_byte_preservation": "NOT VERIFIED",
+  "capacity_admission_bytes": 16106127360,
+  "clean_shutdown": "NOT RUN; never started",
+  "container_id": "dc023e3823d3b21052fc6c75c7a5b56894943a1436200220ae6b812d689341f8",
+  "container_name": "dbresilience_phase3_pitr-primary-1",
+  "controller_exit_code": 2,
+  "create_http_status": 201,
+  "credentials_hmac_modes_independence": "Verified privately; no values published",
+  "default_exit_code_is_not_postgresql_success": true,
+  "final_native_inventory_counts": {
+    "containers": 4,
+    "images": 5,
+    "networks": 8,
+    "volumes": 8
+  },
+  "gate3_complete": false,
+  "gate4_backup_restore_pitr": "NOT RUN",
+  "git_advance": {
+    "actual_plan_bound_to_this_head": true,
+    "agent_commit_or_push_commands": 0,
+    "head_and_origin_phase3": "c9d2e05f7ddfbce38f50a72ac7ac3f4eebb42ec4",
+    "reviewed_preparation_sources_match": true,
+    "subject": "Puerta B"
+  },
+  "git_staged": false,
+  "guard_normalization_fixed": false,
+  "head": "c9d2e05f7ddfbce38f50a72ac7ac3f4eebb42ec4",
+  "hold": "Retained; requires independent review",
+  "initial_head": "b7e14bf1aa451d73be79fe2f63c910d965121110",
+  "live_cpu_wal_monitor": "NOT RUN",
+  "mount_differences": [
+    {
+      "destination": "/var/lib/postgresql",
+      "expected": false,
+      "field": "ReadOnly",
+      "key_present": false,
+      "observed": null
+    },
+    {
+      "destination": "/var/lib/pgbackrest",
+      "expected": false,
+      "field": "ReadOnly",
+      "key_present": false,
+      "observed": null
+    },
+    {
+      "destination": "/var/lib/pgbackrest/archive",
+      "expected": false,
+      "field": "ReadOnly",
+      "key_present": false,
+      "observed": null
+    }
+  ],
+  "mounted_permissions": "NOT VERIFIED",
+  "new_safe_cases": 17,
+  "post_refusal_units": {
+    "failed": 0,
+    "passed": 1128,
+    "pytest_seconds": 4.88,
+    "skipped": 0
+  },
+  "post_start_count": 0,
+  "post_stop_count": 0,
+  "postgresql_init_start_sql": "NOT RUN",
+  "pre_execution_units": {
+    "failed": 0,
+    "passed": 1127,
+    "pytest_seconds": 4.7,
+    "skipped": 0
+  },
+  "protected_resources_metadata_preserved": true,
+  "restart_count": 0,
+  "retry": false,
+  "rpo_rto": "NOT VERIFIED",
+  "state": {
+    "Dead": false,
+    "Error": "",
+    "ExitCode": 0,
+    "FinishedAt": "0001-01-01T00:00:00Z",
+    "OOMKilled": false,
+    "Paused": false,
+    "Pid": 0,
+    "Restarting": false,
+    "Running": false,
+    "StartedAt": "0001-01-01T00:00:00Z",
+    "Status": "created"
+  },
+  "verdict": "BLOCKED",
+  "volume_bytes_after": {
+    "dbresilience_phase3_pitr_primary_data": 0,
+    "dbresilience_phase3_pitr_recovery_data": 0,
+    "dbresilience_phase3_pitr_repository": 0,
+    "dbresilience_phase3_pitr_wal_archive": 0
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "container": "dd402dfe6fce5d8e43662d8a93dededf6ba5d9ac5bc7587a7ddf3bceede56b87",
+  "databases": {
+    "dbresilience": {
+      "cluster": 7700042295218901035,
+      "counts": {
+        "accounts": 10,
+        "ledger_entries": 2,
+        "transfers": 1
+      },
+      "sha256": "81d729ddec247caf0ccb7437a2b73c7738042eee5ebdcb3b8d7ffdf5a2a1007e",
+      "total_cents": 1000000
+    },
+    "dbresilience_test": {
+      "cluster": 7700042295218901035,
+      "counts": {
+        "accounts": 10,
+        "ledger_entries": 2,
+        "transfers": 1
+      },
+      "sha256": "b7d3cbb7bad12c60ebc814a6a00356628dc4ed3d9c4f7e7de2f256d47fe8accf",
+      "total_cents": 1000000
+    }
+  },
+  "mounts": [
+    {
+      "Destination": "/docker-entrypoint-initdb.d/001-bootstrap.sh",
+      "Mode": "ro",
+      "Propagation": "rprivate",
+      "RW": false,
+      "Source": "./infra/postgres/001-bootstrap.sh",
+      "Type": "bind"
+    },
+    {
+      "Destination": "/opt/dbresilience/sql",
+      "Mode": "ro",
+      "Propagation": "rprivate",
+      "RW": false,
+      "Source": "./sql",
+      "Type": "bind"
+    },
+    {
+      "Destination": "/var/lib/postgresql",
+      "Driver": "local",
+      "Mode": "rw",
+      "Name": "dbresilience_lab_pgdata",
+      "Propagation": "",
+      "RW": true,
+      "Source": "/var/lib/docker/volumes/dbresilience_lab_pgdata/_data",
+      "Type": "volume"
+    }
+  ],
+  "ports": {
+    "5432/tcp": [
+      {
+        "HostIp": "127.0.0.1",
+        "HostPort": "55432"
+      }
+    ]
+  },
+  "restart_count": 0,
+  "started_at": "2026-10-24T02:43:05.729798625Z"
+}

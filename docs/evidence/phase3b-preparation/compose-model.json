@@ -1,0 +1,279 @@
+{
+  "name": "dbresilience_phase3_pitr",
+  "networks": {
+    "lab": {
+      "name": "dbresilience_phase3_pitr_lab",
+      "driver": "bridge",
+      "ipam": {},
+      "labels": {
+        "org.dbresilience.experiment": "physical-pitr",
+        "org.dbresilience.scope": "phase3"
+      }
+    }
+  },
+  "secrets": {
+    "phase3_admin_password": {
+      "name": "dbresilience_phase3_pitr_phase3_admin_password",
+      "file": "./.local/phase3/admin_password"
+    }
+  },
+  "services": {
+    "primary": {
+      "restart": "no",
+      "command": [
+        "postgres",
+        "-c",
+        "config_file=/etc/postgresql/phase3.conf"
+      ],
+      "entrypoint": [
+        "/bin/sh",
+        "/opt/dbresilience/stage3a-lock.sh"
+      ],
+      "environment": {
+        "PGDATA": "/var/lib/postgresql/18/docker",
+        "POSTGRES_DB": "phase3_synthetic",
+        "POSTGRES_INITDB_ARGS": "--auth-host=scram-sha-256 --auth-local=scram-sha-256",
+        "POSTGRES_PASSWORD_FILE": "/run/secrets/phase3_admin_password",
+        "POSTGRES_USER": "phase3_admin"
+      },
+      "image": "dbresilience-phase3:pg18.6-pgbackrest2.60.0-3a",
+      "labels": {
+        "org.dbresilience.experiment": "physical-pitr",
+        "org.dbresilience.role": "primary",
+        "org.dbresilience.scope": "phase3"
+      },
+      "mem_limit": "536870912",
+      "networks": {
+        "lab": null
+      },
+      "pull_policy": "never",
+      "secrets": [
+        {
+          "source": "phase3_admin_password",
+          "target": "/run/secrets/phase3_admin_password"
+        }
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "shm_size": "134217728",
+      "stop_grace_period": "2m0s",
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "primary_data",
+          "target": "/var/lib/postgresql",
+          "volume": {}
+        },
+        {
+          "type": "volume",
+          "source": "repository",
+          "target": "/var/lib/pgbackrest",
+          "volume": {}
+        },
+        {
+          "type": "volume",
+          "source": "wal_archive",
+          "target": "/var/lib/pgbackrest/archive",
+          "volume": {}
+        }
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "pg_isready",
+          "-h",
+          "127.0.0.1",
+          "-U",
+          "phase3_admin",
+          "-d",
+          "phase3_synthetic"
+        ],
+        "timeout": "3s",
+        "interval": "2s",
+        "retries": 30
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 5432,
+          "published": "55435",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "recovery": {
+      "profiles": [
+        "recovery"
+      ],
+      "restart": "no",
+      "command": [
+        "postgres",
+        "-D",
+        "/var/lib/postgresql/18/recovery",
+        "-c",
+        "archive_mode=off"
+      ],
+      "entrypoint": [
+        "/bin/sh",
+        "/opt/dbresilience/stage3a-lock.sh"
+      ],
+      "environment": {
+        "PGDATA": "/var/lib/postgresql/18/recovery"
+      },
+      "image": "dbresilience-phase3:pg18.6-pgbackrest2.60.0-3a",
+      "labels": {
+        "org.dbresilience.experiment": "physical-pitr",
+        "org.dbresilience.role": "recovery",
+        "org.dbresilience.scope": "phase3"
+      },
+      "mem_limit": "536870912",
+      "networks": {
+        "lab": null
+      },
+      "pull_policy": "never",
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "shm_size": "134217728",
+      "stop_grace_period": "2m0s",
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "recovery_data",
+          "target": "/var/lib/postgresql",
+          "volume": {}
+        },
+        {
+          "type": "volume",
+          "source": "repository",
+          "target": "/var/lib/pgbackrest",
+          "read_only": true,
+          "volume": {}
+        },
+        {
+          "type": "volume",
+          "source": "wal_archive",
+          "target": "/var/lib/pgbackrest/archive",
+          "read_only": true,
+          "volume": {}
+        }
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "pg_isready",
+          "-h",
+          "127.0.0.1",
+          "-U",
+          "phase3_admin",
+          "-d",
+          "phase3_synthetic"
+        ],
+        "timeout": "3s",
+        "interval": "2s",
+        "retries": 30
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 5432,
+          "published": "55436",
+          "protocol": "tcp"
+        }
+      ]
+    },
+    "repository": {
+      "profiles": [
+        "inspection"
+      ],
+      "restart": "no",
+      "cap_drop": [
+        "ALL"
+      ],
+      "command": [
+        "pgbackrest",
+        "--stanza=phase3",
+        "--output=json",
+        "info"
+      ],
+      "entrypoint": [
+        "/bin/sh",
+        "/opt/dbresilience/stage3a-lock.sh"
+      ],
+      "image": "dbresilience-phase3:pg18.6-pgbackrest2.60.0-3a",
+      "labels": {
+        "org.dbresilience.experiment": "physical-pitr",
+        "org.dbresilience.role": "repository",
+        "org.dbresilience.scope": "phase3"
+      },
+      "network_mode": "none",
+      "pull_policy": "never",
+      "read_only": true,
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "tmpfs": [
+        "/tmp"
+      ],
+      "user": "postgres",
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "repository",
+          "target": "/var/lib/pgbackrest",
+          "read_only": true,
+          "volume": {}
+        },
+        {
+          "type": "volume",
+          "source": "wal_archive",
+          "target": "/var/lib/pgbackrest/archive",
+          "read_only": true,
+          "volume": {}
+        }
+      ]
+    }
+  },
+  "volumes": {
+    "primary_data": {
+      "name": "dbresilience_phase3_pitr_primary_data",
+      "labels": {
+        "org.dbresilience.experiment": "physical-pitr",
+        "org.dbresilience.role": "primary",
+        "org.dbresilience.scope": "phase3"
+      }
+    },
+    "recovery_data": {
+      "name": "dbresilience_phase3_pitr_recovery_data",
+      "labels": {
+        "org.dbresilience.experiment": "physical-pitr",
+        "org.dbresilience.role": "recovery",
+        "org.dbresilience.scope": "phase3"
+      }
+    },
+    "repository": {
+      "name": "dbresilience_phase3_pitr_repository",
+      "labels": {
+        "org.dbresilience.experiment": "physical-pitr",
+        "org.dbresilience.role": "repository",
+        "org.dbresilience.scope": "phase3"
+      }
+    },
+    "wal_archive": {
+      "name": "dbresilience_phase3_pitr_wal_archive",
+      "labels": {
+        "org.dbresilience.experiment": "physical-pitr",
+        "org.dbresilience.role": "archive",
+        "org.dbresilience.scope": "phase3"
+      }
+    }
+  },
+  "x-image": "dbresilience-phase3:pg18.6-pgbackrest2.60.0-3a",
+  "x-phase3-labels": {
+    "org.dbresilience.experiment": "physical-pitr",
+    "org.dbresilience.scope": "phase3"
+  }
+}

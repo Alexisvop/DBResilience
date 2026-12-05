@@ -1,0 +1,14 @@
+{
+  "argv": [
+    ".venv/bin/python",
+    "-"
+  ],
+  "started_at_utc": "2026-10-25T02:36:22.011734+00:00",
+  "finished_at_utc": "2026-10-25T02:36:22.537109+00:00",
+  "exit_code": 0,
+  "raw_sha256": "a4cb718509e53480262ab8d6b836055764c657802a6e04c1869d8c9599f1d83f",
+  "public_sha256": "a4cb718509e53480262ab8d6b836055764c657802a6e04c1869d8c9599f1d83f",
+  "derivative": true,
+  "redactions": "Project/home paths replaced; configured secrets and prefixes suppressed.",
+  "private_original": ".local/phase2/commands/environment-36ed4f54-935b-4c52-b943-eab6c58bbec7/output.txt"
+}

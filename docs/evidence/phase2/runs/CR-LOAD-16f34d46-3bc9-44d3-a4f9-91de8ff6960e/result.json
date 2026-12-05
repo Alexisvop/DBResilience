@@ -1,0 +1,566 @@
+{
+  "acknowledged_transfer_uuids": [
+    "d211e967-3c2d-545c-9132-5cf02c62155d",
+    "39c4b355-1f81-5dd2-8756-513a68dd55f3",
+    "8e38032d-bbd9-58ed-9c2f-380477810fd9",
+    "71fd0955-9574-5fc0-a6af-e4eaf23615b1",
+    "6c8ddd94-cb06-5784-9bd5-d882f32c6a99",
+    "79ccb1f0-e082-5a82-b017-bec27e3947a6",
+    "deea5b9e-e216-5b38-988c-0b319f80238d",
+    "8b0a2219-7ccd-51b9-ae07-67b724d27fd5",
+    "6da7fd76-b1d4-5508-a8ea-bf5d4394dbce",
+    "db8028ce-9ebe-5401-9d1d-8b2b7fdd50d4",
+    "72f71bfa-cf23-5410-8054-26bf82ad9832",
+    "631be782-3a31-5b5e-8367-5c488480bf8b",
+    "21e1a099-ec4a-5732-bc1e-16acc026d8db",
+    "bf6525ed-d35e-5330-9830-c5c3ca03ded3",
+    "d283f830-5732-5bdc-a77e-04ad19c52814",
+    "9d8fb859-3138-5e45-b8bf-37bc20eca45d",
+    "69cad59d-8865-548e-a91d-0f21abb10326",
+    "d228f40b-ce08-55f3-8842-9b7c941a8c9d",
+    "ac138806-1c92-5e18-b31c-1ae3aca914ee",
+    "7f7ed652-2ce7-5dfe-a51a-d70dfb618989",
+    "24c4b429-6eae-573a-a26b-87d27f3f29e3",
+    "d25b1c9b-7ef1-5e40-8b82-5d4db6b8d021"
+  ],
+  "commit_outcomes": [
+    {
+      "event": "unknown",
+      "request": {
+        "amount_cents": 8,
+        "from_account": 1,
+        "to_account": 2,
+        "transfer_id": "24c4b429-6eae-573a-a26b-87d27f3f29e3"
+      }
+    },
+    {
+      "event": "unknown",
+      "request": {
+        "amount_cents": 52,
+        "from_account": 3,
+        "to_account": 4,
+        "transfer_id": "d25b1c9b-7ef1-5e40-8b82-5d4db6b8d021"
+      }
+    }
+  ],
+  "configuration": [
+    {
+      "name": "checkpoint_completion_target",
+      "pending_restart": false,
+      "setting": "0.9",
+      "source": "default",
+      "unit": null
+    },
+    {
+      "name": "checkpoint_flush_after",
+      "pending_restart": false,
+      "setting": "32",
+      "source": "default",
+      "unit": "8kB"
+    },
+    {
+      "name": "checkpoint_timeout",
+      "pending_restart": false,
+      "setting": "300",
+      "source": "default",
+      "unit": "s"
+    },
+    {
+      "name": "checkpoint_warning",
+      "pending_restart": false,
+      "setting": "30",
+      "source": "default",
+      "unit": "s"
+    },
+    {
+      "name": "data_checksums",
+      "pending_restart": false,
+      "setting": "on",
+      "source": "default",
+      "unit": null
+    },
+    {
+      "name": "fsync",
+      "pending_restart": false,
+      "setting": "on",
+      "source": "default",
+      "unit": null
+    },
+    {
+      "name": "full_page_writes",
+      "pending_restart": false,
+      "setting": "on",
+      "source": "default",
+      "unit": null
+    },
+    {
+      "name": "log_checkpoints",
+      "pending_restart": false,
+      "setting": "on",
+      "source": "default",
+      "unit": null
+    },
+    {
+      "name": "max_wal_size",
+      "pending_restart": false,
+      "setting": "1024",
+      "source": "configuration file",
+      "unit": "MB"
+    },
+    {
+      "name": "min_wal_size",
+      "pending_restart": false,
+      "setting": "80",
+      "source": "configuration file",
+      "unit": "MB"
+    },
+    {
+      "name": "synchronous_commit",
+      "pending_restart": false,
+      "setting": "on",
+      "source": "default",
+      "unit": null
+    },
+    {
+      "name": "wal_buffers",
+      "pending_restart": false,
+      "setting": "512",
+      "source": "default",
+      "unit": "8kB"
+    },
+    {
+      "name": "wal_compression",
+      "pending_restart": false,
+      "setting": "off",
+      "source": "default",
+      "unit": null
+    },
+    {
+      "name": "wal_level",
+      "pending_restart": false,
+      "setting": "replica",
+      "source": "default",
+      "unit": null
+    },
+    {
+      "name": "wal_segment_size",
+      "pending_restart": false,
+      "setting": "16777216",
+      "source": "default",
+      "unit": "B"
+    },
+    {
+      "name": "wal_sync_method",
+      "pending_restart": false,
+      "setting": "fdatasync",
+      "source": "default",
+      "unit": null
+    }
+  ],
+  "docker_image_digest": "sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc",
+  "events": [
+    {
+      "event": "scenario_started",
+      "scenario": "CR-LOAD",
+      "utc": "2026-10-25T02:34:16.929779+00:00"
+    },
+    {
+      "event": "acknowledged",
+      "replayed": false,
+      "request": {
+        "amount_cents": 76,
+        "from_account": 1,
+        "to_account": 2,
+        "transfer_id": "d211e967-3c2d-545c-9132-5cf02c62155d"
+      },
+      "utc": "2026-10-25T02:34:17.223304+00:00"
+    },
+    {
+      "event": "acknowledged",
+      "replayed": false,
+      "request": {
+        "amount_cents": 23,
+        "from_account": 1,
+        "to_account": 2,
+        "transfer_id": "39c4b355-1f81-5dd2-8756-513a68dd55f3"
+      },
+      "utc": "2026-10-25T02:34:17.244330+00:00"
+    },
+    {
+      "event": "acknowledged",
+      "replayed": false,
+      "request": {
+        "amount_cents": 93,
+        "from_account": 1,
+        "to_account": 2,
+        "transfer_id": "8e38032d-bbd9-58ed-9c2f-380477810fd9"
+      },
+      "utc": "2026-10-25T02:34:17.271905+00:00"
+    },
+    {
+      "event": "acknowledged",
+      "replayed": false,
+      "request": {
+        "amount_cents": 10,
+        "from_account": 1,
+        "to_account": 2,
+        "transfer_id": "71fd0955-9574-5fc0-a6af-e4eaf23615b1"
+      },
+      "utc": "2026-10-25T02:34:17.299814+00:00"
+    },
+    {
+      "event": "acknowledged",
+      "replayed": false,
+      "request": {
+        "amount_cents": 40,
+        "from_account": 1,
+        "to_account": 2,
+        "transfer_id": "6c8ddd94-cb06-5784-9bd5-d882f32c6a99"
+      },
+      "utc": "2026-10-25T02:34:17.329129+00:00"
+    },
+    {
+      "event": "acknowledged",
+      "replayed": false,
+      "request": {
+        "amount_cents": 84,
+        "from_account": 1,
+        "to_account": 2,
+        "transfer_id": "79ccb1f0-e082-5a82-b017-bec27e3947a6"
+      },
+      "utc": "2026-10-25T02:34:17.357059+00:00"
+    },
+    {
+      "event": "acknowledged",
+      "replayed": false,
+      "request": {
+        "amount_cents": 3,
+        "from_account": 1,
+        "to_account": 2,
+        "transfer_id": "deea5b9e-e216-5b38-988c-0b319f80238d"
+      },
+      "utc": "2026-10-25T02:34:17.387114+00:00"
+    },
+    {
+      "event": "acknowledged",
+      "replayed": false,
+      "request": {
+        "amount_cents": 25,
+        "from_account": 1,
+        "to_account": 2,
+        "transfer_id": "8b0a2219-7ccd-51b9-ae07-67b724d27fd5"
+      },
+      "utc": "2026-10-25T02:34:17.415096+00:00"
+    },
+    {
+      "event": "acknowledged",
+      "replayed": false,
+      "request": {
+        "amount_cents": 68,
+        "from_account": 1,
+        "to_account": 2,
+        "transfer_id": "6da7fd76-b1d4-5508-a8ea-bf5d4394dbce"
+      },
+      "utc": "2026-10-25T02:34:17.443300+00:00"
+    },
+    {
+      "event": "acknowledged",
+      "replayed": false,
+      "request": {
+        "amount_cents": 99,
+        "from_account": 1,
+        "to_account": 2,
+        "transfer_id": "db8028ce-9ebe-5401-9d1d-8b2b7fdd50d4"
+      },
+      "utc": "2026-10-25T02:34:17.471162+00:00"
+    },
+    {
+      "backend_pid": 74,
+      "commit_sent": false,
+      "driver_ack_received": false,
+      "event": "ready",
+      "uncommitted_ledger_entries": 2,
+      "utc": "2026-10-25T02:34:17.498311+00:00"
+    },
+    {
+      "event": "acknowledged",
+      "replayed": false,
+      "request": {
+        "amount_cents": 96,
+        "from_account": 3,
+        "to_account": 4,
+        "transfer_id": "72f71bfa-cf23-5410-8054-26bf82ad9832"
+      },
+      "utc": "2026-10-25T02:34:17.519670+00:00"
+    },
+    {
+      "event": "acknowledged",
+      "replayed": false,
+      "request": {
+        "amount_cents": 84,
+        "from_account": 3,
+        "to_account": 4,
+        "transfer_id": "631be782-3a31-5b5e-8367-5c488480bf8b"
+      },
+      "utc": "2026-10-25T02:34:17.519922+00:00"
+    },
+    {
+      "event": "acknowledged",
+      "replayed": false,
+      "request": {
+        "amount_cents": 72,
+        "from_account": 3,
+        "to_account": 4,
+        "transfer_id": "21e1a099-ec4a-5732-bc1e-16acc026d8db"
+      },
+      "utc": "2026-10-25T02:34:17.520050+00:00"
+    },
+    {
+      "event": "acknowledged",
+      "replayed": false,
+      "request": {
+        "amount_cents": 12,
+        "from_account": 3,
+        "to_account": 4,
+        "transfer_id": "bf6525ed-d35e-5330-9830-c5c3ca03ded3"
+      },
+      "utc": "2026-10-25T02:34:17.520134+00:00"
+    },
+    {
+      "event": "acknowledged",
+      "replayed": false,
+      "request": {
+        "amount_cents": 44,
+        "from_account": 3,
+        "to_account": 4,
+        "transfer_id": "d283f830-5732-5bdc-a77e-04ad19c52814"
+      },
+      "utc": "2026-10-25T02:34:17.520208+00:00"
+    },
+    {
+      "event": "acknowledged",
+      "replayed": false,
+      "request": {
+        "amount_cents": 66,
+        "from_account": 3,
+        "to_account": 4,
+        "transfer_id": "9d8fb859-3138-5e45-b8bf-37bc20eca45d"
+      },
+      "utc": "2026-10-25T02:34:17.520274+00:00"
+    },
+    {
+      "event": "acknowledged",
+      "replayed": false,
+      "request": {
+        "amount_cents": 84,
+        "from_account": 3,
+        "to_account": 4,
+        "transfer_id": "69cad59d-8865-548e-a91d-0f21abb10326"
+      },
+      "utc": "2026-10-25T02:34:17.520339+00:00"
+    },
+    {
+      "event": "acknowledged",
+      "replayed": false,
+      "request": {
+        "amount_cents": 65,
+        "from_account": 3,
+        "to_account": 4,
+        "transfer_id": "d228f40b-ce08-55f3-8842-9b7c941a8c9d"
+      },
+      "utc": "2026-10-25T02:34:17.520400+00:00"
+    },
+    {
+      "event": "acknowledged",
+      "replayed": false,
+      "request": {
+        "amount_cents": 79,
+        "from_account": 3,
+        "to_account": 4,
+        "transfer_id": "ac138806-1c92-5e18-b31c-1ae3aca914ee"
+      },
+      "utc": "2026-10-25T02:34:17.520455+00:00"
+    },
+    {
+      "event": "acknowledged",
+      "replayed": false,
+      "request": {
+        "amount_cents": 45,
+        "from_account": 3,
+        "to_account": 4,
+        "transfer_id": "7f7ed652-2ce7-5dfe-a51a-d70dfb618989"
+      },
+      "utc": "2026-10-25T02:34:17.520524+00:00"
+    },
+    {
+      "backend_pid": 75,
+      "commit_sent": false,
+      "driver_ack_received": false,
+      "event": "ready",
+      "uncommitted_ledger_entries": 2,
+      "utc": "2026-10-25T02:34:17.520579+00:00"
+    },
+    {
+      "argv": [
+        "docker",
+        "kill",
+        "--signal",
+        "SIGKILL",
+        "f4f0527322c97dc60c3c4c5f1c0f4ae17f2ee084eefd33a73f5c348b55b29851"
+      ],
+      "event": "fault_requested",
+      "utc": "2026-10-25T02:34:17.751067+00:00"
+    },
+    {
+      "event": "fault_completed",
+      "exit_code": 0,
+      "utc": "2026-10-25T02:34:18.363209+00:00"
+    },
+    {
+      "event": "unknown",
+      "request": {
+        "amount_cents": 8,
+        "from_account": 1,
+        "to_account": 2,
+        "transfer_id": "24c4b429-6eae-573a-a26b-87d27f3f29e3"
+      },
+      "utc": "2026-10-25T02:34:18.470656+00:00"
+    },
+    {
+      "event": "client_exit",
+      "exit_code": 0,
+      "utc": "2026-10-25T02:34:18.470944+00:00"
+    },
+    {
+      "event": "unknown",
+      "request": {
+        "amount_cents": 52,
+        "from_account": 3,
+        "to_account": 4,
+        "transfer_id": "d25b1c9b-7ef1-5e40-8b82-5d4db6b8d021"
+      },
+      "utc": "2026-10-25T02:34:18.564356+00:00"
+    },
+    {
+      "event": "client_exit",
+      "exit_code": 0,
+      "utc": "2026-10-25T02:34:18.564557+00:00"
+    },
+    {
+      "argv": [
+        "docker",
+        "start",
+        "f4f0527322c97dc60c3c4c5f1c0f4ae17f2ee084eefd33a73f5c348b55b29851"
+      ],
+      "event": "recovery_start",
+      "utc": "2026-10-25T02:34:18.719599+00:00"
+    },
+    {
+      "elapsed_seconds": 5.745394131000012,
+      "event": "authenticated_ready",
+      "utc": "2026-10-25T02:34:24.465001+00:00"
+    },
+    {
+      "committed_on_retry": true,
+      "event": "reconciled_same_uuid",
+      "request": {
+        "amount_cents": 8,
+        "from_account": 1,
+        "to_account": 2,
+        "transfer_id": "24c4b429-6eae-573a-a26b-87d27f3f29e3"
+      },
+      "utc": "2026-10-25T02:34:24.570039+00:00"
+    },
+    {
+      "committed_on_retry": true,
+      "event": "reconciled_same_uuid",
+      "request": {
+        "amount_cents": 52,
+        "from_account": 3,
+        "to_account": 4,
+        "transfer_id": "d25b1c9b-7ef1-5e40-8b82-5d4db6b8d021"
+      },
+      "utc": "2026-10-25T02:34:24.616612+00:00"
+    }
+  ],
+  "executed_source_sha256": {
+    "compose.phase2.yaml": "b41f5a47110d566ea9c1c1e0ba644f47239bc7e94b6cb99643c661025e4d714c",
+    "infra/postgres/001-bootstrap.sh": "bce96350972d5f1b76ca2fcb9ad391d7262fc8fc28530e52e004a601f32cc8ce",
+    "infra/postgres/phase2-bootstrap.sh": "252681770edc73e155cb2922092242f6c3d734ae7a0459e3b4230830a6760e3f",
+    "sql/001_schema.sql": "8d7f11b6a8ad017cf4d066c3719bf2947fbcff52a49295cab62f3fbe9c167ebc",
+    "src/dbresilience/__init__.py": "50b35a885df91023dddb80dd8acb2c7bafbf2d4014439f53141c65de1b248f63",
+    "src/dbresilience/cli.py": "b7bd70a31aff813bd1565358cc296eb373086bbdd990b19fcfe13cde8a7abc3e",
+    "src/dbresilience/config.py": "b9beb138498a29989b8b0a2429d27b3d7c61047671933a7efef3860766177c74",
+    "src/dbresilience/crash_safety.py": "fcebd4957904414d130ae38050cde40215902dabff388ee0eac5c4f27937828c",
+    "src/dbresilience/database.py": "e7d6311ee3bc11b62d1552fb754eb11548d6663364d20aab9b2bc81e618be871",
+    "src/dbresilience/experiment_evidence.py": "f11d792762e21a179f418d0171b975726f7ec5dde07362844f35962827b9d336",
+    "src/dbresilience/experiments.py": "45d2655a3ee3ad5e2f92a16add77279184ec7055bcf6a7e10334a069d6127602",
+    "src/dbresilience/integrity.py": "d4125d8f9117ffc94449371c534307e39f355e763108a6c035216cecfdc7c1c9",
+    "src/dbresilience/safety.py": "47008098006421141b59d32eef0e35c96186faad7cdeadb09be98cb20b7ffc94",
+    "src/dbresilience/transfers.py": "1f10ad885980d67f93073e3d7269138ff24d8cd1901dc51c840a8a96d2ec05cc",
+    "src/dbresilience/wal.py": "b0b1d3e90ce541d5ed634e30cd8f33d31688d6ff21996a1dabad3839ed57f96f"
+  },
+  "finished_at_utc": "2026-10-25T02:34:24.863684+00:00",
+  "git_commit_sha": "a390c8da9a31dd3f1871b637493d6f59d1545195",
+  "integrity_verification": {
+    "accounts": 10,
+    "initial_total_cents": 1000000,
+    "negative_accounts": 0,
+    "ok": true,
+    "total_cents": 1000000,
+    "transfers": 60,
+    "unbalanced_transfers": 0,
+    "unreconciled_accounts": 0
+  },
+  "known_limitations": [
+    "Container SIGKILL does not simulate power loss, disk failure or lost kernel caches.",
+    "Workload final COMMITs were gated before send; actual ambiguous network ACK loss was not reproduced."
+  ],
+  "lsn_observations": {
+    "after": {
+      "flush_lsn": "0/21F2EF0",
+      "insert_lsn": "0/21F2EF0",
+      "write_lsn": "0/21F2EF0"
+    },
+    "before": {
+      "flush_lsn": "0/21E4C98",
+      "insert_lsn": "0/21E4C98",
+      "write_lsn": "0/21E4C98"
+    },
+    "cluster_insert_lsn_delta_bytes": 57944
+  },
+  "post_recovery_snapshot": "after.json",
+  "postgres_version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+  "pre_failure_snapshot": "pre-crash.json",
+  "recovery_observations": {
+    "authenticated_ready": true,
+    "crash_recovery_log_markers": true,
+    "same_cluster_and_volume": true
+  },
+  "run_id": "16f34d46-3bc9-44d3-a4f9-91de8ff6960e",
+  "scenario_id": "CR-LOAD",
+  "schema_version": 1,
+  "status": "passed",
+  "synthetic_seed": 20261024,
+  "target": {
+    "cluster_identifier": "7700426461194825772",
+    "container_id": "f4f0527322c97dc60c3c4c5f1c0f4ae17f2ee084eefd33a73f5c348b55b29851",
+    "image": "postgres:18.6-bookworm@sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc",
+    "image_id": "sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc",
+    "port": 55434,
+    "project": "dbresilience_phase2_crash",
+    "volume": "dbresilience_phase2_crash_pgdata",
+    "volume_created_at": "2026-10-24T20:27:28-06:00"
+  },
+  "utc_timestamp": "2026-10-25T02:34:16.710641+00:00",
+  "working_tree_dirty": true,
+  "workload": {
+    "acknowledged_before_crash": 20,
+    "attempted_before_crash": 22,
+    "reconciled": 2,
+    "rejected": 0,
+    "seed": 20261024,
+    "unknown": 2,
+    "workers": 2
+  }
+}

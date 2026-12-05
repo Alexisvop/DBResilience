@@ -1,0 +1,169 @@
+# Phase 3 physical backup / PITR lab. Independent of every other DBResilience project.
+# Use only with: docker compose --env-file .local/pitr/.env -p dbresilience_pitr -f compose.pitr.yaml
+# Never print the expanded configuration (it contains secrets); validate with `config --quiet`.
+name: dbresilience_pitr
+
+x-labels: &pitr-labels
+  org.dbresilience.scope: phase3
+  org.dbresilience.experiment: physical-pitr
+
+x-image: &pitr-image dbresilience-pitr:pg18.6-pgbackrest2.60.0
+
+services:
+  primary:
+    image: *pitr-image
+    build:
+      context: .
+      dockerfile: infra/pgbackrest/Dockerfile
+    pull_policy: never
+    command: [postgres, -c, config_file=/etc/postgresql/pitr.conf]
+    environment:
+      PGDATA: /var/lib/postgresql/18/docker
+      POSTGRES_USER: dbresilience_admin
+      POSTGRES_DB: dbresilience
+      POSTGRES_PASSWORD: ${DBR_ADMIN_PASSWORD:?Generate .local/pitr/.env first}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256 --auth-local=scram-sha-256 --data-checksums
+      DBR_APP_PASSWORD: ${DBR_APP_PASSWORD:?Generate .local/pitr/.env first}
+      DBR_LAB_TOKEN: ${DBR_LAB_TOKEN:?Generate .local/pitr/.env first}
+      DBR_PROJECT: dbresilience_pitr
+    ports: ["127.0.0.1:55437:5432"]
+    # TCP probe: becomes healthy only after initialization, when the final server listens.
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -p, "5432", -U, dbresilience_admin, -d, dbresilience]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 30s
+    volumes:
+      - primary_data:/var/lib/postgresql
+      - repository:/var/lib/pgbackrest
+      - wal_archive:/var/lib/pgbackrest/archive
+    networks: [lab]
+    restart: "no"
+    stop_grace_period: 2m
+    mem_limit: 512m
+    shm_size: 128mb
+    security_opt: [no-new-privileges:true]
+    labels:
+      <<: *pitr-labels
+      org.dbresilience.role: primary
+
+  # Started only after a restore into the empty recovery volume. It runs postgres directly
+  # (no official entrypoint), so an empty volume fails instead of silently running initdb.
+  recovery:
+    image: *pitr-image
+    pull_policy: never
+    profiles: [recovery]
+    user: postgres
+    entrypoint: [postgres]
+    command:
+      - -D
+      - /var/lib/postgresql/18/recovery
+      - -c
+      - listen_addresses=*
+      - -c
+      - hba_file=/etc/postgresql/pg_hba.conf
+      - -c
+      - ident_file=/etc/postgresql/pg_ident.conf
+      - -c
+      - archive_mode=off
+    ports: ["127.0.0.1:55438:5432"]
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -p, "5432", -U, dbresilience_admin, -d, dbresilience]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+      start_period: 30s
+    volumes:
+      - recovery_data:/var/lib/postgresql
+      - repository:/var/lib/pgbackrest:ro
+      - wal_archive:/var/lib/pgbackrest/archive:ro
+    networks: [lab]
+    restart: "no"
+    stop_grace_period: 2m
+    mem_limit: 512m
+    shm_size: 128mb
+    security_opt: [no-new-privileges:true]
+    labels:
+      <<: *pitr-labels
+      org.dbresilience.role: recovery
+
+  # PITR-02 only. Copies the repository into disposable labeled volumes; the original
+  # repository and archive are mounted read-only and are never modified.
+  pitr02-copy:
+    image: *pitr-image
+    pull_policy: never
+    profiles: [pitr02]
+    user: postgres
+    entrypoint: [sh, -c]
+    network_mode: none
+    volumes:
+      - repository:/src/repository:ro
+      - wal_archive:/src/archive:ro
+      - pitr02_repository:/var/lib/pgbackrest
+      - pitr02_wal_archive:/var/lib/pgbackrest/archive
+    restart: "no"
+    security_opt: [no-new-privileges:true]
+    labels:
+      <<: *pitr-labels
+      org.dbresilience.role: pitr02
+
+  # PITR-02 only. Restores and recovers from the damaged copy; no network, no ports.
+  pitr02:
+    image: *pitr-image
+    pull_policy: never
+    profiles: [pitr02]
+    user: postgres
+    entrypoint: [postgres]
+    command:
+      - -D
+      - /var/lib/postgresql/18/recovery
+      - -c
+      - hba_file=/etc/postgresql/pg_hba.conf
+      - -c
+      - ident_file=/etc/postgresql/pg_ident.conf
+      - -c
+      - archive_mode=off
+    network_mode: none
+    volumes:
+      - recovery_data:/var/lib/postgresql
+      - pitr02_repository:/var/lib/pgbackrest:ro
+      - pitr02_wal_archive:/var/lib/pgbackrest/archive:ro
+    restart: "no"
+    mem_limit: 512m
+    shm_size: 128mb
+    security_opt: [no-new-privileges:true]
+    labels:
+      <<: *pitr-labels
+      org.dbresilience.role: pitr02
+
+networks:
+  lab:
+    driver: bridge
+    labels: *pitr-labels
+
+volumes:
+  primary_data:
+    labels:
+      <<: *pitr-labels
+      org.dbresilience.role: primary
+  repository:
+    labels:
+      <<: *pitr-labels
+      org.dbresilience.role: repository
+  wal_archive:
+    labels:
+      <<: *pitr-labels
+      org.dbresilience.role: archive
+  recovery_data:
+    labels:
+      <<: *pitr-labels
+      org.dbresilience.role: recovery
+  pitr02_repository:
+    labels:
+      <<: *pitr-labels
+      org.dbresilience.role: pitr02
+  pitr02_wal_archive:
+    labels:
+      <<: *pitr-labels
+      org.dbresilience.role: pitr02

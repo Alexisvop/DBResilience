@@ -1,0 +1,194 @@
+{
+  "run_id": "20261205T152821Z-pitr01-a877c0",
+  "command": "pitr01",
+  "status": "passed",
+  "started_utc": "2026-12-05T15:28:21.568393Z",
+  "finished_utc": "2026-12-05T15:28:33.036530Z",
+  "error": null,
+  "events": [
+    {
+      "event": "rng-seed",
+      "utc": "2026-12-05T15:28:21.703531Z"
+    },
+    {
+      "event": "rng-seed",
+      "utc": "2026-12-05T15:28:21.953043Z"
+    },
+    {
+      "event": "synthetic-damage",
+      "utc": "2026-12-05T15:28:22.088924Z"
+    },
+    {
+      "event": "pgbackrest-check",
+      "utc": "2026-12-05T15:28:22.397117Z",
+      "exit_code": 0,
+      "seconds": 0.273
+    },
+    {
+      "event": "recovery-decision",
+      "utc": "2026-12-05T15:28:22.414535Z"
+    },
+    {
+      "event": "destination-check",
+      "utc": "2026-12-05T15:28:23.182156Z",
+      "exit_code": 0,
+      "seconds": 0.596
+    },
+    {
+      "event": "pgbackrest-info",
+      "utc": "2026-12-05T15:28:23.372471Z",
+      "exit_code": 0,
+      "seconds": 0.156
+    },
+    {
+      "event": "restore-started",
+      "utc": "2026-12-05T15:28:23.419705Z"
+    },
+    {
+      "event": "pgbackrest-restore",
+      "utc": "2026-12-05T15:28:25.197514Z",
+      "exit_code": 0,
+      "seconds": 1.778
+    },
+    {
+      "event": "restore-finished",
+      "utc": "2026-12-05T15:28:25.197560Z"
+    },
+    {
+      "event": "restored-auto-conf",
+      "utc": "2026-12-05T15:28:25.937322Z",
+      "exit_code": 0,
+      "seconds": 0.74
+    },
+    {
+      "event": "recovery-up",
+      "utc": "2026-12-05T15:28:32.056388Z",
+      "exit_code": 0,
+      "seconds": 6.119
+    },
+    {
+      "event": "recovery-paused",
+      "utc": "2026-12-05T15:28:32.120755Z"
+    },
+    {
+      "event": "validated",
+      "utc": "2026-12-05T15:28:32.159680Z"
+    },
+    {
+      "event": "logs-dbresilience_pitr-recovery-1",
+      "utc": "2026-12-05T15:28:32.189365Z",
+      "exit_code": 0,
+      "seconds": 0.03
+    },
+    {
+      "event": "recovery-stop",
+      "utc": "2026-12-05T15:28:33.036388Z",
+      "exit_code": 0,
+      "seconds": 0.847
+    }
+  ],
+  "output": {
+    "scenario": "PITR-01",
+    "backup_label": "20261205-152708F",
+    "restore_point": "phase3_pitr01_963fa5b1",
+    "restore_point_lsn": "0/8000090",
+    "segments": {
+      "backup_stop": "000000010000000000000005",
+      "batch_a": "000000010000000000000007",
+      "point": "000000010000000000000008"
+    },
+    "restore_argv": [
+      "pgbackrest",
+      "--config=/etc/pgbackrest/recovery.conf",
+      "--stanza=pitr",
+      "--repo=1",
+      "--pg1-path=/var/lib/postgresql/18/recovery",
+      "--set=20261205-152708F",
+      "--no-delta",
+      "--type=name",
+      "--target-timeline=1",
+      "--target-action=pause",
+      "--target=phase3_pitr01_963fa5b1",
+      "restore"
+    ],
+    "primary_integrity_before_damage": {
+      "accounts": 10,
+      "total_cents": 1000000,
+      "initial_total_cents": 1000000,
+      "negative_accounts": 0,
+      "transfers": 15,
+      "unreconciled_accounts": 0,
+      "unbalanced_transfers": 0,
+      "ok": true
+    },
+    "primary_integrity_after_damage": {
+      "accounts": 10,
+      "total_cents": 1000000,
+      "initial_total_cents": 1000000,
+      "negative_accounts": 0,
+      "transfers": 0,
+      "unreconciled_accounts": 9,
+      "unbalanced_transfers": 0,
+      "ok": false
+    },
+    "archiver_after_check": {
+      "archived_count": 10,
+      "failed_count": 18,
+      "last_archived_wal": "000000010000000000000009",
+      "last_failed_wal": "000000010000000000000001",
+      "last_archived_time": "2026-12-05 15:28:22.333248+00:00",
+      "last_failed_time": "2026-12-05 15:26:56.420275+00:00"
+    },
+    "evaluation": {
+      "checks": {
+        "integrity_ok": true,
+        "paused_at_target": true,
+        "accounts_equal": true,
+        "transfer_ids_equal": true,
+        "ledger_rows_equal": true,
+        "batch_a_included": true,
+        "batch_b_excluded": true
+      },
+      "status": "passed"
+    },
+    "integrity": {
+      "accounts": 10,
+      "total_cents": 1000000,
+      "initial_total_cents": 1000000,
+      "negative_accounts": 0,
+      "transfers": 10,
+      "unreconciled_accounts": 0,
+      "unbalanced_transfers": 0,
+      "ok": true
+    },
+    "rpo": {
+      "included_uuids": [
+        "6026a148-77b0-4024-be23-7508d70f5f2b",
+        "8da5671b-0590-4c4e-a1aa-2fcf082e8ee6",
+        "c5b35b65-d729-433c-8c9b-4acdcbda7329",
+        "d27ec753-c16d-4f7c-b47b-6c62a57451b6",
+        "de74f3de-9314-4877-8cd3-79d3d1c67c7e"
+      ],
+      "excluded_uuids": [
+        "007aab96-9176-4335-8740-eac6ae56c293",
+        "29052e54-28dc-4b38-96c9-3385a9729fbb",
+        "33f6b477-3573-4821-b2ce-da75094f5a8a",
+        "98a33fec-1136-42b5-ae7c-d0705fa3dbbe",
+        "ef3e6ff8-0c09-45bb-871b-08eeb611ecf4"
+      ],
+      "excluded_acknowledged_count": 5,
+      "uncertain_uuids": [],
+      "last_recovered_ack_utc": "2026-12-05T15:28:21.816547+00:00",
+      "ack_window_seconds": 0.254122,
+      "time_interpretation": "client ACK window, not exact commit-time loss"
+    },
+    "rto": {
+      "decision_to_restore_seconds": 1.0051444260002427,
+      "restore_seconds": 1.7778441089994885,
+      "startup_seconds": 6.923217972000202,
+      "validation_seconds": 0.03892251999968721,
+      "total_rto_seconds": 9.74512902699962
+    },
+    "target_log": true
+  }
+}

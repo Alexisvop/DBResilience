@@ -1,0 +1,25 @@
+waiting for server to shut down....2026-12-05 15:50:25.461 UTC [53] LOG:  received fast shutdown request
+2026-12-05 15:50:25.462 UTC [53] LOG:  aborting any active transactions
+2026-12-05 15:50:25.464 UTC [53] LOG:  background worker "logical replication launcher" (PID 62) exited with exit code 1
+2026-12-05 15:50:25.465 UTC [57] LOG:  shutting down
+2026-12-05 15:50:25.526 UTC [53] LOG:  database system is shut down
+2026-12-05 15:50:25.599 UTC [1] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-05 15:50:25.599 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-05 15:50:25.599 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-05 15:50:25.601 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-05 15:50:25.607 UTC [80] LOG:  database system was shut down at 2026-12-05 15:50:25 UTC
+2026-12-05 15:50:25.613 UTC [1] LOG:  database system is ready to accept connections
+2026-12-05 15:50:30.048 UTC [91] LOG:  received replication command: SHOW data_directory_mode
+2026-12-05 15:50:30.049 UTC [91] LOG:  received replication command: SHOW wal_segment_size
+2026-12-05 15:50:30.049 UTC [91] LOG:  received replication command: IDENTIFY_SYSTEM
+2026-12-05 15:50:30.049 UTC [91] LOG:  received replication command: BASE_BACKUP ( LABEL 'pg_basebackup base backup',  PROGRESS,  CHECKPOINT 'fast',  WAIT 0,  MANIFEST 'yes',  TARGET 'client')
+2026-12-05 15:50:30.100 UTC [92] LOG:  received replication command: SHOW data_directory_mode
+2026-12-05 15:50:30.100 UTC [92] LOG:  received replication command: CREATE_REPLICATION_SLOT "standby1" PHYSICAL ( RESERVE_WAL)
+2026-12-05 15:50:30.105 UTC [92] LOG:  released physical replication slot "standby1"
+2026-12-05 15:50:30.107 UTC [92] LOG:  received replication command: IDENTIFY_SYSTEM
+2026-12-05 15:50:30.107 UTC [92] LOG:  received replication command: START_REPLICATION SLOT "standby1" 0/2000000 TIMELINE 1
+2026-12-05 15:50:30.107 UTC [92] LOG:  acquired physical replication slot "standby1"
+2026-12-05 15:50:30.164 UTC [92] LOG:  released physical replication slot "standby1"
+2026-12-05 15:50:30.406 UTC [93] LOG:  received replication command: IDENTIFY_SYSTEM
+2026-12-05 15:50:30.406 UTC [93] LOG:  received replication command: START_REPLICATION SLOT "standby1" 0/3000000 TIMELINE 1
+2026-12-05 15:50:30.406 UTC [93] LOG:  acquired physical replication slot "standby1"

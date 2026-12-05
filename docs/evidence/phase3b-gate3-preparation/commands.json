@@ -1,0 +1,532 @@
+{
+  "commands": [
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "scripts/phase3_bootstrap.py",
+        "--gate2-receipt",
+        ".local/phase3b-final/run-28734bb1e8254302bf607de24c234bfb/provision-receipt.json",
+        "--historical-inventory",
+        ".local/phase3b-gate2/run-747f5cbfdc774f068cf009fa0af6bd76/native-final.json"
+      ],
+      "duration_seconds": 0.3651018030004707,
+      "exit_code": 0,
+      "label": "bootstrap-dry-run-final",
+      "output_sha256": "f7cc302b1b5c67308e45799fa2640d69f7b670ac7edab2cf6a94c28d2194e47f",
+      "utc_ns": 1793158076703112773
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "scripts/phase3_bootstrap.py",
+        "--gate2-receipt",
+        ".local/phase3b-final/run-28734bb1e8254302bf607de24c234bfb/provision-receipt.json",
+        "--historical-inventory",
+        ".local/phase3b-gate2/run-747f5cbfdc774f068cf009fa0af6bd76/native-final.json"
+      ],
+      "duration_seconds": 0.36467293500027154,
+      "exit_code": 0,
+      "label": "bootstrap-dry-run",
+      "output_sha256": "388bcb2450e901112e9afdd840b3659a10c2dedb53ad6f787ea4aa8a9d04e2bc",
+      "utc_ns": 1793157632012191836
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "--profile",
+        "*",
+        "-f",
+        "compose.phase3.yaml",
+        "config",
+        "--format",
+        "json",
+        "--no-path-resolution"
+      ],
+      "duration_seconds": 0.11447789599969838,
+      "exit_code": 0,
+      "label": "compose-render",
+      "output_sha256": "7596534c5a059e45d7085361f99578f5c5126c0f7f49f3b8fe73afc817f425fd",
+      "utc_ns": 1793158053874202537
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "scripts/check_phase3_configuration.py",
+        ".local/phase3b-gate3-preparation/run-0d1ca2e5544d4f9fb51d497cb26948a1/compose-render.out"
+      ],
+      "duration_seconds": 0.06403937300001417,
+      "exit_code": 0,
+      "label": "compose-static",
+      "output_sha256": "1138876d2c5392ad48598f2fc7decdea07c48ea0566bf44e949a1eae18bdbc42",
+      "utc_ns": 1793158054009499161
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        ".local/phase3b-gate3-preparation/run-0d1ca2e5544d4f9fb51d497cb26948a1/finalize.py"
+      ],
+      "duration_seconds": 0.36504933099968184,
+      "exit_code": 0,
+      "label": "final-read-only",
+      "output_sha256": "bace44fc6075085f2d3b8f3dea22e5c8d094e5b689832a7317e8db20a0fb2a4a",
+      "utc_ns": 1793158419686422246
+    },
+    {
+      "argv": [
+        ".venv/bin/ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "duration_seconds": 0.01599639600044611,
+      "exit_code": 0,
+      "label": "format-final",
+      "output_sha256": "ea2969fd741733e33c490fb6696583f5d6e29e16cae5e536952236a31cf615b1",
+      "utc_ns": 1793157697873822177
+    },
+    {
+      "argv": [
+        ".venv/bin/ruff",
+        "format",
+        "--no-cache",
+        "--check",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "duration_seconds": 0.015822316000594583,
+      "exit_code": 0,
+      "label": "format-initial",
+      "output_sha256": "ea2969fd741733e33c490fb6696583f5d6e29e16cae5e536952236a31cf615b1",
+      "utc_ns": 1793156669938175918
+    },
+    {
+      "argv": [
+        ".venv/bin/ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "duration_seconds": 0.017426094000256853,
+      "exit_code": 0,
+      "label": "format-reviewed",
+      "output_sha256": "ea2969fd741733e33c490fb6696583f5d6e29e16cae5e536952236a31cf615b1",
+      "utc_ns": 1793158385753924811
+    },
+    {
+      "argv": [
+        ".venv/bin/ruff",
+        "check",
+        "--no-cache",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "duration_seconds": 0.01574023200009833,
+      "exit_code": 0,
+      "label": "lint-final",
+      "output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "utc_ns": 1793157697862251144
+    },
+    {
+      "argv": [
+        ".venv/bin/ruff",
+        "check",
+        "--no-cache",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "duration_seconds": 0.015866090000599797,
+      "exit_code": 1,
+      "label": "lint-initial",
+      "output_sha256": "d76a540c6e4d7d4286dedb11f18039f793c0b2b1bf1ff004c60ac8867c8645e6",
+      "utc_ns": 1793156669891541744
+    },
+    {
+      "argv": [
+        ".venv/bin/ruff",
+        "check",
+        "--no-cache",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "duration_seconds": 0.031886910999674,
+      "exit_code": 0,
+      "label": "lint-reviewed",
+      "output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "utc_ns": 1793158385770340048
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        ".local/phase3b-gate3-preparation/run-0d1ca2e5544d4f9fb51d497cb26948a1/audit.py"
+      ],
+      "duration_seconds": 0.6149682470004336,
+      "exit_code": 0,
+      "label": "native-audit",
+      "output_sha256": "7724ad44fcef2466b99fbddeb9b355347c8555b06636cbffb6c77645710cceeb",
+      "utc_ns": 1793157743523691827
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "scripts/phase3_plan.py",
+        "info",
+        "--execute"
+      ],
+      "duration_seconds": 0.16477566200046567,
+      "exit_code": 2,
+      "label": "planner-lock",
+      "output_sha256": "815be68c08e3babbf6ddf1a30f33efc431cf02ab5ed5320e9642bd50f9e19b59",
+      "utc_ns": 1793158010434814159
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        ".local/phase3b-gate3-preparation/run-0d1ca2e5544d4f9fb51d497cb26948a1/static.py"
+      ],
+      "duration_seconds": 0.36511198100015463,
+      "exit_code": 0,
+      "label": "static-final",
+      "output_sha256": "26c2a10a3f33a47191102527ed101fdd04e151f774d91e3ebc99ce64eb1351eb",
+      "utc_ns": 1793158054465312870
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        ".local/phase3b-gate3-preparation/run-0d1ca2e5544d4f9fb51d497cb26948a1/static.py"
+      ],
+      "duration_seconds": 0.3150660119999884,
+      "exit_code": 1,
+      "label": "static-initial",
+      "output_sha256": "a6732ff72e606071778560247a47b9b2133d1c05d35e39782ca58456c75d4064",
+      "utc_ns": 1793158022692000800
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        ".local/phase3b-gate3-preparation/run-0d1ca2e5544d4f9fb51d497cb26948a1/static.py"
+      ],
+      "duration_seconds": 0.36534716000005574,
+      "exit_code": 0,
+      "label": "static-published",
+      "output_sha256": "8ad5ff71b3fb05b896f97901b838be1fb70d95b8b678f1f478af80f158b434c8",
+      "utc_ns": 1793158171053958983
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        ".local/phase3b-gate3-preparation/run-0d1ca2e5544d4f9fb51d497cb26948a1/static.py"
+      ],
+      "duration_seconds": 0.3651981559996784,
+      "exit_code": 0,
+      "label": "static-qualified",
+      "output_sha256": "13355ac8bdf628317eb78563c0dba3e10a5cf84f2b4ac905a6c1fa1651f21b31",
+      "utc_ns": 1793158514721535694
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        ".local/phase3b-gate3-preparation/run-0d1ca2e5544d4f9fb51d497cb26948a1/static.py"
+      ],
+      "duration_seconds": 0.36528854699918156,
+      "exit_code": 0,
+      "label": "static-reviewed",
+      "output_sha256": "3bb3363fc29a343ba97344800146ee8c8ee1d9f2b1d81fdbe253dbf576edeb68",
+      "utc_ns": 1793158443338587121
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/unit",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        ".local/phase3b-gate3-preparation/run-0d1ca2e5544d4f9fb51d497cb26948a1/pytest-final",
+        "-q"
+      ],
+      "duration_seconds": 3.275244233000194,
+      "exit_code": 0,
+      "label": "units-final",
+      "output_sha256": "5f24bd4a7418e5ff6cbcd9e701266d200ba9771ad0b21b91b00df05f6d5e0d35",
+      "utc_ns": 1793157701127624540
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        ".local/phase3b-gate3-preparation/run-0d1ca2e5544d4f9fb51d497cb26948a1/pytest-initial",
+        "tests/unit"
+      ],
+      "duration_seconds": 2.069991349999327,
+      "exit_code": 0,
+      "label": "units-initial",
+      "output_sha256": "0df972434b304437ea014742d9c927dd4b8f30fd4c2f639beb23bad7634e50af",
+      "utc_ns": 1793156671947907534
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/unit",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        ".local/phase3b-gate3-preparation/run-0d1ca2e5544d4f9fb51d497cb26948a1/pytest-reviewed",
+        "-q"
+      ],
+      "duration_seconds": 3.2740972500005228,
+      "exit_code": 0,
+      "label": "units-reviewed",
+      "output_sha256": "d76d338bde5084c5e41a7162df26708593983b81a4b13dcf2a6e27f6447519d6",
+      "utc_ns": 1793158373695653748
+    },
+    {
+      "argv": [
+        "systemctl",
+        "is-active",
+        "docker"
+      ],
+      "exit_code": 0,
+      "label": "host-read-only",
+      "seconds": 0.0026928549996227957,
+      "sha256": "45df5ad5e0ecfa54d3226343e0e6857337494ba6e32f189d1174070665d8c659"
+    },
+    {
+      "argv": [
+        "systemctl",
+        "show",
+        "docker",
+        "-p",
+        "InvocationID",
+        "-p",
+        "ActiveEnterTimestamp",
+        "-p",
+        "ExecMainStartTimestamp"
+      ],
+      "exit_code": 0,
+      "label": "host-read-only",
+      "seconds": 0.0042354179995527375,
+      "sha256": "77d12a4e8623a28e618f31728fdab4abceb88559946127a3afa61a0f90b8ecf6"
+    },
+    {
+      "argv": [
+        "docker",
+        "version"
+      ],
+      "exit_code": 0,
+      "label": "host-read-only",
+      "seconds": 0.020896195999739575,
+      "sha256": "5d62e48f942b65c02d1b71be9cfcce7a1bc89a8ddba5da0bc152274e570c5131"
+    },
+    {
+      "argv": [
+        "docker",
+        "compose",
+        "version"
+      ],
+      "exit_code": 0,
+      "label": "host-read-only",
+      "seconds": 0.04161368899985973,
+      "sha256": "395b2c9d4ec4e7a92c2bd71f5b329384f714ac8af584b35d9649f42f00a409cc"
+    },
+    {
+      "argv": [
+        "docker",
+        "context",
+        "show"
+      ],
+      "exit_code": 0,
+      "label": "host-read-only",
+      "seconds": 0.01321871199979796,
+      "sha256": "01666ec060466c14b9fa06c613fbac449163f2a2017558fe16526209ab78c6b0"
+    },
+    {
+      "argv": [
+        "docker",
+        "system",
+        "df"
+      ],
+      "exit_code": 0,
+      "label": "host-read-only",
+      "seconds": 0.12573609399987618,
+      "sha256": "9853c5c7c1f477e86a7329eb0890cf7c5c5877797f39d44b2532d9b974552bfd"
+    },
+    {
+      "argv": [
+        "docker",
+        "volume",
+        "ls"
+      ],
+      "exit_code": 0,
+      "label": "host-read-only",
+      "seconds": 0.013503631000276073,
+      "sha256": "1e9c18d81558e65c4d456a7fe5155c917230237876c121ed75550e57eb1b0d31"
+    },
+    {
+      "argv": [
+        "docker",
+        "network",
+        "ls"
+      ],
+      "exit_code": 0,
+      "label": "host-read-only",
+      "seconds": 0.013760103999629791,
+      "sha256": "815383172dd8d7a2ce9c6e88293c89f9a6b0f3b17d8db68ace4cab9d266ec745"
+    },
+    {
+      "argv": [
+        "df",
+        "-B1",
+        "/"
+      ],
+      "exit_code": 0,
+      "label": "host-read-only",
+      "seconds": 0.0010135900001841947,
+      "sha256": "d0a9ed4c7f0b46b7679eaa79777723252bc5db961d8f100c05e85862e4ef4abc"
+    },
+    {
+      "argv": [
+        "findmnt",
+        "-T",
+        "/var/lib/docker"
+      ],
+      "exit_code": 0,
+      "label": "host-read-only",
+      "seconds": 0.002054440999927465,
+      "sha256": "b4d8bd1542dc3fb8608c7e86f2f42de7cbaf399138a49c221b8a20c29d4f281e"
+    },
+    {
+      "argv": [
+        "findmnt",
+        "-T",
+        "/var/lib/containerd"
+      ],
+      "exit_code": 0,
+      "label": "host-read-only",
+      "seconds": 0.001142665999395831,
+      "sha256": "b4d8bd1542dc3fb8608c7e86f2f42de7cbaf399138a49c221b8a20c29d4f281e"
+    },
+    {
+      "argv": [
+        "uname",
+        "-srmo"
+      ],
+      "exit_code": 0,
+      "label": "host-read-only",
+      "seconds": 0.0006712050007990911,
+      "sha256": "1d4b8818d7a9d8f4cd61fb367c7364ae380cec9eebae9834d5ac2c2ede98611b"
+    },
+    {
+      "argv": [
+        "free",
+        "-b"
+      ],
+      "exit_code": 0,
+      "label": "host-read-only",
+      "seconds": 0.002537981000386935,
+      "sha256": "4a55c5374518155e25181ec28a0c53b3d877cc04630a5e89b720c8cb4693839c"
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "--version"
+      ],
+      "exit_code": 0,
+      "label": "host-read-only",
+      "seconds": 0.0016191690001505776,
+      "sha256": "f615dc9512de8b165e2b595e5cdc608a3ba7927ae92f959c5b42ec3d58e2ffa8"
+    },
+    {
+      "argv": [
+        "git",
+        "--version"
+      ],
+      "exit_code": 0,
+      "label": "host-read-only",
+      "seconds": 0.001118989000133297,
+      "sha256": "c9e40977101870d17ec3a0ac1e444ceb5e268d1c0a37d6edd8a5ed477734a53c"
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "status",
+        "--short"
+      ],
+      "exit_code": 0,
+      "label": "host-read-only",
+      "seconds": 0.004532902000391914,
+      "sha256": "38003cf30264081a821c24f8b921daeb18fa0db7e56cfaefa663fadb67c7aa94"
+    },
+    {
+      "argv": [
+        "git",
+        "--no-optional-locks",
+        "rev-parse",
+        "HEAD",
+        "origin/Fase_3",
+        "origin/main"
+      ],
+      "exit_code": 0,
+      "label": "host-read-only",
+      "seconds": 0.002022274999944784,
+      "sha256": "3c09ee6afbcabf5405229445a6dbeee428f56c4353d4f610e84774d4318d0021"
+    },
+    {
+      "argv": [
+        "git",
+        "check-ignore",
+        ".local/phase3/admin_password",
+        ".local/phase3/observer_password",
+        ".local/phase3/app_password",
+        ".local/phase3/enrollment_key"
+      ],
+      "exit_code": 0,
+      "label": "host-read-only",
+      "seconds": 0.0022238170004129643,
+      "sha256": "66bb70a91f53552c9b2201a08a9feb7c562be25706ece2580a1ff7156c2cac15"
+    },
+    {
+      "argv": [
+        "ss",
+        "-ltn"
+      ],
+      "exit_code": 0,
+      "label": "host-read-only",
+      "seconds": 0.021656410000105097,
+      "sha256": "c6f8448bc9cd27e21712d1c84d66bcc840638e6db7924bd02f6653459f480140"
+    }
+  ],
+  "scope": "Actual safe validation commands only; no bootstrap --execute"
+}

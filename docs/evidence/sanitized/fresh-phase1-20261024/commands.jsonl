@@ -1,0 +1,24 @@
+{"utc": "2026-10-24T06:59:56.291986+00:00", "argv": [".venv/bin/python", ".local/fresh_original.py"], "exit_code": 1, "output": "original-before-attempt.txt"}
+{"utc": "2026-10-24T07:00:06.138223+00:00", "argv": [".venv/bin/python", ".local/fresh_original.py"], "exit_code": 0, "output": "original-before.json"}
+{"utc": "2026-10-24T07:02:06.714739+00:00", "argv": [".venv/bin/ruff", "format", "src", "tests", "scripts"], "exit_code": 0, "output": "../../fresh-phase1-20261024/format-initial.txt"}
+{"utc": "2026-10-24T07:02:06.820794+00:00", "argv": [".venv/bin/ruff", "check", "src", "tests", "scripts"], "exit_code": 0, "output": "../../fresh-phase1-20261024/lint-initial.txt"}
+{"utc": "2026-10-24T07:02:07.973937+00:00", "argv": [".venv/bin/pytest", "tests/unit", "-v", "-p", "no:cacheprovider"], "exit_code": 0, "output": "unit-initial.txt"}
+{"utc": "2026-10-24T07:04:16.198866+00:00", "argv": [".venv/bin/python", "scripts/setup_env.py", "--env-file", ".local/fresh-phase1/.env", "--project", "dbresilience_fresh_phase1_20261024", "--port", "55433"], "exit_code": 0, "output": "../../fresh-phase1-20261024/setup-env.txt"}
+{"utc": "2026-10-24T07:04:16.281360+00:00", "argv": [".venv/bin/ruff", "format", "src", "tests", "scripts"], "exit_code": 0, "output": "../../fresh-phase1-20261024/format-final.txt"}
+{"utc": "2026-10-24T07:04:16.360926+00:00", "argv": [".venv/bin/ruff", "check", "src", "tests", "scripts"], "exit_code": 1, "output": "../../fresh-phase1-20261024/lint-final.txt"}
+{"utc": "2026-10-24T07:04:17.438130+00:00", "argv": [".venv/bin/pytest", "tests/unit", "-v", "-p", "no:cacheprovider"], "exit_code": 0, "output": "unit-final.txt"}
+{"utc": "2026-10-24T07:04:42.786526+00:00", "argv": [".venv/bin/ruff", "check", "src", "tests", "scripts"], "exit_code": 0, "output": "../../fresh-phase1-20261024/lint-corrected.txt"}
+{"utc": "2026-10-24T07:04:42.869125+00:00", "argv": [".venv/bin/ruff", "format", "--check", "src", "tests", "scripts"], "exit_code": 0, "output": "../../fresh-phase1-20261024/format-check.txt"}
+{"utc": "2026-10-24T07:04:42.921494+00:00", "argv": ["bash", "-n", "infra/postgres/001-bootstrap.sh", "scripts/run_phase1_demo.sh"], "exit_code": 0, "output": "../../fresh-phase1-20261024/shell-check.txt"}
+{"utc": "2026-10-24T07:05:02.711723+00:00", "argv": [".venv/bin/python", "scripts/validate_fresh_install.py", "--env-file", ".local/fresh-phase1/.env", "--evidence-dir", "docs/evidence/fresh-phase1-20261024/bootstrap"], "exit_code": 0, "output": "clean-bootstrap.txt"}
+{"utc": "2026-10-24T07:05:22.501856+00:00", "argv": ["env", "DBR_ENV_FILE=.local/fresh-phase1/.env", "DBR_INTEGRATION=1", "DBR_RESTART=1", ".venv/bin/pytest", "tests/integration", "-v", "-s", "-p", "no:cacheprovider"], "exit_code": 0, "output": "integration-new-lab.txt"}
+{"utc": "2026-10-24T07:05:23.109035+00:00", "argv": [".venv/bin/python", ".local/fresh_original.py", "docs/evidence/fresh-phase1-20261024/original-before.json"], "exit_code": 0, "output": "original-after.txt"}
+{"utc": "2026-10-24T07:07:11.134317+00:00", "argv": [".venv/bin/ruff", "check", "src", "tests", "scripts"], "exit_code": 0, "output": "../../fresh-phase1-20261024/lint-post-record.txt"}
+{"utc": "2026-10-24T07:07:11.236583+00:00", "argv": [".venv/bin/ruff", "format", "--check", "src", "tests", "scripts"], "exit_code": 0, "output": "../../fresh-phase1-20261024/format-post-record.txt"}
+{"utc": "2026-10-24T07:07:16.274996+00:00", "argv": [".venv/bin/python", "scripts/validate_fresh_install.py", "--env-file", ".local/fresh-phase1/.env", "--evidence-dir", "docs/evidence/fresh-phase1-20261024/reuse-refusal"], "exit_code": 1, "output": "reuse-refusal.txt"}
+{"utc": "2026-10-24T07:07:17.782907+00:00", "argv": [".venv/bin/python", ".local/fresh_postcheck.py"], "exit_code": 0, "output": "final-runtime.json"}
+{"utc": "2026-10-24T07:12:27.722177+00:00", "argv": [".venv/bin/python", "scripts/check_secrets.py", "--env-file", ".local/fresh-phase1/.env"], "exit_code": 0, "output": "../../fresh-phase1-20261024/security-scan.txt"}
+{"utc": "2026-10-24T07:12:27.783940+00:00", "argv": [".venv/bin/ruff", "format", "--check", "src", "tests", "scripts"], "exit_code": 0, "output": "../../fresh-phase1-20261024/format-last.txt"}
+{"utc": "2026-10-24T07:12:27.850964+00:00", "argv": [".venv/bin/ruff", "check", "src", "tests", "scripts"], "exit_code": 0, "output": "../../fresh-phase1-20261024/lint-last.txt"}
+{"utc": "2026-10-24T07:13:54.349734+00:00", "argv": [".venv/bin/python", ".local/fresh_artifact_check.py"], "exit_code": 0, "output": "../../fresh-phase1-20261024/artifacts-final.txt"}
+{"utc": "2026-10-24T07:13:54.610221+00:00", "argv": [".venv/bin/python", "scripts/check_secrets.py", "--env-file", ".local/fresh-phase1/.env"], "exit_code": 0, "output": "../../fresh-phase1-20261024/secrets-final.txt"}

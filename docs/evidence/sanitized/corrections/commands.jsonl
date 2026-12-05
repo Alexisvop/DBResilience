@@ -1,0 +1,18 @@
+{"utc": "2026-10-24T02:38:30.143356+00:00", "cwd": ".", "argv": [".venv/bin/ruff", "format", "src", "tests", "scripts"], "exit_code": 0, "output": "../../corrections/format.txt"}
+{"utc": "2026-10-24T02:38:30.179004+00:00", "cwd": ".", "argv": [".venv/bin/ruff", "check", "src", "tests", "scripts"], "exit_code": 0, "output": "../../corrections/lint-initial.txt"}
+{"utc": "2026-10-24T02:38:30.794316+00:00", "cwd": ".", "argv": [".venv/bin/pytest", "tests/unit", "-v", "-p", "no:cacheprovider"], "exit_code": 0, "output": "unit-initial.txt"}
+{"utc": "2026-10-24T02:39:08.714621+00:00", "cwd": ".", "argv": [".venv/bin/python", ".local/corrective_preflight.py"], "exit_code": 1, "output": "preflight-attempt.txt"}
+{"utc": "2026-10-24T02:39:48.162922+00:00", "cwd": ".", "argv": [".venv/bin/python", ".local/corrective_preflight.py"], "exit_code": 0, "output": "../../corrections/preflight-before.json"}
+{"utc": "2026-10-24T02:41:12.439350+00:00", "cwd": ".", "argv": [".venv/bin/python", "-m", "pip", "check"], "exit_code": 0, "output": "dependency-check.txt"}
+{"utc": "2026-10-24T02:41:12.813710+00:00", "cwd": ".", "argv": [".venv/bin/python", "-m", "pip", "install", "--dry-run", "--ignore-installed", "--no-index", "--find-links", ".local/wheels", "--only-binary=:all:", "--require-hashes", "-r", "requirements.lock"], "exit_code": 0, "output": "lock-resolution.txt"}
+{"utc": "2026-10-24T02:42:11.467580+00:00", "cwd": ".", "argv": [".venv/bin/ruff", "format", "src", "tests", "scripts"], "exit_code": 0, "output": "../../corrections/format-final.txt"}
+{"utc": "2026-10-24T02:42:11.562559+00:00", "cwd": ".", "argv": [".venv/bin/ruff", "check", "src", "tests", "scripts"], "exit_code": 0, "output": "../../corrections/lint-final.txt"}
+{"utc": "2026-10-24T02:42:12.694071+00:00", "cwd": ".", "argv": [".venv/bin/pytest", "tests/unit", "-v", "-p", "no:cacheprovider"], "exit_code": 0, "output": "unit-final.txt"}
+{"utc": "2026-10-24T02:42:44.317228+00:00", "cwd": ".", "argv": [".venv/bin/python", ".local/corrective_skip_validation.py"], "exit_code": 0, "output": "skipped-restart.txt"}
+{"utc": "2026-10-24T02:42:52.691201+00:00", "cwd": ".", "argv": [".venv/bin/python", ".local/corrective_healthcheck.py"], "exit_code": 0, "output": "healthcheck-application.txt"}
+{"utc": "2026-10-24T02:43:11.893642+00:00", "cwd": ".", "argv": ["env", "DBR_INTEGRATION=1", "DBR_RESTART=1", ".venv/bin/pytest", "tests/integration", "-v", "-s", "-p", "no:cacheprovider"], "exit_code": 0, "output": "integration-final.txt"}
+{"utc": "2026-10-24T02:44:14.218318+00:00", "cwd": ".", "argv": [".venv/bin/ruff", "format", "--check", "src", "tests", "scripts"], "exit_code": 0, "output": "../../corrections/format-check.txt"}
+{"utc": "2026-10-24T02:44:14.267908+00:00", "cwd": ".", "argv": ["bash", "-n", "scripts/check_environment.sh", "scripts/run_phase1_demo.sh", "infra/postgres/001-bootstrap.sh"], "exit_code": 0, "output": "../../corrections/shell-check.txt"}
+{"utc": "2026-10-24T02:44:25.276491+00:00", "cwd": ".", "argv": [".venv/bin/python", ".local/corrective_final_runtime.py"], "exit_code": 0, "output": "../../corrections/runtime-after.json"}
+{"utc": "2026-10-24T02:47:14.229945+00:00", "cwd": ".", "argv": [".venv/bin/python", "scripts/check_secrets.py"], "exit_code": 0, "output": "../../corrections/secret-scan.txt"}
+{"utc": "2026-10-24T02:47:48.951983+00:00", "cwd": ".", "argv": [".venv/bin/python", ".local/corrective_security.py"], "exit_code": 0, "output": "../../corrections/security-final.txt"}

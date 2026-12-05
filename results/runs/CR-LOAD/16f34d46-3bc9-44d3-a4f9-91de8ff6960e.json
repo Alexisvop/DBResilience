@@ -1,0 +1,106 @@
+{
+  "artifacts": [
+    {
+      "path": "docs/evidence/phase2/runs/CR-LOAD-16f34d46-3bc9-44d3-a4f9-91de8ff6960e/after.json",
+      "sha256": "20d62b03cb62f5d3b2895e777e00e70523d614d8e64137612c340489515ec097"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-LOAD-16f34d46-3bc9-44d3-a4f9-91de8ff6960e/before.json",
+      "sha256": "dacd11314cc36d1fae7c362361b1fb134e845c098d96fdfe4782a7642e99b8f7"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-LOAD-16f34d46-3bc9-44d3-a4f9-91de8ff6960e/events.jsonl",
+      "sha256": "9d15ef377facff369a8fd8903db475c50fa26679ef1710cafb1cec0275eae622"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-LOAD-16f34d46-3bc9-44d3-a4f9-91de8ff6960e/fault.json",
+      "sha256": "a2a8e14793ea2d128c992135dc4dcaceb142929abd86c97bf367b3d9ed0dc700"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-LOAD-16f34d46-3bc9-44d3-a4f9-91de8ff6960e/initial.json",
+      "sha256": "bdc1bbcd377c737c73f89fe546ff6618b305c349b0a77c57da85415d85924505"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-LOAD-16f34d46-3bc9-44d3-a4f9-91de8ff6960e/pre-crash.json",
+      "sha256": "614d2f3ec38700b0ca2103e9438d0e2d680bcdf9e1cf6bd84a1a5baf07a679de"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-LOAD-16f34d46-3bc9-44d3-a4f9-91de8ff6960e/recovered-before-reconciliation.json",
+      "sha256": "614d2f3ec38700b0ca2103e9438d0e2d680bcdf9e1cf6bd84a1a5baf07a679de"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-LOAD-16f34d46-3bc9-44d3-a4f9-91de8ff6960e/recovery-logs.json",
+      "sha256": "9d0e3316315455ae0dc81e4fd0fec0adf5be9f5f3936ca37901bf16272983fd6"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-LOAD-16f34d46-3bc9-44d3-a4f9-91de8ff6960e/result.json",
+      "sha256": "e95175df7c079fc8ef8d4328efe1bf48f5fd17bc7d0b3ebed1304e9ea0522117"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-LOAD-16f34d46-3bc9-44d3-a4f9-91de8ff6960e/sha256.json",
+      "sha256": "5c71989ec5b0f8559fb759a44748282a55dbb9061ed8958db908023aa80fff98"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-LOAD-16f34d46-3bc9-44d3-a4f9-91de8ff6960e/summary.md",
+      "sha256": "8033ca4b6b4b4d46deb4a0217b71d3acdbd2589950b4742bb1a752fd7c90d091"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-LOAD-16f34d46-3bc9-44d3-a4f9-91de8ff6960e/wal-after.json",
+      "sha256": "02bac18c86e6d9117a0e44f374b057249766739546505cdf0ac429950d37ecfd"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-LOAD-16f34d46-3bc9-44d3-a4f9-91de8ff6960e/wal-before.json",
+      "sha256": "ff82050acba992cf1180ac2428527764028585241ede5df50c8f1ac4f090c7a1"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/CR-LOAD-16f34d46-3bc9-44d3-a4f9-91de8ff6960e/wal-pre-crash.json",
+      "sha256": "8c31d8530e67276d0500e491c5484541c336a7e64a86825b6ac90bd76eb54f59"
+    }
+  ],
+  "checks": {},
+  "failure_method": null,
+  "finished_at_utc": "2026-10-25T02:34:24.863684Z",
+  "integrity_checks": {
+    "accounts": 10,
+    "initial_total_cents": 1000000,
+    "negative_accounts": 0,
+    "ok": true,
+    "total_cents": 1000000,
+    "transfers": 60,
+    "unbalanced_transfers": 0,
+    "unreconciled_accounts": 0
+  },
+  "measurements": [
+    {
+      "definition": "client-acknowledged synthetic transfers in the run",
+      "name": "acknowledged_transfers",
+      "unit": "count",
+      "value": 22
+    },
+    {
+      "definition": "not recorded by this run",
+      "name": "recovery_duration",
+      "unit": "ms",
+      "value": null
+    }
+  ],
+  "notes": [
+    "Container SIGKILL does not simulate power loss, disk failure or lost kernel caches.",
+    "Workload final COMMITs were gated before send; actual ambiguous network ACK loss was not reproduced.",
+    "Raw run status; see the scenario verdict for the current assessment."
+  ],
+  "phase": 2,
+  "postgres_version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+  "run_id": "16f34d46-3bc9-44d3-a4f9-91de8ff6960e",
+  "scenario_id": "CR-LOAD",
+  "schema_version": 1,
+  "source_commit": "a390c8da9a31dd3f1871b637493d6f59d1545195",
+  "started_at_utc": "2026-10-25T02:34:16.710641Z",
+  "status": "passed",
+  "status_reason": null,
+  "target": null,
+  "tooling": {
+    "image_digest": "sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc"
+  },
+  "working_tree_dirty": true
+}

@@ -1,0 +1,18 @@
+2026-12-05 15:28:26.550 UTC [1] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+2026-12-05 15:28:26.550 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-05 15:28:26.550 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-05 15:28:26.552 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-05 15:28:26.555 UTC [12] LOG:  database system was interrupted; last known up at 2026-12-05 15:27:10 UTC
+2026-12-05 15:28:26.619 UTC [12] LOG:  starting backup recovery with redo LSN 0/5000028, checkpoint LSN 0/50000B8, on timeline ID 1
+2026-12-05 15:28:26.646 UTC [12] LOG:  restored log file "000000010000000000000005" from archive
+2026-12-05 15:28:26.654 UTC [12] LOG:  starting point-in-time recovery to "phase3_pitr01_963fa5b1"
+2026-12-05 15:28:26.658 UTC [12] LOG:  redo starts at 0/5000028
+2026-12-05 15:28:26.696 UTC [12] LOG:  restored log file "000000010000000000000006" from archive
+2026-12-05 15:28:26.706 UTC [12] LOG:  completed backup recovery with redo LSN 0/5000028 and end LSN 0/5000158
+2026-12-05 15:28:26.706 UTC [12] LOG:  consistent recovery state reached at 0/5000158
+2026-12-05 15:28:26.706 UTC [1] LOG:  database system is ready to accept read-only connections
+2026-12-05 15:28:26.741 UTC [12] LOG:  restored log file "000000010000000000000007" from archive
+2026-12-05 15:28:26.780 UTC [12] LOG:  restored log file "000000010000000000000008" from archive
+2026-12-05 15:28:26.815 UTC [12] LOG:  restored log file "000000010000000000000009" from archive
+2026-12-05 15:28:26.823 UTC [12] LOG:  recovery stopping at restore point "phase3_pitr01_963fa5b1", time 2026-12-05 15:28:21.87552+00
+2026-12-05 15:28:26.823 UTC [12] LOG:  pausing at the end of recovery

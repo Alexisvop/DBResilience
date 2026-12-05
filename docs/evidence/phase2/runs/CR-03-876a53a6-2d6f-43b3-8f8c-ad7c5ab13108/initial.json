@@ -1,0 +1,31 @@
+{
+  "acknowledged_transfer_uuids": [],
+  "commit_outcomes": [],
+  "events": [],
+  "executed_source_sha256": {
+    "compose.phase2.yaml": "b41f5a47110d566ea9c1c1e0ba644f47239bc7e94b6cb99643c661025e4d714c",
+    "infra/postgres/001-bootstrap.sh": "bce96350972d5f1b76ca2fcb9ad391d7262fc8fc28530e52e004a601f32cc8ce",
+    "infra/postgres/phase2-bootstrap.sh": "252681770edc73e155cb2922092242f6c3d734ae7a0459e3b4230830a6760e3f",
+    "sql/001_schema.sql": "8d7f11b6a8ad017cf4d066c3719bf2947fbcff52a49295cab62f3fbe9c167ebc",
+    "src/dbresilience/__init__.py": "50b35a885df91023dddb80dd8acb2c7bafbf2d4014439f53141c65de1b248f63",
+    "src/dbresilience/cli.py": "b7bd70a31aff813bd1565358cc296eb373086bbdd990b19fcfe13cde8a7abc3e",
+    "src/dbresilience/config.py": "b9beb138498a29989b8b0a2429d27b3d7c61047671933a7efef3860766177c74",
+    "src/dbresilience/crash_safety.py": "a7fb6e924ed593714fe043c716392bf0a50b2fefe7859a8fa793cf3239e935c5",
+    "src/dbresilience/database.py": "e7d6311ee3bc11b62d1552fb754eb11548d6663364d20aab9b2bc81e618be871",
+    "src/dbresilience/experiment_evidence.py": "f11d792762e21a179f418d0171b975726f7ec5dde07362844f35962827b9d336",
+    "src/dbresilience/experiments.py": "45d2655a3ee3ad5e2f92a16add77279184ec7055bcf6a7e10334a069d6127602",
+    "src/dbresilience/integrity.py": "d4125d8f9117ffc94449371c534307e39f355e763108a6c035216cecfdc7c1c9",
+    "src/dbresilience/safety.py": "47008098006421141b59d32eef0e35c96186faad7cdeadb09be98cb20b7ffc94",
+    "src/dbresilience/transfers.py": "1f10ad885980d67f93073e3d7269138ff24d8cd1901dc51c840a8a96d2ec05cc",
+    "src/dbresilience/wal.py": "b0b1d3e90ce541d5ed634e30cd8f33d31688d6ff21996a1dabad3839ed57f96f"
+  },
+  "git_commit_sha": "a390c8da9a31dd3f1871b637493d6f59d1545195",
+  "known_limitations": [],
+  "run_id": "876a53a6-2d6f-43b3-8f8c-ad7c5ab13108",
+  "scenario_id": "CR-03",
+  "schema_version": 1,
+  "status": "inconclusive",
+  "synthetic_seed": 20261024,
+  "utc_timestamp": "2026-10-25T02:30:46.669927+00:00",
+  "working_tree_dirty": true
+}

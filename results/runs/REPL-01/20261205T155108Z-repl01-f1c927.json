@@ -1,0 +1,94 @@
+{
+  "artifacts": [
+    {
+      "path": "docs/evidence/replication/repl01-2.json",
+      "sha256": "eeaec5b2667ae001188038ec217f27ab66f8b82c61ef768a487ee16f23441179"
+    },
+    {
+      "path": "docs/evidence/replication/standby-log.txt",
+      "sha256": "0b2cd284fdb6a28744f1e8b6769df654e00eef1fb53ff104de55cce0ab37bde7"
+    }
+  ],
+  "checks": {
+    "caught_up_after_resume": true,
+    "integrity_both": true,
+    "lag_observed_while_paused": true,
+    "one_streaming_async_sender": true,
+    "primary_not_in_recovery": true,
+    "receiver_streaming": true,
+    "single_transfers_visible": true,
+    "slot_active": true,
+    "snapshots_equal": true,
+    "standby_in_recovery": true,
+    "standby_write_refused": true
+  },
+  "failure_method": null,
+  "finished_at_utc": "2026-12-05T15:51:09.225954Z",
+  "integrity_checks": {
+    "primary": {
+      "accounts": 10,
+      "initial_total_cents": 1000000,
+      "negative_accounts": 0,
+      "ok": true,
+      "total_cents": 1000000,
+      "transfers": 25,
+      "unbalanced_transfers": 0,
+      "unreconciled_accounts": 0
+    },
+    "standby": {
+      "accounts": 10,
+      "initial_total_cents": 1000000,
+      "negative_accounts": 0,
+      "ok": true,
+      "total_cents": 1000000,
+      "transfers": 25,
+      "unbalanced_transfers": 0,
+      "unreconciled_accounts": 0
+    }
+  },
+  "measurements": [
+    {
+      "definition": "primary ACK until the transfer is visible on the standby",
+      "name": "visibility_min",
+      "unit": "s",
+      "value": 0.0144
+    },
+    {
+      "definition": "same, maximum of the run",
+      "name": "visibility_max",
+      "unit": "s",
+      "value": 0.0165
+    },
+    {
+      "definition": "received minus replayed WAL while replay was paused",
+      "name": "paused_replay_lag",
+      "unit": "bytes",
+      "value": 5256
+    },
+    {
+      "definition": "replay resume until caught up",
+      "name": "catch_up",
+      "unit": "s",
+      "value": 0.0229
+    }
+  ],
+  "notes": [
+    "run from an uncommitted working tree; evidence committed in 89923649545776a4de7e46beaa55fea08096b1c1",
+    "postgres_version not captured by the run; image pins 18.6"
+  ],
+  "phase": 4,
+  "postgres_version": null,
+  "run_id": "20261205T155108Z-repl01-f1c927",
+  "scenario_id": "REPL-01",
+  "schema_version": 1,
+  "source_commit": null,
+  "started_at_utc": "2026-12-05T15:51:08.507818Z",
+  "status": "passed",
+  "status_reason": null,
+  "target": null,
+  "tooling": {
+    "image": "dbresilience-repl:pg18.6",
+    "replication": "asynchronous"
+  },
+  "working_tree_dirty": true
+}

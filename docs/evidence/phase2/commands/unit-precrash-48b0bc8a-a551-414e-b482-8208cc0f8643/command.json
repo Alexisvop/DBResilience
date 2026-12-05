@@ -1,0 +1,17 @@
+{
+  "argv": [
+    ".venv/bin/pytest",
+    "tests/unit",
+    "tests/crash",
+    "tests/phase2",
+    "-q"
+  ],
+  "started_at_utc": "2026-10-25T02:31:15.692950+00:00",
+  "finished_at_utc": "2026-10-25T02:31:17.248938+00:00",
+  "exit_code": 0,
+  "raw_sha256": "a86c197d7569d85ffec643a5d7445111d243d4881d04cbbe05184d0248c11c8b",
+  "public_sha256": "a86c197d7569d85ffec643a5d7445111d243d4881d04cbbe05184d0248c11c8b",
+  "derivative": true,
+  "redactions": "Project/home paths replaced; configured secrets and prefixes suppressed.",
+  "private_original": ".local/phase2/commands/unit-precrash-48b0bc8a-a551-414e-b482-8208cc0f8643/output.txt"
+}

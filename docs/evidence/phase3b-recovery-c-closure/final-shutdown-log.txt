@@ -1,0 +1,7 @@
+2026-10-29 05:58:13.341 UTC [1] LOG:  received fast shutdown request
+2026-10-29 05:58:13.342 UTC [1] LOG:  aborting any active transactions
+2026-10-29 05:58:13.344 UTC [1] LOG:  background worker "logical replication launcher" (PID 169) exited with exit code 1
+2026-10-29 05:58:13.344 UTC [163] LOG:  shutting down
+2026-10-29 05:58:13.344 UTC [163] LOG:  checkpoint starting: shutdown immediate
+2026-10-29 05:58:13.357 UTC [163] LOG:  checkpoint complete: wrote 0 buffers (0.0%), wrote 0 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.001 s, total=0.014 s; sync files=0, longest=0.000 s, average=0.000 s; distance=32414 kB, estimate=32414 kB; lsn=0/4000028, redo lsn=0/4000028
+2026-10-29 05:58:15.395 UTC [1] LOG:  database system is shut down

@@ -1,0 +1,65 @@
+{
+  "utc_timestamp": "2026-10-25T18:07:05.453720+00:00",
+  "scope": "static corrective closure; no resource access",
+  "probe_sha256": "3f9e7a6358000df4288723cbedd3aa065f7b12ae2c7139f4d9366911e8f6bb7b",
+  "git": {
+    "branch": "Fase_2",
+    "head": "e5bd1d8761d94fc5ab32dd6fd7f03bcc5a93a8a8",
+    "main": "a390c8da9a31dd3f1871b637493d6f59d1545195",
+    "origin_phase2": "e5bd1d8761d94fc5ab32dd6fd7f03bcc5a93a8a8",
+    "staged_paths": 0,
+    "modified_tracked_paths": 17,
+    "new_public_paths": 55,
+    "current_public_paths": 390
+  },
+  "preservation": {
+    "baseline_paths": 335,
+    "protected_byte_identical_paths": 288,
+    "historical_phase2_manifest_entries": 334,
+    "historical_run_directories": 10,
+    "historical_run_artifacts": 100,
+    "privacy_derivatives": 40,
+    "provenance_originals": 40,
+    "command_pairs": {
+      "phase2": 24,
+      "phase2-corrections": 19
+    },
+    "specifications_unchanged": true
+  },
+  "security": {
+    "configured_secret_or_prefix_matches": [],
+    "unexpected_personal_path_files": [],
+    "synthetic_test_path_files": [
+      "docs/evidence/phase2-corrections/README.md",
+      "tests/unit/test_phase2_outcomes_privacy_paths.py"
+    ],
+    "ignored_private_paths": {
+      ".local/phase2/.env": true,
+      ".venv/pyvenv.cfg": true,
+      "PROJECT_SPEC.md": true
+    },
+    "public_symlinks": 0
+  },
+  "local_markdown_file_links_checked": 229,
+  "broken_local_links": [
+    {
+      "file": "docs/evidence/phase2-corrections/README.md",
+      "target": "validation.json"
+    }
+  ],
+  "tracked_diff_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "limitations": [
+    "No live Docker or PostgreSQL verification",
+    "No network, SQL, restart, reset or SIGKILL",
+    "Historical integration results do not validate corrected runtime",
+    "Private baseline/original verification requires retained local archives",
+    "Markdown file targets checked; external destinations and heading anchors not fetched"
+  ],
+  "errors": [
+    "Broken local Markdown links"
+  ],
+  "ok": false
+}

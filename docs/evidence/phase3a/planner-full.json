@@ -1,0 +1,17 @@
+{
+  "operation": "full",
+  "service": "primary",
+  "argv": [
+    "pgbackrest",
+    "--config=/etc/pgbackrest/pgbackrest.conf",
+    "--stanza=phase3",
+    "--repo=1",
+    "--type=full",
+    "--no-expire-auto",
+    "backup"
+  ],
+  "changes_state": true,
+  "status": "NOT VERIFIED",
+  "dry_run": true,
+  "executed": false
+}

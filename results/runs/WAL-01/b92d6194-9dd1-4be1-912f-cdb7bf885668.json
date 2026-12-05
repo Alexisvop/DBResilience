@@ -1,0 +1,84 @@
+{
+  "artifacts": [
+    {
+      "path": "docs/evidence/phase2/runs/WAL-01-b92d6194-9dd1-4be1-912f-cdb7bf885668/after.json",
+      "sha256": "7ccfd09d087b5b204622fbe27c648898f1e5917846a88d844429ff932803098c"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/WAL-01-b92d6194-9dd1-4be1-912f-cdb7bf885668/before.json",
+      "sha256": "ef5584b98138e40c44690016097a8bb000d04efd7a1c6e13a9273377b9f678bd"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/WAL-01-b92d6194-9dd1-4be1-912f-cdb7bf885668/events.jsonl",
+      "sha256": "57a534e47f0bf5ca3f93c973ead53acef1f57a423ff89bc384c8abe8b4de6958"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/WAL-01-b92d6194-9dd1-4be1-912f-cdb7bf885668/initial.json",
+      "sha256": "b8da78ddea75fb9b7bb319e7f8e9dfdab0c718dc413b9e1c6221e01044b293e4"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/WAL-01-b92d6194-9dd1-4be1-912f-cdb7bf885668/result.json",
+      "sha256": "962485c5956d2bfe11f00b079d7954b567a82d87f31a88e2c435d34c6eee0ee1"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/WAL-01-b92d6194-9dd1-4be1-912f-cdb7bf885668/sha256.json",
+      "sha256": "b8bcf5de68516e1ccc8b9c847fd5ed482798538fefa508785daf6405bb8e19b5"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/WAL-01-b92d6194-9dd1-4be1-912f-cdb7bf885668/summary.md",
+      "sha256": "f7b73c7104180c795564f445870455572541a82e16082783ce6de9cfdfa838ec"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/WAL-01-b92d6194-9dd1-4be1-912f-cdb7bf885668/wal-after.json",
+      "sha256": "0f6789dd2df958e69ab47543bbee122314cf36707a87a42696b27963f8d45c84"
+    },
+    {
+      "path": "docs/evidence/phase2/runs/WAL-01-b92d6194-9dd1-4be1-912f-cdb7bf885668/wal-before.json",
+      "sha256": "5fd0a6284e21d49270a483fc09e0b5d6a01b58d7b10bb8dbd1ca9716d3f2ed35"
+    }
+  ],
+  "checks": {},
+  "failure_method": null,
+  "finished_at_utc": "2026-10-25T02:30:09.621872Z",
+  "integrity_checks": {
+    "accounts": 10,
+    "initial_total_cents": 1000000,
+    "negative_accounts": 0,
+    "ok": true,
+    "total_cents": 1000000,
+    "transfers": 4,
+    "unbalanced_transfers": 0,
+    "unreconciled_accounts": 0
+  },
+  "measurements": [
+    {
+      "definition": "client-acknowledged synthetic transfers in the run",
+      "name": "acknowledged_transfers",
+      "unit": "count",
+      "value": 4
+    },
+    {
+      "definition": "not recorded by this run",
+      "name": "recovery_duration",
+      "unit": "ms",
+      "value": null
+    }
+  ],
+  "notes": [
+    "Raw run status; see the scenario verdict for the current assessment."
+  ],
+  "phase": 2,
+  "postgres_version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+  "run_id": "b92d6194-9dd1-4be1-912f-cdb7bf885668",
+  "scenario_id": "WAL-01",
+  "schema_version": 1,
+  "source_commit": "a390c8da9a31dd3f1871b637493d6f59d1545195",
+  "started_at_utc": "2026-10-25T02:30:08.940485Z",
+  "status": "passed",
+  "status_reason": null,
+  "target": null,
+  "tooling": {
+    "image_digest": "sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc"
+  },
+  "working_tree_dirty": true
+}

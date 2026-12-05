@@ -1,0 +1,71 @@
+# Sanitized historical derivative S05; not unmodified raw execution output. Original input: docs/evidence/corrections/integration-final.txt. See the provenance catalog in docs/evidence/sanitized/. Personal paths are project-relative or <USER_HOME>; unrelated resources/ports use stable placeholders. Commands assume the project root; statuses, timestamps, counts, lab identities and money are preserved.
+
+============================= test session starts ==============================
+platform linux -- Python 3.14.8, pytest-9.1.1, pluggy-1.7.0 -- ./.venv/bin/python
+rootdir: .
+configfile: pyproject.toml
+collecting ... collected 42 items
+
+tests/integration/test_contention.py::test_proven_transaction_contention[same_uuid_commit] CONTENTION same_uuid_commit: blocker observed; exact balances/UUIDs/ledger; total=1000000
+PASSED
+tests/integration/test_contention.py::test_proven_transaction_contention[same_uuid_rollback] CONTENTION same_uuid_rollback: blocker observed; exact balances/UUIDs/ledger; total=1000000
+PASSED
+tests/integration/test_contention.py::test_proven_transaction_contention[conflicting_uuid] CONTENTION conflicting_uuid: blocker observed; exact balances/UUIDs/ledger; total=1000000
+PASSED
+tests/integration/test_contention.py::test_proven_transaction_contention[opposite] CONTENTION opposite: blocker observed; exact balances/UUIDs/ledger; total=1000000
+PASSED
+tests/integration/test_contention.py::test_proven_transaction_contention[double_spend] CONTENTION double_spend: blocker observed; exact balances/UUIDs/ledger; total=1000000
+PASSED
+tests/integration/test_integrity.py::test_integrity_independent_synthetic_states[valid-0-0-0] PASSED
+tests/integration/test_integrity.py::test_integrity_independent_synthetic_states[missing_credit-1-1-0] PASSED
+tests/integration/test_integrity.py::test_integrity_independent_synthetic_states[missing_debit-1-1-0] PASSED
+tests/integration/test_integrity.py::test_integrity_independent_synthetic_states[incorrect_amount-1-1-0] PASSED
+tests/integration/test_integrity.py::test_integrity_independent_synthetic_states[swapped_accounts-2-1-0] PASSED
+tests/integration/test_integrity.py::test_integrity_independent_synthetic_states[balanced_balance_tampering-2-0-0] PASSED
+tests/integration/test_integrity.py::test_integrity_independent_synthetic_states[negative_balance-0-0-1] PASSED
+tests/integration/test_integrity.py::test_integrity_independent_synthetic_states[bigint_boundary-0-0-0] PASSED
+tests/integration/test_transactions.py::test_tx01_success TX-01: balances=87655,112345; total=1000000; transfers=1; ledger=2; integrity=OK
+PASSED
+tests/integration/test_transactions.py::test_tx02_insufficient_funds TX-02: rejected; full database snapshot unchanged
+PASSED
+tests/integration/test_transactions.py::test_tx03_exception_before_commit TX-03: exception after writes; rollback; full database snapshot unchanged
+PASSED
+tests/integration/test_transactions.py::test_tx04_idempotency_and_conflicting_reuse TX-04: identical retry replayed; changed amount/direction/destination rejected; one debit
+PASSED
+tests/integration/test_transactions.py::test_tx05_concurrent_double_spend TX-05 double-spend: 8 concurrent requests; 3 commits; 5 rejections; source=10000; integrity=OK
+PASSED
+tests/integration/test_transactions.py::test_tx05_opposite_direction_lock_order TX-05 opposite directions: 8 commits; balances=100000,100000; integrity=OK
+PASSED
+tests/integration/test_transactions.py::test_tx05_transfer_waits_for_account_row_lock TX-05 row lock: observed PostgreSQL Lock wait; transfer completed after lock release
+PASSED
+tests/integration/test_transactions.py::test_concurrent_same_uuid PASSED
+tests/integration/test_transactions.py::test_concurrent_conflicting_uuid PASSED
+tests/integration/test_transactions.py::test_invalid_transfer_changes_nothing[999-2-10] PASSED
+tests/integration/test_transactions.py::test_invalid_transfer_changes_nothing[1-999-10] PASSED
+tests/integration/test_transactions.py::test_invalid_transfer_changes_nothing[1-1-10] PASSED
+tests/integration/test_transactions.py::test_invalid_transfer_changes_nothing[0-2-10] PASSED
+tests/integration/test_transactions.py::test_invalid_transfer_changes_nothing[1-2-0] PASSED
+tests/integration/test_transactions.py::test_invalid_transfer_changes_nothing[1-2--1] PASSED
+tests/integration/test_transactions.py::test_overflow_is_rejected PASSED
+tests/integration/test_transactions.py::test_seed_is_repeatable_without_resetting_transfers PASSED
+tests/integration/test_transactions.py::test_application_role_permissions[CREATE DATABASE unrelated] PASSED
+tests/integration/test_transactions.py::test_application_role_permissions[CREATE SCHEMA unauthorized] PASSED
+tests/integration/test_transactions.py::test_application_role_permissions[TRUNCATE accounts] PASSED
+tests/integration/test_transactions.py::test_application_role_permissions[DELETE FROM accounts] PASSED
+tests/integration/test_transactions.py::test_application_role_permissions[UPDATE accounts SET initial_balance_cents=0] PASSED
+tests/integration/test_transactions.py::test_application_role_permissions[UPDATE lab_metadata SET token='invalid'] PASSED
+tests/integration/test_transactions.py::test_application_role_permissions[ALTER TABLE accounts ADD COLUMN bad int] PASSED
+tests/integration/test_transactions.py::test_application_role_permissions[SET ROLE dbresilience_owner] PASSED
+tests/integration/test_transactions.py::test_application_role_permissions[CREATE ROLE unauthorized] PASSED
+tests/integration/test_transactions.py::test_negative_balance_constraint_rejects_write PASSED
+tests/integration/test_transactions.py::test_exact_funds_and_destination_bigint_boundary PASSED
+tests/integration/test_z_restart.py::test_normal_shutdown_restart_preserves_all_data  Container dbresilience_lab-postgres-1 Stopping 
+ Container dbresilience_lab-postgres-1 Stopped 
+ Container dbresilience_lab-postgres-1 Starting 
+ Container dbresilience_lab-postgres-1 Started 
+ Container dbresilience_lab-postgres-1 Waiting 
+ Container dbresilience_lab-postgres-1 Healthy 
+RESTART: full account/transfer/ledger snapshots identical; sha256=b7d3cbb7bad12c60ebc814a6a00356628dc4ed3d9c4f7e7de2f256d47fe8accf; cluster=7700042295218901035; same container and persistent volume
+PASSED
+
+============================= 42 passed in 18.72s ==============================

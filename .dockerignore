@@ -1,0 +1,6 @@
+# Allowlist: the PITR and replication image build contexts contains only reviewed infrastructure and SQL.
+# Never send .env, .local/ or evidence to the Docker daemon.
+*
+!infra/pgbackrest/
+!infra/replication/
+!sql/001_schema.sql

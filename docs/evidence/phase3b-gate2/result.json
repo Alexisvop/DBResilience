@@ -1,0 +1,175 @@
+{
+  "audit_window_available_decrease_bytes": 409600,
+  "backup_restore": "NOT RUN",
+  "branch": "Fase_3",
+  "capacity_available_bytes_after_audit": 19134300160,
+  "capacity_available_bytes_before": 19134709760,
+  "capacity_available_bytes_final": 19129729024,
+  "capacity_samples": [
+    {
+      "available": 19134500864,
+      "event": "capacity-admission",
+      "filesystem_device": 66309,
+      "monotonic": 25955.071513766,
+      "utc_ns": 1793086068797721852
+    },
+    {
+      "available": 19134476288,
+      "event": "capacity-before-primary-data",
+      "filesystem_device": 66309,
+      "monotonic": 25955.08870889,
+      "utc_ns": 1793086068814982861
+    },
+    {
+      "available": 19134455808,
+      "event": "capacity-before-recovery-data",
+      "filesystem_device": 66309,
+      "monotonic": 25955.126756737,
+      "utc_ns": 1793086068852557932
+    },
+    {
+      "available": 19134435328,
+      "event": "capacity-before-repository",
+      "filesystem_device": 66309,
+      "monotonic": 25955.153412191,
+      "utc_ns": 1793086068879230931
+    },
+    {
+      "available": 19134414848,
+      "event": "capacity-before-wal-archive",
+      "filesystem_device": 66309,
+      "monotonic": 25955.176792213,
+      "utc_ns": 1793086068902866465
+    },
+    {
+      "available": 19134394368,
+      "event": "capacity-before-network",
+      "filesystem_device": 66309,
+      "monotonic": 25955.200744823,
+      "utc_ns": 1793086068926532964
+    },
+    {
+      "available": 19134386176,
+      "event": "capacity-after",
+      "filesystem_device": 66309,
+      "monotonic": 25955.639314731,
+      "utc_ns": 1793086069365394949
+    }
+  ],
+  "credentials": {
+    "current_owner": true,
+    "directory_mode": "0700",
+    "distinct_from_each_other": true,
+    "distinct_from_legacy": true,
+    "file_mode": "0600",
+    "files": 4,
+    "fingerprints_match_receipt": true,
+    "ignored_by_git": true,
+    "regular": true,
+    "single_link": true
+  },
+  "database_byte_comparison_performed": false,
+  "duration_scope": "First admitted capacity sample through final capacity sample in the provisioning process; excludes interactive decision and initial discovery",
+  "duration_seconds": 0.5678009650000604,
+  "final_capacity_utc_ns": 1793086707302614630,
+  "final_native_inventory_matches_post_provision": true,
+  "gate": 2,
+  "gate3_authorized": false,
+  "head": "b7e14bf1aa451d73be79fe2f63c910d965121110",
+  "human_authorization": "explicit; Gate 2 only",
+  "image_id": "sha256:4719a8c7563c0d9b949809589710046cec0da3bfce7a29ba665c57c848f4701a",
+  "inventory_after": {
+    "containers": 3,
+    "images": 5,
+    "networks": 8,
+    "volumes": 8
+  },
+  "inventory_before": {
+    "containers": 3,
+    "images": 5,
+    "networks": 7,
+    "volumes": 4
+  },
+  "network": {
+    "Containers": {},
+    "Created": "2026-10-27T01:27:48.944269945-06:00",
+    "Driver": "bridge",
+    "IPAM": {
+      "Config": [
+        {
+          "Gateway": "172.30.3.1",
+          "Subnet": "172.30.3.0/24"
+        }
+      ],
+      "Driver": "default",
+      "Options": null
+    },
+    "Id": "50ef22f1b88e65f1f3cf948f107719c71994ab9fcebc19429411e2d4f5cb1f5c",
+    "Name": "dbresilience_phase3_pitr_lab"
+  },
+  "pgbackrest": "NOT RUN",
+  "postgresql": "NOT RUN",
+  "protected_metadata_preserved": true,
+  "receipt_hmac_valid": true,
+  "repository_uuid_recorded_privately": true,
+  "reserved_bytes": 0,
+  "startup_lock_active": true,
+  "unit_runs": {
+    "after": {
+      "failed": 0,
+      "passed": 1023,
+      "pytest_seconds": 3.32,
+      "skipped": 0
+    },
+    "before": {
+      "failed": 0,
+      "passed": 1023,
+      "pytest_seconds": 3.23,
+      "skipped": 0
+    }
+  },
+  "verdict": "PASS WITH DOCUMENTED LIMITATIONS",
+  "volumes": [
+    {
+      "created": "2026-10-27T01:27:48-06:00",
+      "docker_reported_size_bytes": 0,
+      "driver": "local",
+      "enrollment_uuid_recorded_privately": true,
+      "links": 0,
+      "name": "dbresilience_phase3_pitr_primary_data",
+      "role": "primary",
+      "scope": "local"
+    },
+    {
+      "created": "2026-10-27T01:27:48-06:00",
+      "docker_reported_size_bytes": 0,
+      "driver": "local",
+      "enrollment_uuid_recorded_privately": true,
+      "links": 0,
+      "name": "dbresilience_phase3_pitr_recovery_data",
+      "role": "recovery",
+      "scope": "local"
+    },
+    {
+      "created": "2026-10-27T01:27:48-06:00",
+      "docker_reported_size_bytes": 0,
+      "driver": "local",
+      "enrollment_uuid_recorded_privately": true,
+      "links": 0,
+      "name": "dbresilience_phase3_pitr_repository",
+      "role": "repository",
+      "scope": "local"
+    },
+    {
+      "created": "2026-10-27T01:27:48-06:00",
+      "docker_reported_size_bytes": 0,
+      "driver": "local",
+      "enrollment_uuid_recorded_privately": true,
+      "links": 0,
+      "name": "dbresilience_phase3_pitr_wal_archive",
+      "role": "archive",
+      "scope": "local"
+    }
+  ],
+  "whole_work_window_available_decrease_bytes": 4980736
+}

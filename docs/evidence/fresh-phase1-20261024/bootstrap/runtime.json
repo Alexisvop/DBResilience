@@ -1,0 +1,37 @@
+{
+  "cluster": 7700126836146188331,
+  "container": "d28803f46f60322bdc82c0f1ec6c3d8de54b2b1e528460390787f05d745cae1c",
+  "current_database": "dbresilience",
+  "current_user": "dbresilience_admin",
+  "image": "postgres:18.6-bookworm@sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc",
+  "roles": [
+    {
+      "rolbypassrls": true,
+      "rolcanlogin": true,
+      "rolcreatedb": true,
+      "rolcreaterole": true,
+      "rolname": "dbresilience_admin",
+      "rolreplication": true,
+      "rolsuper": true
+    },
+    {
+      "rolbypassrls": false,
+      "rolcanlogin": true,
+      "rolcreatedb": false,
+      "rolcreaterole": false,
+      "rolname": "dbresilience_app",
+      "rolreplication": false,
+      "rolsuper": false
+    },
+    {
+      "rolbypassrls": false,
+      "rolcanlogin": false,
+      "rolcreatedb": false,
+      "rolcreaterole": false,
+      "rolname": "dbresilience_owner",
+      "rolreplication": false,
+      "rolsuper": false
+    }
+  ],
+  "version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit"
+}

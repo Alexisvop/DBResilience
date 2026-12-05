@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.8, pytest-9.1.1, pluggy-1.7.0 -- <PROJECT_ROOT>/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: <PROJECT_ROOT>
+configfile: pyproject.toml
+collecting ... collected 42 items
+
+tests/integration/test_contention.py::test_proven_transaction_contention[same_uuid_commit] PASSED [  2%]
+tests/integration/test_contention.py::test_proven_transaction_contention[same_uuid_rollback] PASSED [  4%]
+tests/integration/test_contention.py::test_proven_transaction_contention[conflicting_uuid] PASSED [  7%]
+tests/integration/test_contention.py::test_proven_transaction_contention[opposite] PASSED [  9%]
+tests/integration/test_contention.py::test_proven_transaction_contention[double_spend] PASSED [ 11%]
+tests/integration/test_integrity.py::test_integrity_independent_synthetic_states[valid-0-0-0] PASSED [ 14%]
+tests/integration/test_integrity.py::test_integrity_independent_synthetic_states[missing_credit-1-1-0] PASSED [ 16%]
+tests/integration/test_integrity.py::test_integrity_independent_synthetic_states[missing_debit-1-1-0] PASSED [ 19%]
+tests/integration/test_integrity.py::test_integrity_independent_synthetic_states[incorrect_amount-1-1-0] PASSED [ 21%]
+tests/integration/test_integrity.py::test_integrity_independent_synthetic_states[swapped_accounts-2-1-0] PASSED [ 23%]
+tests/integration/test_integrity.py::test_integrity_independent_synthetic_states[balanced_balance_tampering-2-0-0] PASSED [ 26%]
+tests/integration/test_integrity.py::test_integrity_independent_synthetic_states[negative_balance-0-0-1] PASSED [ 28%]
+tests/integration/test_integrity.py::test_integrity_independent_synthetic_states[bigint_boundary-0-0-0] PASSED [ 30%]
+tests/integration/test_transactions.py::test_tx01_success PASSED         [ 33%]
+tests/integration/test_transactions.py::test_tx02_insufficient_funds PASSED [ 35%]
+tests/integration/test_transactions.py::test_tx03_exception_before_commit PASSED [ 38%]
+tests/integration/test_transactions.py::test_tx04_idempotency_and_conflicting_reuse PASSED [ 40%]
+tests/integration/test_transactions.py::test_tx05_concurrent_double_spend PASSED [ 42%]
+tests/integration/test_transactions.py::test_tx05_opposite_direction_lock_order PASSED [ 45%]
+tests/integration/test_transactions.py::test_tx05_transfer_waits_for_account_row_lock PASSED [ 47%]
+tests/integration/test_transactions.py::test_concurrent_same_uuid PASSED [ 50%]
+tests/integration/test_transactions.py::test_concurrent_conflicting_uuid PASSED [ 52%]
+tests/integration/test_transactions.py::test_invalid_transfer_changes_nothing[999-2-10] PASSED [ 54%]
+tests/integration/test_transactions.py::test_invalid_transfer_changes_nothing[1-999-10] PASSED [ 57%]
+tests/integration/test_transactions.py::test_invalid_transfer_changes_nothing[1-1-10] PASSED [ 59%]
+tests/integration/test_transactions.py::test_invalid_transfer_changes_nothing[0-2-10] PASSED [ 61%]
+tests/integration/test_transactions.py::test_invalid_transfer_changes_nothing[1-2-0] PASSED [ 64%]
+tests/integration/test_transactions.py::test_invalid_transfer_changes_nothing[1-2--1] PASSED [ 66%]
+tests/integration/test_transactions.py::test_overflow_is_rejected PASSED [ 69%]
+tests/integration/test_transactions.py::test_seed_is_repeatable_without_resetting_transfers PASSED [ 71%]
+tests/integration/test_transactions.py::test_application_role_permissions[CREATE DATABASE unrelated] PASSED [ 73%]
+tests/integration/test_transactions.py::test_application_role_permissions[CREATE SCHEMA unauthorized] PASSED [ 76%]
+tests/integration/test_transactions.py::test_application_role_permissions[TRUNCATE accounts] PASSED [ 78%]
+tests/integration/test_transactions.py::test_application_role_permissions[DELETE FROM accounts] PASSED [ 80%]
+tests/integration/test_transactions.py::test_application_role_permissions[UPDATE accounts SET initial_balance_cents=0] PASSED [ 83%]
+tests/integration/test_transactions.py::test_application_role_permissions[UPDATE lab_metadata SET token='invalid'] PASSED [ 85%]
+tests/integration/test_transactions.py::test_application_role_permissions[ALTER TABLE accounts ADD COLUMN bad int] PASSED [ 88%]
+tests/integration/test_transactions.py::test_application_role_permissions[SET ROLE dbresilience_owner] PASSED [ 90%]
+tests/integration/test_transactions.py::test_application_role_permissions[CREATE ROLE unauthorized] PASSED [ 92%]
+tests/integration/test_transactions.py::test_negative_balance_constraint_rejects_write PASSED [ 95%]
+tests/integration/test_transactions.py::test_exact_funds_and_destination_bigint_boundary PASSED [ 97%]
+tests/integration/test_z_restart.py::test_normal_shutdown_restart_preserves_all_data PASSED [100%]
+
+============================= 42 passed in 16.98s ==============================

@@ -1,0 +1,18 @@
+{
+  "argv": [
+    ".venv/bin/python",
+    "scripts/check_secrets.py",
+    "--env-file",
+    ".local/fresh-phase1/.env",
+    "--env-file",
+    ".local/phase2/.env"
+  ],
+  "started_at_utc": "2026-10-25T02:36:22.680043+00:00",
+  "finished_at_utc": "2026-10-25T02:36:23.021890+00:00",
+  "exit_code": 0,
+  "raw_sha256": "ca07f1246b18817b176cf2b9d3367a3f236925e46f1d20ca03b1b9aa750a2aff",
+  "public_sha256": "ca07f1246b18817b176cf2b9d3367a3f236925e46f1d20ca03b1b9aa750a2aff",
+  "derivative": true,
+  "redactions": "Project/home paths replaced; configured secrets and prefixes suppressed.",
+  "private_original": ".local/phase2/commands/secrets-final-d38466fa-470b-40c1-8212-b4be9681de14/output.txt"
+}

@@ -1,0 +1,76 @@
+{
+  "Id": "sha256:4719a8c7563c0d9b949809589710046cec0da3bfce7a29ba665c57c848f4701a",
+  "RepoTags": [
+    "dbresilience-phase3:pg18.6-pgbackrest2.60.0-3a"
+  ],
+  "RepoDigests": [
+    "dbresilience-phase3@sha256:4719a8c7563c0d9b949809589710046cec0da3bfce7a29ba665c57c848f4701a"
+  ],
+  "Comment": "buildkit.dockerfile.v0",
+  "Created": "2026-10-26T21:46:21.401731191-06:00",
+  "Config": {
+    "ExposedPorts": {
+      "5432/tcp": {}
+    },
+    "Env": [
+      "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/18/bin",
+      "GOSU_VERSION=1.19",
+      "LANG=en_US.utf8",
+      "PG_MAJOR=18",
+      "PG_VERSION=18.6-1.pgdg12+2",
+      "PGDATA=/var/lib/postgresql/18/docker"
+    ],
+    "Entrypoint": [
+      "docker-entrypoint.sh"
+    ],
+    "Cmd": [
+      "postgres"
+    ],
+    "Volumes": {
+      "/var/lib/postgresql": {}
+    },
+    "StopSignal": "SIGINT"
+  },
+  "Architecture": "amd64",
+  "Os": "linux",
+  "Size": 626517375,
+  "RootFS": {
+    "Type": "layers",
+    "Layers": [
+      "sha256:9b35de7893378218e365c34c2c735fb0032a859112fb7345ca8ea73f9aa1db70",
+      "sha256:db1ac88f26ab6543a11c668433c7ba0676903864509130dce2712b08a2d236cb",
+      "sha256:951c9a77e7bc19bbfd57e23bfb018c41476fe503235ed026ddb3b26de1fa58ca",
+      "sha256:998e6a5f719f5ce542879a84e3f237b0b862018430d17c0d55999ee6fc3505d6",
+      "sha256:29fa5f0ea422e1b51aecfe62f49ada06595c950a0603860cc720044c1e36180d",
+      "sha256:8801eaec4d4132d41a84d6363b890246e24aac9170b27fe9b0c2bd6e1bedec9a",
+      "sha256:5ac67a6ca561fad5e39d339d5fdead79fb849b24f930528bcf3510f848b8cd68",
+      "sha256:f4cad7fb9592dce98679a72b6bee4a93c4a3a495cf52bb700e5ed644166479bb",
+      "sha256:78751e33f495444b471602759033d8ae1bc2b2d96bcf17e169e21260fb9f264d",
+      "sha256:0f02cad9d92ca7958b02c3462e22d9dbbee4ceec44c609518ad9b08cdd62a57e",
+      "sha256:edbcf41be49a438dec133dccd581a396383e319b81cb93bf6548b12f8e6f2e1e",
+      "sha256:4cc98087bb58083fe8fc8608f29a881817db405a88a6b67f49154aa825ea746f",
+      "sha256:bcecb6250ecf91ce0c00c46b90b1725453e265ac3fdd8219c22fe589ade80430",
+      "sha256:d6e3af61b76a4aa4d1a25bb41732c19341741dd0387d4a8fe48e55cc78d74df6",
+      "sha256:2936af4e9075b20447349a23bedff13ecc20c50ef688db85daed27b9daeda306",
+      "sha256:12714338771aa1142ab7dc20d45af4907f74f9eab47e23790e8ff8b76f6e6b9e",
+      "sha256:545b31c799fb5bd9c051fdc8addaa6686e632bb4695c20be7e065beaaf6eef84",
+      "sha256:0fcd801be7e0eb1f5e42f16242b8f58a572cf0c5e4a90d1b612ca60a69f15cff"
+    ]
+  },
+  "Metadata": {
+    "LastTagTime": "2026-10-27T03:46:21.537588313Z"
+  },
+  "Descriptor": {
+    "mediaType": "application/vnd.oci.image.index.v1+json",
+    "digest": "sha256:4719a8c7563c0d9b949809589710046cec0da3bfce7a29ba665c57c848f4701a",
+    "size": 856
+  },
+  "Identity": {
+    "Build": [
+      {
+        "Ref": "ongtunm91xe3z7vsw8fk1ooms",
+        "CreatedAt": "2026-10-26T21:46:21.606962824-06:00"
+      }
+    ]
+  }
+}

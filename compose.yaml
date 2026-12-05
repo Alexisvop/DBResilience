@@ -1,0 +1,37 @@
+name: ${DBR_PROJECT:-dbresilience_lab}
+services:
+  postgres:
+    image: postgres:18.6-bookworm@sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc
+    environment:
+      POSTGRES_USER: dbresilience_admin
+      POSTGRES_DB: dbresilience
+      POSTGRES_PASSWORD: ${DBR_ADMIN_PASSWORD:?Generate .env first}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256 --auth-local=scram-sha-256
+      DBR_APP_PASSWORD: ${DBR_APP_PASSWORD:?Generate .env first}
+      DBR_LAB_TOKEN: ${DBR_LAB_TOKEN:?Generate .env first}
+      DBR_PROJECT: ${DBR_PROJECT:-dbresilience_lab}
+    ports:
+      - "127.0.0.1:${DBR_PORT:-55432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./infra/postgres/001-bootstrap.sh:/docker-entrypoint-initdb.d/001-bootstrap.sh:ro
+      - ./sql:/opt/dbresilience/sql:ro
+    healthcheck:
+      test: [CMD-SHELL, "pg_isready -h 127.0.0.1 -p 5432 -U dbresilience_admin -d dbresilience"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 10s
+    stop_grace_period: 2m
+    mem_limit: 512m
+    shm_size: 128mb
+    networks: [lab]
+    labels:
+      org.dbresilience.scope: phase1
+networks:
+  lab:
+    driver: bridge
+volumes:
+  pgdata:
+    labels:
+      org.dbresilience.scope: phase1

@@ -1,0 +1,34 @@
+{
+  "run_id": "20261205T152702Z-stanza-add0c2",
+  "command": "stanza",
+  "status": "passed",
+  "started_utc": "2026-12-05T15:27:02.259802Z",
+  "finished_utc": "2026-12-05T15:27:03.009829Z",
+  "error": null,
+  "events": [
+    {
+      "event": "pgbackrest-stanza-create",
+      "utc": "2026-12-05T15:27:02.526365Z",
+      "exit_code": 0,
+      "seconds": 0.154
+    },
+    {
+      "event": "pgbackrest-check",
+      "utc": "2026-12-05T15:27:02.988454Z",
+      "exit_code": 0,
+      "seconds": 0.462
+    }
+  ],
+  "output": {
+    "archiver": {
+      "archived_count": 3,
+      "failed_count": 18,
+      "last_archived_wal": "000000010000000000000003",
+      "last_archived_time": "2026-12-05 15:27:02.879969+00:00",
+      "last_failed_wal": "000000010000000000000001",
+      "last_failed_time": "2026-12-05 15:26:56.420275+00:00",
+      "stats_reset": null,
+      "continuity": "NOT VERIFIED"
+    }
+  }
+}

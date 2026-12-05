@@ -1,0 +1,4 @@
+{"utc": "2026-10-24T07:07:16.072008+00:00", "argv": ["docker", "ps", "--all", "--format", "{{.Names}}"], "exit_code": 0, "expected_exit_code": 0, "output": "containers-before.txt"}
+{"utc": "2026-10-24T07:07:16.132204+00:00", "argv": ["docker", "ps", "--all", "--filter", "label=com.docker.compose.project=dbresilience_fresh_phase1_20261024", "--format", "{{.ID}}"], "exit_code": 0, "expected_exit_code": 0, "output": "../../../fresh-phase1-20261024/reuse-refusal/project-before.txt"}
+{"utc": "2026-10-24T07:07:16.168341+00:00", "argv": ["docker", "volume", "ls", "--format", "{{.Name}}"], "exit_code": 0, "expected_exit_code": 0, "output": "volumes-before.txt"}
+{"utc": "2026-10-24T07:07:16.207065+00:00", "argv": ["docker", "network", "ls", "--format", "{{.Name}}"], "exit_code": 0, "expected_exit_code": 0, "output": "networks-before.txt"}

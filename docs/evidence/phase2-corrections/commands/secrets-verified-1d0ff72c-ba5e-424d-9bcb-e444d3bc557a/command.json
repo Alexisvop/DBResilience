@@ -1,0 +1,37 @@
+{
+  "schema_version": 2,
+  "argv": [
+    ".venv/bin/python",
+    "scripts/check_secrets.py",
+    "--env-file",
+    "<PRIVATE_CONFIG>",
+    "--env-file",
+    "<PRIVATE_CONFIG>"
+  ],
+  "argument_redactions": [
+    {
+      "index": 2,
+      "reason": "private_configuration_path"
+    },
+    {
+      "index": 3,
+      "reason": "private_configuration_path"
+    },
+    {
+      "index": 4,
+      "reason": "private_configuration_path"
+    },
+    {
+      "index": 5,
+      "reason": "private_configuration_path"
+    }
+  ],
+  "started_at_utc": "2026-10-25T07:46:00.662841+00:00",
+  "finished_at_utc": "2026-10-25T07:46:01.118239+00:00",
+  "exit_code": 0,
+  "raw_sha256": "a9095018b6a85766dd89fda7d951c48f5ffe4c749f5170d71d090d0036dae5de",
+  "public_sha256": "a9095018b6a85766dd89fda7d951c48f5ffe4c749f5170d71d090d0036dae5de",
+  "derivative": true,
+  "redactions": "Structured argv redaction; output removes identified values and personal paths.",
+  "private_original": ".local/phase2/commands/secrets-verified-1d0ff72c-ba5e-424d-9bcb-e444d3bc557a/output.txt"
+}

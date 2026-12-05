@@ -1,0 +1,20 @@
+{
+  "host_port": 55433,
+  "integrity": {
+    "accounts": 10,
+    "initial_total_cents": 1000000,
+    "negative_accounts": 0,
+    "ok": true,
+    "total_cents": 1000000,
+    "transfers": 1,
+    "unbalanced_transfers": 0,
+    "unreconciled_accounts": 0
+  },
+  "normal_restart_persistence": true,
+  "original_unchanged": true,
+  "project": "dbresilience_fresh_phase1_20261024",
+  "resources_retained": true,
+  "snapshot_sha256": "7d0c1d881deba311956cc41f6d6490af66c198cae0c22b4e7218af647859c18e",
+  "status": "passed",
+  "volume": "dbresilience_fresh_phase1_20261024_pgdata"
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "argv": [
+    ".venv/bin/ruff",
+    "check",
+    "src",
+    "scripts",
+    "tests"
+  ],
+  "argument_redactions": [],
+  "started_at_utc": "2026-10-25T07:46:00.344190+00:00",
+  "finished_at_utc": "2026-10-25T07:46:00.358061+00:00",
+  "exit_code": 0,
+  "raw_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+  "public_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+  "derivative": true,
+  "redactions": "Structured argv redaction; output removes identified values and personal paths.",
+  "private_original": ".local/phase2/commands/lint-verified-3737bc54-d620-458b-970a-15f7533d2e40/output.txt"
+}

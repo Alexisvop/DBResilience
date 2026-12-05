@@ -1,0 +1,14 @@
+{
+  "argv": [
+    ".venv/bin/python",
+    "scripts/verify_phase2_preservation.py"
+  ],
+  "started_at_utc": "2026-10-25T02:35:54.033938+00:00",
+  "finished_at_utc": "2026-10-25T02:35:55.464597+00:00",
+  "exit_code": 0,
+  "raw_sha256": "765d08c1d99dcb3c15b8fc55d32d2e85d55c14ee366bab7b3d97c26e9598bff6",
+  "public_sha256": "765d08c1d99dcb3c15b8fc55d32d2e85d55c14ee366bab7b3d97c26e9598bff6",
+  "derivative": true,
+  "redactions": "Project/home paths replaced; configured secrets and prefixes suppressed.",
+  "private_original": ".local/phase2/commands/preservation-final-d6dc3bcd-03e0-4334-918c-611b19ecc535/output.txt"
+}

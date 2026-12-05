@@ -1,0 +1,79 @@
+{
+  "run_id": "20261205T152838Z-pitr02-52bebe",
+  "command": "pitr02",
+  "status": "failed",
+  "started_utc": "2026-12-05T15:28:38.533239Z",
+  "finished_utc": "2026-12-05T15:28:45.221914Z",
+  "error": null,
+  "events": [
+    {
+      "event": "destination-check",
+      "utc": "2026-12-05T15:28:39.453354Z",
+      "exit_code": 0,
+      "seconds": 0.698
+    },
+    {
+      "event": "pitr02-copy",
+      "utc": "2026-12-05T15:28:40.235633Z",
+      "exit_code": 0,
+      "seconds": 0.734
+    },
+    {
+      "event": "pitr02-delete-segment",
+      "utc": "2026-12-05T15:28:40.790373Z",
+      "exit_code": 0,
+      "seconds": 0.501
+    },
+    {
+      "event": "pgbackrest-info",
+      "utc": "2026-12-05T15:28:40.905371Z",
+      "exit_code": 0,
+      "seconds": 0.115
+    },
+    {
+      "event": "pgbackrest-restore-from-copy",
+      "utc": "2026-12-05T15:28:42.718683Z",
+      "exit_code": 0,
+      "seconds": 1.656
+    },
+    {
+      "event": "pitr02-start",
+      "utc": "2026-12-05T15:28:43.127460Z",
+      "exit_code": 0,
+      "seconds": 0.409
+    },
+    {
+      "event": "logs-dbresilience_pitr-pitr02-1",
+      "utc": "2026-12-05T15:28:45.221744Z",
+      "exit_code": 0,
+      "seconds": 0.032
+    }
+  ],
+  "output": {
+    "scenario": "PITR-02",
+    "removed_from_copy": [
+      "/var/lib/pgbackrest/archive/pitr/18-1/0000000100000000/000000010000000000000007-5adaf76fa58a4866c50bfe1e1d1917e0c443252a.zst"
+    ],
+    "target": "phase3_pitr01_963fa5b1",
+    "exit_code": 1,
+    "evaluation": {
+      "checks": {
+        "server_exited": true,
+        "nonzero_exit": true,
+        "target_not_reached_reported": true,
+        "never_ready": false
+      },
+      "removed_segment_mentioned": true,
+      "status": "failed"
+    },
+    "fatal_lines": [
+      "2026-12-05 15:28:43.331 UTC [13] FATAL:  recovery ended before configured recovery target was reached"
+    ],
+    "archive_get_lines": [
+      "2026-12-05 15:28:43.315 P00   INFO: archive-get command begin 2.60.0: [000000010000000000000007, pg_wal/RECOVERYXLOG] --no-archive-async --config=/etc/pgbackrest/recovery.conf --exec-id=19-1fdbec8d --lock-path=/tmp/pgbackrest --log-level-console=info --log-level-file=off --pg1-path=/var/lib/postgresql/18/recovery --process-max=2 --repo=1 --repo1-path=/var/lib/pgbackrest --stanza=pitr",
+      "2026-12-05 15:28:43.315 P00   INFO: unable to find 000000010000000000000007 in the archive",
+      "2026-12-05 15:28:43.329 P00   INFO: archive-get command begin 2.60.0: [000000010000000000000007, pg_wal/RECOVERYXLOG] --no-archive-async --config=/etc/pgbackrest/recovery.conf --exec-id=21-af485eed --lock-path=/tmp/pgbackrest --log-level-console=info --log-level-file=off --pg1-path=/var/lib/postgresql/18/recovery --process-max=2 --repo=1 --repo1-path=/var/lib/pgbackrest --stanza=pitr",
+      "2026-12-05 15:28:43.329 P00   INFO: unable to find 000000010000000000000007 in the archive"
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "evidence": "docs/evidence/phase2/runs/CR-01-31dd5894-0ffa-4e5d-8bc2-fe6d12644600",
+  "scenario": "CR-01",
+  "status": "passed"
+}

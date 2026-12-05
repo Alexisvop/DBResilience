@@ -1,0 +1,119 @@
+{
+  "primary_fingerprint": "B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8",
+  "signed_package": {
+    "Package": "pgbackrest",
+    "Version": "2.60.0-1.pgdg12+1",
+    "Architecture": "amd64",
+    "Maintainer": "Debian PostgreSQL Maintainers <team+postgresql@tracker.debian.org>",
+    "Installed-Size": "1274",
+    "Depends": "postgresql-common, libbz2-1.0, libc6 (>= 2.34), libgcc-s1 (>= 4.2), liblz4-1 (>= 0.0~r127), libpq5, libssh2-1 (>= 1.5.0), libssl3 (>= 3.0.0), libsystemd0, libxml2 (>= 2.7.4), libzstd1 (>= 1.5.2), zlib1g (>= 1:1.1.4)",
+    "Suggests": "pgbackrest-doc, check-pgbackrest",
+    "Homepage": "https://www.pgbackrest.org/",
+    "Priority": "optional",
+    "Section": "database",
+    "Filename": "pool/main/p/pgbackrest/pgbackrest_2.60.0-1.pgdg12+1_amd64.deb",
+    "Size": "500544",
+    "SHA512": "8f3e3790473bc23df356149d11c2caef6a9541d8edfc58e87ae31ab0a9dd5241ca979c642abf8bc787f4926d51c75f0343c41c585bc8cc0468cb4829684d5f4f",
+    "SHA256": "f60e8abdebff781fc0ca9434ccb3c54a30f1bf6dfe70c69556f19fd08ac647f6",
+    "SHA1": "a4f483d4aa366f8a97ac1c11bbf1fa4aa52adf74",
+    "MD5sum": "0503d6631dbe71140c0b5d988d4b1d2a",
+    "Description": "Reliable PostgreSQL Backup & Restore"
+  },
+  "downloads": [
+    {
+      "url": "https://www.postgresql.org/media/keys/ACCC4CF8.asc",
+      "file": "ACCC4CF8.asc",
+      "bytes": 4812,
+      "sha256": "0144068502a1eddd2a0280ede10ef607d1ec592ce819940991203941564e8e76"
+    },
+    {
+      "url": "https://apt.postgresql.org/pub/repos/apt/dists/bookworm-pgdg/InRelease",
+      "file": "InRelease",
+      "bytes": 188825,
+      "sha256": "fb66cb3078709572d9987300a22bd32900a7d81731c32eeb585c54f08409250d"
+    },
+    {
+      "url": "https://apt.postgresql.org/pub/repos/apt/dists/bookworm-pgdg/main/binary-amd64/Packages.gz",
+      "file": "Packages.gz",
+      "bytes": 1215214,
+      "sha256": "a97568d6d59abc0a5153373ef756a32b45b38a1151acee7771a0902b10e46058"
+    },
+    {
+      "url": "https://apt.postgresql.org/pub/repos/apt/pool/main/p/pgbackrest/pgbackrest_2.60.0-1.pgdg12+1_amd64.deb",
+      "file": "pgbackrest.deb",
+      "bytes": 500544,
+      "sha256": "f60e8abdebff781fc0ca9434ccb3c54a30f1bf6dfe70c69556f19fd08ac647f6"
+    }
+  ],
+  "signature_commands": [
+    {
+      "argv": [
+        "gpg",
+        "--no-options",
+        "--homedir",
+        "<PROJECT_ROOT>/.local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/package-review-v2/gnupg",
+        "--batch",
+        "--with-colons",
+        "--show-keys",
+        "<PROJECT_ROOT>/.local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/package-review-v2/ACCC4CF8.asc"
+      ],
+      "exit_code": 0,
+      "stdout": "pub:-:4096:1:7FCC7D46ACCC4CF8:1318537154:::-:::scSC::::::23::0:\nfpr:::::::::B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8:\nuid:-::::1483540543::690A171644E1C59F7E5E68775492644846BBC421::PostgreSQL Debian Repository::::::::::0:\n",
+      "stderr": "gpg: keybox '<PROJECT_ROOT>/.local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/package-review-v2/gnupg/pubring.kbx' created\ngpg: <PROJECT_ROOT>/.local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/package-review-v2/gnupg/trustdb.gpg: trustdb created\n"
+    },
+    {
+      "argv": [
+        "gpg",
+        "--no-options",
+        "--homedir",
+        "<PROJECT_ROOT>/.local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/package-review-v2/gnupg",
+        "--batch",
+        "--dearmor",
+        "--output",
+        "<PROJECT_ROOT>/.local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/package-review-v2/pgdg.gpg",
+        "<PROJECT_ROOT>/.local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/package-review-v2/ACCC4CF8.asc"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "gpgv",
+        "--homedir",
+        "<PROJECT_ROOT>/.local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/package-review-v2/gnupg",
+        "--keyring",
+        "<PROJECT_ROOT>/.local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/package-review-v2/pgdg.gpg",
+        "--status-fd",
+        "1",
+        "--output",
+        "<PROJECT_ROOT>/.local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/package-review-v2/Release",
+        "<PROJECT_ROOT>/.local/phase3b-gate1/run-2c23ee01435949738b4dbd3be9bb3d93/package-review-v2/InRelease"
+      ],
+      "exit_code": 0,
+      "stdout": "[GNUPG:] PLAINTEXT 74 0 \n[GNUPG:] NEWSIG\n[GNUPG:] KEY_CONSIDERED B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8 0\n[GNUPG:] SIG_ID pH49oGQ+8ZJjbzBHeWkwMuefD7M 2026-10-26 1793045671\n[GNUPG:] GOODSIG 7FCC7D46ACCC4CF8 PostgreSQL Debian Repository\n[GNUPG:] VALIDSIG B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8 2026-10-26 1793045671 0 4 0 1 10 01 B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8\n",
+      "stderr": "gpgv: Signature made Mon Oct 26 14:14:31 2026 CST\ngpgv:                using RSA key B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8\ngpgv: Good signature from \"PostgreSQL Debian Repository\"\n"
+    }
+  ],
+  "package_control_hashes": {
+    "conffiles": "ea5509f885c319d233f33cd3a2a7b6a8f1b4c50848c84158f743a27f72dc5688",
+    "control": "6975c0e3081543bc4e98c95c79cfa5573c197e6d6e30112ad16b064946563e6c",
+    "postinst": "2a94e06f47ce3513c15b0c963c08f42214f996302d756654e9699e3a96f35880",
+    "postrm": "b173b7823ae94dc24994e150a8056f3077ba3dd42ace93a48371c274af05974c"
+  },
+  "binary_metadata": [
+    {
+      "path": "./usr/bin/pgbackrest",
+      "bytes": 1250416,
+      "mode": "0o755",
+      "uid": 0,
+      "gid": 0
+    }
+  ],
+  "authenticated_binary_hash": {
+    "/usr/bin/pgbackrest": "d3a6d83569a76c1b85097e42b0d1ecd3c5855095296e78036e193f84ce095d6f"
+  },
+  "host_installation": false,
+  "installation_inside_authorized_build": true,
+  "postinst_review": "Creates postgres-owned pgBackRest directories/default config; conditional systemd helpers; no PostgreSQL initialization. Full scripts retained privately."
+}

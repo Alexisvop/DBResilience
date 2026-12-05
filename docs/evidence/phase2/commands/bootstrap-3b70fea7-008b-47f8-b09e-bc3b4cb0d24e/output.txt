@@ -1,0 +1,36 @@
+{
+  "docker_storage_free_bytes": 15343935488,
+  "image": "postgres:18.6-bookworm@sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc",
+  "memory_available_kib": 3592956,
+  "port": 55434,
+  "preflight": "passed",
+  "project": "dbresilience_phase2_crash",
+  "volume": "dbresilience_phase2_crash_pgdata"
+}
+
+Startup argv: ["docker", "compose", "--project-name", "dbresilience_phase2_crash", "--env-file", "./.local/phase2/.env", "--file", "./compose.phase2.yaml", "up", "--detach", "--no-recreate", "--no-deps", "--wait", "--wait-timeout", "90", "postgres"]
+
+{
+  "integrity": {
+    "accounts": 10,
+    "initial_total_cents": 1000000,
+    "negative_accounts": 0,
+    "ok": true,
+    "total_cents": 1000000,
+    "transfers": 0,
+    "unbalanced_transfers": 0,
+    "unreconciled_accounts": 0
+  },
+  "pg_waldump_version": "pg_waldump (PostgreSQL) 18.6 (Debian 18.6-1.pgdg12+2)",
+  "target": {
+    "cluster_identifier": "7700426461194825772",
+    "container_id": "f4f0527322c97dc60c3c4c5f1c0f4ae17f2ee084eefd33a73f5c348b55b29851",
+    "image": "postgres:18.6-bookworm@sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc",
+    "image_id": "sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc",
+    "port": 55434,
+    "project": "dbresilience_phase2_crash",
+    "volume": "dbresilience_phase2_crash_pgdata",
+    "volume_created_at": "2026-10-24T20:27:28-06:00"
+  }
+}
+

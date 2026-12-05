@@ -1,0 +1,3 @@
+{"utc": "2026-10-25T02:31:28.145225+00:00", "event": "scenario_started", "scenario": "CR-03"}
+{"utc": "2026-10-25T02:31:28.422252+00:00", "event": "ready", "backend_pid": 467, "commit_sent": true, "driver_ack_received": true}
+{"utc": "2026-10-25T02:31:28.424579+00:00", "event": "client_exit", "exit_code": 74}

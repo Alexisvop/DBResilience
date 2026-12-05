@@ -1,0 +1,21 @@
+{
+  "available_bytes_initial": 19147554816,
+  "available_bytes_prepared": 19146412032,
+  "conservative_bytes": 16106127360,
+  "containers": 3,
+  "credential_provisioning_run": false,
+  "database_operations_run": false,
+  "docker_mutations_run": false,
+  "filesystem_device": 66309,
+  "image_id": "sha256:4719a8c7563c0d9b949809589710046cec0da3bfce7a29ba665c57c848f4701a",
+  "native_before_after_equal": true,
+  "native_sha256": "15d99ce7e6caa9bc6dd8d5f5fd0b23cef6d2b12a01b2aa85f80330dcccb3329a",
+  "networks": 7,
+  "prepared_utc_ns": 1793084856041228868,
+  "protected_gate1_metadata_unchanged": true,
+  "reserved_bytes": 0,
+  "stage": "pre-provisioning",
+  "status": "ELIGIBLE_PENDING_GATE2_APPROVAL",
+  "utc_ns": 1793084265141415500,
+  "volumes": 4
+}

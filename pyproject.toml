@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dbresilience"
+version = "0.1.0"
+description = "Synthetic PostgreSQL transaction reliability lab, Phase 1"
+# Specification floor; the validated hash lock currently targets CPython 3.14 only.
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["psycopg[binary]==3.3.6"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1", "ruff==0.17.2"]
+
+[project.scripts]
+dbresilience = "dbresilience.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+markers = ["integration: requires the verified lab database", "restart: normal lab stop/start", "crash: separately authorized Phase 2 SIGKILL"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]

@@ -1,0 +1,79 @@
+# Sanitized historical derivative S12; not unmodified raw execution output. Original input: docs/evidence/environment-final.txt. See the provenance catalog in docs/evidence/sanitized/. Personal paths are project-relative or <USER_HOME>; unrelated resources/ports use stable placeholders. Commands assume the project root; statuses, timestamps, counts, lab identities and money are preserved.
+
+2026-10-24T01:47:51Z
+.
+NAME="Arch Linux"
+PRETTY_NAME="Arch Linux"
+ID=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;23;147;209"
+HOME_URL="https://archlinux.org/"
+DOCUMENTATION_URL="https://wiki.archlinux.org/"
+SUPPORT_URL="https://bbs.archlinux.org/"
+BUG_REPORT_URL="https://gitlab.archlinux.org/groups/archlinux/-/issues"
+PRIVACY_POLICY_URL="https://terms.archlinux.org/docs/privacy-policy/"
+LOGO=archlinux-logo
+Linux 7.2.11-arch1-1 x86_64 GNU/Linux
+Shell: /usr/bin/bash
+Python 3.14.8
+/usr/bin/python: No module named pip
+pip 26.2.1
+pip 26.2.1 from ./.venv/lib/python3.14/site-packages/pip (python 3.14)
+dbresilience==0.1.0
+iniconfig==2.3.1
+packaging==26.3
+pip==26.2.1
+pluggy==1.7.0
+psycopg==3.3.6
+psycopg-binary==3.3.6
+Pygments==2.21.0
+pytest==9.1.1
+ruff==0.17.2
+setuptools==84.2.1
+Docker version 29.9.2, build a82e528901
+Docker Compose version 5.6.1
+Docker server: 29.9.2
+git version 2.56.0
+scripts/check_environment.sh: line 19: psql: command not found
+codex-cli 0.164.0
+dbresilience_lab-postgres-1	postgres:18.6-bookworm	127.0.0.1:55432->5432/tcp	Up 48 seconds (healthy)
+UNRELATED_CONTAINER_01	UNRELATED_IMAGE_01		Exited (0) 5 months ago
+UNRELATED_CONTAINER_02	UNRELATED_IMAGE_02		Exited (0) 7 months ago
+UNRELATED_CONTAINER_03	UNRELATED_IMAGE_03		Exited (127) 7 months ago
+UNRELATED_CONTAINER_04	hello-world		Exited (0) 8 months ago
+DRIVER    VOLUME NAME
+local     dbresilience_lab_pgdata
+local     UNRELATED_VOLUME_01
+NAME                STATUS              CONFIG FILES
+dbresilience_lab    running(1)          ./compose.yaml
+["postgres@sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc"] amd64
+postgres:18.6-bookworm@sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc "healthy" {"5432/tcp":[{"HostIp":"127.0.0.1","HostPort":"55432"}]} [{"Type":"bind","Source":"./infra/postgres/001-bootstrap.sh","Destination":"/docker-entrypoint-initdb.d/001-bootstrap.sh","Mode":"ro","RW":false,"Propagation":"rprivate"},{"Type":"bind","Source":"./sql","Destination":"/opt/dbresilience/sql","Mode":"ro","RW":false,"Propagation":"rprivate"},{"Type":"volume","Name":"dbresilience_lab_pgdata","Source":"/var/lib/docker/volumes/dbresilience_lab_pgdata/_data","Destination":"/var/lib/postgresql","Driver":"local","Mode":"rw","RW":true,"Propagation":""}]
+postgres (PostgreSQL) 18.6 (Debian 18.6-1.pgdg12+2)
+psql (PostgreSQL) 18.6 (Debian 18.6-1.pgdg12+2)
+State  Recv-Q Send-Q Local Address:Port  Peer Address:Port
+LISTEN 0      128        127.0.0.1:<OTHER_LOCAL_PORT_01>      0.0.0.0:*
+LISTEN 0      128        127.0.0.1:<OTHER_LOCAL_PORT_02>      0.0.0.0:*
+LISTEN 0      4096       127.0.0.1:<OTHER_LOCAL_PORT_03>      0.0.0.0:*
+LISTEN 0      128        127.0.0.1:<OTHER_LOCAL_PORT_04>      0.0.0.0:*
+LISTEN 0      128        127.0.0.1:<OTHER_LOCAL_PORT_05>      0.0.0.0:*
+LISTEN 0      128        127.0.0.1:<OTHER_LOCAL_PORT_06>      0.0.0.0:*
+LISTEN 0      128        127.0.0.1:<OTHER_LOCAL_PORT_07>      0.0.0.0:*
+LISTEN 0      4096       127.0.0.1:<OTHER_LOCAL_PORT_08>      0.0.0.0:*
+LISTEN 0      128        127.0.0.1:<OTHER_LOCAL_PORT_09>      0.0.0.0:*
+LISTEN 0      128        127.0.0.1:<OTHER_LOCAL_PORT_10>      0.0.0.0:*
+LISTEN 0      4096       127.0.0.1:55432      0.0.0.0:*
+LISTEN 0      128        127.0.0.1:<OTHER_LOCAL_PORT_11>      0.0.0.0:*
+LISTEN 0      128        127.0.0.1:<OTHER_LOCAL_PORT_12>      0.0.0.0:*
+LISTEN 0      4096       127.0.0.1:<OTHER_LOCAL_PORT_13>      0.0.0.0:*
+LISTEN 0      128        127.0.0.1:<OTHER_LOCAL_PORT_14>      0.0.0.0:*
+LISTEN 0      128        127.0.0.1:<OTHER_LOCAL_PORT_15>      0.0.0.0:*
+LISTEN 0      511        127.0.0.1:<OTHER_LOCAL_PORT_16>      0.0.0.0:*
+LISTEN 0      4096       127.0.0.1:<OTHER_LOCAL_PORT_17>      0.0.0.0:*
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p5  109G   89G   15G  86% /
+               total        used        free      shared  buff/cache   available
+Mem:           7.5Gi       5.1Gi       466Mi       649Mi       2.9Gi       2.4Gi
+Swap:          4.0Gi       1.1Gi       2.9Gi
+fatal: not a git repository (or any of the parent directories): .git
+Git diff unavailable: this directory is not a valid Git repository.
+11b024e9b824ec168018505ac9b342bcda2475814c5e978034e8bf3bceaeb615  PROJECT_SPEC.md

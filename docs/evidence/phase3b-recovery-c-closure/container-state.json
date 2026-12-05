@@ -1,0 +1,12 @@
+{
+    "container_id": "e2b6f82f39e85025fafcbf9aac0e84d5543eb4632113d978b610a1fabe3fae50",
+    "name": "/dbresilience_phase3_pitr-primary-1",
+    "image": "sha256:4719a8c7563c0d9b949809589710046cec0da3bfce7a29ba665c57c848f4701a",
+    "stop_signal": "SIGINT",
+    "started_at": "2026-10-29T02:38:42.637929142Z",
+    "finished_at": "2026-10-29T05:58:15.39837182Z",
+    "running": false,
+    "exit_code": 0,
+    "oom_killed": false,
+    "restart_count": 0
+}

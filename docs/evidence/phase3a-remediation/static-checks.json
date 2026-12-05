@@ -1,0 +1,16 @@
+{
+  "counts": {
+    "python": 54,
+    "json": 171,
+    "jsonl": 14,
+    "local_markdown_links": 356,
+    "changed_markdown_fragments": 6,
+    "changed_text_exposure_checks": 26
+  },
+  "protected_tracked_files": 418,
+  "unit_isolation_unchanged": true,
+  "preexisting_untracked_preserved": true,
+  "head_main_index_preserved": true,
+  "failures": [],
+  "exposure_scope": "Changed deliverable pattern scan; no private credentials read or exact-secret comparison"
+}

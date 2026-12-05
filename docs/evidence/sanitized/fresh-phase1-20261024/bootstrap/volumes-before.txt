@@ -1,0 +1,4 @@
+# Sanitized historical derivative S19; not unmodified raw execution output. Original input: docs/evidence/fresh-phase1-20261024/bootstrap/volumes-before.txt. See the provenance catalog in docs/evidence/sanitized/. Personal paths are project-relative or <USER_HOME>; unrelated resources/ports use stable placeholders. Commands assume the project root; statuses, timestamps, counts, lab identities and money are preserved.
+
+dbresilience_lab_pgdata
+UNRELATED_VOLUME_01

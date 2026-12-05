@@ -1,0 +1,30 @@
+........................................................................ [ 22%]
+........................................................................ [ 45%]
+.....................................................F.................. [ 68%]
+........................................................................ [ 91%]
+...........................                                              [100%]
+=================================== FAILURES ===================================
+_______ test_published_result_cleanup_error_preserves_complete_artifacts _______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fbaeb3e8f30>
+record = <dbresilience.experiment_evidence.Record object at 0x7fbaeb3d42c0>
+
+    def test_published_result_cleanup_error_preserves_complete_artifacts(monkeypatch, record):
+        original = evidence.Path.unlink
+    
+        def fail_final_temporary_cleanup(path, *args, **kwargs):
+            if path.name.startswith(".result.json."):
+                raise OSError("Synthetic temporary cleanup failure after publication")
+            return original(path, *args, **kwargs)
+    
+        monkeypatch.setattr(evidence.Path, "unlink", fail_final_temporary_cleanup)
+>       with pytest.raises(evidence.PublicationError, match="Final result is published") as error:
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'Final result is published'
+E         Actual message: 'Evidence publication failed; run remains incomplete.'
+
+tests/unit/test_phase2_finalization.py:169: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_phase2_finalization.py::test_published_result_cleanup_error_preserves_complete_artifacts
+1 failed, 314 passed in 1.63s

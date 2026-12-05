@@ -1,0 +1,16 @@
+{
+  "argv": [
+    ".venv/bin/python",
+    "-m",
+    "dbresilience.experiments",
+    "dry-run"
+  ],
+  "started_at_utc": "2026-10-25T02:31:36.491793+00:00",
+  "finished_at_utc": "2026-10-25T02:31:36.971265+00:00",
+  "exit_code": 0,
+  "raw_sha256": "9b041e61bc7912f670205c811f9684c35d54c7708000cd0ad5099c4af4a07763",
+  "public_sha256": "9b041e61bc7912f670205c811f9684c35d54c7708000cd0ad5099c4af4a07763",
+  "derivative": true,
+  "redactions": "Project/home paths replaced; configured secrets and prefixes suppressed.",
+  "private_original": ".local/phase2/commands/approval-target-f13a4bac-4911-46df-b6b2-5fbc77544289/output.txt"
+}

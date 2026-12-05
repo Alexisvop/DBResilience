@@ -1,0 +1,72 @@
+DBResilience/
+├── .env.example
+├── .gitignore
+├── PROJECT_SPEC.md
+├── README.md
+├── compose.yaml
+├── docs/
+│   ├── architecture.md
+│   ├── engineering-log.md
+│   ├── evidence/
+│   │   ├── application-persistence.json
+│   │   ├── bash-version.txt
+│   │   ├── cli-demo.txt
+│   │   ├── commands.md
+│   │   ├── deliverable-sha256.txt
+│   │   ├── env-permissions.txt
+│   │   ├── environment-final.txt
+│   │   ├── environment.txt
+│   │   ├── file-tree.txt
+│   │   ├── integration-final.txt
+│   │   ├── integration-initial.txt
+│   │   ├── integration-run2.txt
+│   │   ├── integrity-final.json
+│   │   ├── lint-final.txt
+│   │   ├── persisted-demo-transfer.json
+│   │   ├── postgres-normal-restart.txt
+│   │   ├── quality-final.txt
+│   │   ├── runtime-final.json
+│   │   ├── security-final.txt
+│   │   ├── unit-final.txt
+│   │   ├── unit-initial.txt
+│   │   └── unit-run2.txt
+│   ├── limitations.md
+│   ├── phase1-report.md
+│   ├── security-and-safety.md
+│   ├── testing.md
+│   └── transaction-model.md
+├── infra/
+│   └── postgres/
+│       └── 001-bootstrap.sh
+├── pyproject.toml
+├── requirements.lock
+├── scripts/
+│   ├── check_environment.sh
+│   ├── check_secrets.py
+│   ├── inspect_runtime.py
+│   ├── run_phase1_demo.sh
+│   └── setup_env.py
+├── sql/
+│   └── 001_schema.sql
+├── src/
+│   └── dbresilience/
+│       ├── __init__.py
+│       ├── cli.py
+│       ├── config.py
+│       ├── database.py
+│       ├── integrity.py
+│       ├── safety.py
+│       └── transfers.py
+└── tests/
+    ├── integration/
+    │   ├── conftest.py
+    │   ├── test_transactions.py
+    │   └── test_z_restart.py
+    └── unit/
+        ├── test_config_safety.py
+        ├── test_errors.py
+        └── test_validation.py
+
+56 deliverable files; 55 added, PROJECT_SPEC.md unchanged.
+Private/generated resources: .env (0600), .venv/, .local/, caches (excluded above).
+Environment-owned hidden directories: .git/, .agents/, .codex/, .aws/ (excluded above).

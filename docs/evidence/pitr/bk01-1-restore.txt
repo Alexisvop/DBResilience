@@ -1,0 +1,7 @@
+$ docker compose --env-file <repo>/.local/pitr/.env -p dbresilience_pitr -f <repo>/compose.pitr.yaml --profile recovery run --rm --no-deps -T --entrypoint pgbackrest recovery --config=/etc/pgbackrest/recovery.conf --stanza=pitr --repo=1 --pg1-path=/var/lib/postgresql/18/recovery --set=20261205-152708F --no-delta --type=immediate --target-timeline=1 --target-action=pause restore
+--- stdout
+P00  ERROR: [031]: option 'target-timeline' not valid without option 'type' in ('default', 'lsn', 'name', 'standby', 'time', 'xid')
+
+--- stderr
+ Container dbresilience_pitr-recovery-run-f8888d218eac Creating 
+ Container dbresilience_pitr-recovery-run-f8888d218eac Created 

@@ -1,0 +1,72 @@
+{
+  "protected_containers": [
+    {
+      "id": "f4f0527322c97dc60c3c4c5f1c0f4ae17f2ee084eefd33a73f5c348b55b29851",
+      "name": "/dbresilience_phase2_crash-postgres-1",
+      "created": "2026-10-25T02:27:28.706789702Z",
+      "image_id": "sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc",
+      "restart_count": 0,
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "no"
+      },
+      "state": "exited",
+      "pid": 0,
+      "exit_code": 0,
+      "project": "dbresilience_phase2_crash"
+    },
+    {
+      "id": "d28803f46f60322bdc82c0f1ec6c3d8de54b2b1e528460390787f05d745cae1c",
+      "name": "/dbresilience_fresh_phase1_20261024-postgres-1",
+      "created": "2026-10-24T07:04:47.041493094Z",
+      "image_id": "sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc",
+      "restart_count": 0,
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "no"
+      },
+      "state": "exited",
+      "pid": 0,
+      "exit_code": 0,
+      "project": "dbresilience_fresh_phase1_20261024"
+    },
+    {
+      "id": "dd402dfe6fce5d8e43662d8a93dededf6ba5d9ac5bc7587a7ddf3bceede56b87",
+      "name": "/dbresilience_lab-postgres-1",
+      "created": "2026-10-24T02:42:45.695442754Z",
+      "image_id": "sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc",
+      "restart_count": 0,
+      "restart_policy": {
+        "MaximumRetryCount": 0,
+        "Name": "no"
+      },
+      "state": "exited",
+      "pid": 0,
+      "exit_code": 0,
+      "project": "dbresilience_lab"
+    }
+  ],
+  "container_volume_network_metadata_equal": true,
+  "existing_images_preserved": true,
+  "volumes": [
+    "dbresilience_fresh_phase1_20261024_pgdata",
+    "dbresilience_lab_pgdata",
+    "dbresilience_phase2_crash_pgdata",
+    "proyectoschamba_oracle_data"
+  ],
+  "networks": [
+    "bd_network",
+    "bridge",
+    "dbresilience_fresh_phase1_20261024_lab",
+    "dbresilience_lab_lab",
+    "dbresilience_phase2_crash_lab",
+    "host",
+    "none"
+  ],
+  "validation_containers_remaining": 0,
+  "volumes_created": 0,
+  "networks_created": 0,
+  "financial_database_contents": "NOT ACCESSED",
+  "private_before_sha256": "7819ce608a57ce6120bcb5fc84a16dc6d617c7e8780478fe244e6f9ede23da29",
+  "private_after_sha256": "6bce50a44834634c67a32c5a6b9d2cb39f764e3bcce43af2d983581b0d95102e"
+}

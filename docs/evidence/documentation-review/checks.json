@@ -1,0 +1,101 @@
+{
+  "review": "documentation and publication privacy",
+  "baseline_head": "cdf64e37b8fead6f00379961b079d9b3afb9d5f6",
+  "branch": "Fase_3",
+  "verdict": "REQUIRES CORRECTIONS",
+  "reason": "Historical session transcript, conversational/personal material and author metadata require an independent publication decision; no automatic rewrite authorized.",
+  "tracked_baseline_files": 624,
+  "working_tree_review_selection": 627,
+  "history": {
+    "locally_reachable_commits": 19,
+    "distinct_blobs": 708,
+    "blob_bytes": 5137945,
+    "confirmed_secret_findings": 0,
+    "historical_privacy_findings": true,
+    "remote_visibility": "NOT VERIFIED",
+    "unreachable_objects": "NOT INSPECTED"
+  },
+  "secret_scan": {
+    "known_values_compared": 13,
+    "prefix_length": 16,
+    "confirmed_secret_findings": 0,
+    "private_key_or_certificate_findings": 0,
+    "limits": "Exact values/prefixes and scoped patterns plus manual candidate classification; not an exhaustive detector of unknown or encoded secrets."
+  },
+  "checks": {
+    "relative_markdown_links": {
+      "exit_code": 0,
+      "documents": 72,
+      "references": 595,
+      "errors": 0,
+      "external_urls": "NOT CONTACTED"
+    },
+    "python_ast": {
+      "exit_code": 0,
+      "files": 79
+    },
+    "bash_syntax": {
+      "exit_code": 0,
+      "files": 8
+    },
+    "json_jsonl": {
+      "exit_code": 0,
+      "files": 237
+    },
+    "historical_evidence_preservation": {
+      "exit_code": 0,
+      "files": 483
+    },
+    "non_documentation_and_master_specification_preservation": {
+      "exit_code": 0
+    },
+    "ruff-check": {
+      "exit_code": 0
+    },
+    "ruff-format": {
+      "exit_code": 0
+    },
+    "dependencies": {
+      "exit_code": 0
+    },
+    "scoped-secrets": {
+      "exit_code": 0
+    },
+    "diff-check": {
+      "exit_code": 0
+    }
+  },
+  "ruff_formatted_files": 79,
+  "dependency_warning": "pip disabled its unavailable user cache; dependency check exited 0; no permissions or dependencies were changed.",
+  "link_checker_initial_diagnostic": "New unstaged evidence files initially fell outside the tracked-only selection. The final selection includes reviewed pending additions; no staging or target deletion was used.",
+  "unit_integration_and_runtime_tests": "NOT RUN; documentation-only changes; historical 1344 unit passes are not a new execution",
+  "docker_sql_and_signals": "NOT RUN",
+  "index_empty": true,
+  "historical_manifests": "UNCHANGED",
+  "modified_files": [
+    "README.md",
+    "docs/architecture.md",
+    "docs/engineering-log.md",
+    "docs/limitations.md",
+    "docs/phase3-architecture.md",
+    "docs/phase3a-remediation.md",
+    "docs/phase3a-report.md",
+    "docs/phase3b-gate1-report.md",
+    "docs/security-and-safety.md",
+    "docs/testing.md"
+  ],
+  "added_files": [
+    "docs/documentation-review.md",
+    "docs/evidence/documentation-review/checks.json",
+    "docs/evidence/documentation-review/files.sha256"
+  ],
+  "reproduction_commands": [
+    ".venv/bin/ruff check --no-cache src tests scripts",
+    ".venv/bin/ruff format --check --no-cache src tests scripts",
+    ".venv/bin/python -B -m pip check",
+    ".venv/bin/python -B scripts/check_secrets.py --env-file <PRIVATE_PHASE2_ENV> --env-file <PRIVATE_FRESH_ENV>",
+    "git diff --check",
+    "sha256sum --check docs/evidence/documentation-review/files.sha256"
+  ],
+  "inspection_method": "Read-only Git object traversal, syntax parsing, Markdown target/anchor checks and digest comparisons; full audit helpers and output remain private."
+}

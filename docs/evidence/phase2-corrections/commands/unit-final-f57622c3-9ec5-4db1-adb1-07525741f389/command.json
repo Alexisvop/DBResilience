@@ -1,0 +1,27 @@
+{
+  "argv": [
+    "env",
+    "DBR_INTEGRATION=0",
+    "DBR_RESTART=0",
+    "DBR_PHASE2_TESTS=0",
+    "DBR_CRASH_TESTS=0",
+    ".venv/bin/pytest",
+    "tests/unit",
+    "-q",
+    "<PRIVATE_PATH>"
+  ],
+  "argument_redactions": [
+    {
+      "index": 8,
+      "reason": "private_value_or_path"
+    }
+  ],
+  "started_at_utc": "2026-10-25T07:33:09.539079+00:00",
+  "finished_at_utc": "2026-10-25T07:33:11.492621+00:00",
+  "exit_code": 0,
+  "raw_sha256": "83a0af50c8910fe071573eb12916f30aa905797066d6bfa13030d4c500507e3e",
+  "public_sha256": "83a0af50c8910fe071573eb12916f30aa905797066d6bfa13030d4c500507e3e",
+  "derivative": true,
+  "redactions": "Structured argv redaction; output removes identified values and personal paths.",
+  "private_original": ".local/phase2/commands/unit-final-f57622c3-9ec5-4db1-adb1-07525741f389/output.txt"
+}

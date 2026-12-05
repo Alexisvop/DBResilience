@@ -1,0 +1,252 @@
+{
+  "commands": [
+    {
+      "argv": [
+        ".venv/bin/ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "duration_seconds": 0.0332212459998118,
+      "exit_code": 0,
+      "label": "format-after",
+      "output_sha256": "ea2969fd741733e33c490fb6696583f5d6e29e16cae5e536952236a31cf615b1",
+      "utc_ns": 1793165734794660447
+    },
+    {
+      "argv": [
+        ".venv/bin/ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "duration_seconds": 0.033332577000692254,
+      "exit_code": 0,
+      "label": "format-before",
+      "output_sha256": "ea2969fd741733e33c490fb6696583f5d6e29e16cae5e536952236a31cf615b1",
+      "utc_ns": 1793165512364749780
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        ".local/phase3b-gate3-execution/<PRIVATE_RUN>/inspect_failure.py"
+      ],
+      "duration_seconds": 0.8165792740001052,
+      "exit_code": 0,
+      "label": "inspect-held",
+      "output_sha256": "778f9c8876de624306964a5aae9dc6da102b932638c662b86353e407b9384841",
+      "utc_ns": 1793165622650575202
+    },
+    {
+      "argv": [
+        ".venv/bin/ruff",
+        "check",
+        "--no-cache",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "duration_seconds": 0.06454369700077223,
+      "exit_code": 0,
+      "label": "lint-after",
+      "output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "utc_ns": 1793165734690894361
+    },
+    {
+      "argv": [
+        ".venv/bin/ruff",
+        "check",
+        "--no-cache",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "duration_seconds": 0.06499065899879497,
+      "exit_code": 1,
+      "label": "lint-before",
+      "output_sha256": "899d14f6651c23d9f5c87cd4d8612f2e4643dbd1ad03d9c1c359db5fc2d25980",
+      "utc_ns": 1793165387000759696
+    },
+    {
+      "argv": [
+        ".venv/bin/ruff",
+        "check",
+        "--no-cache",
+        "src",
+        "tests",
+        "scripts"
+      ],
+      "duration_seconds": 0.032546853999519954,
+      "exit_code": 0,
+      "label": "lint-reviewed",
+      "output_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "utc_ns": 1793165483090686108
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        ".local/phase3b-gate3-execution/<PRIVATE_RUN>/preflight.py"
+      ],
+      "duration_seconds": 1.770558391999657,
+      "exit_code": 0,
+      "label": "preflight",
+      "output_sha256": "4383d976b1e698ab26620248444cf9a5febc356e0d27de3e1e883b8715606a68",
+      "utc_ns": 1793165113262101220
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        ".local/phase3b-gate3-execution/<PRIVATE_RUN>/inspect_final.py"
+      ],
+      "duration_seconds": 0.7161395290004293,
+      "exit_code": 0,
+      "label": "preservation-final",
+      "output_sha256": "7e1417b47d57e38bcd6549771748e350db88a1de7e66fae4b4fe6b0d133c4192",
+      "utc_ns": 1793166151150943245
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "scripts/phase3_bootstrap.py",
+        "--gate2-receipt",
+        "<PRIVATE_GATE2_RECEIPT>",
+        "--historical-inventory",
+        "<PRIVATE_HISTORICAL_INVENTORY>",
+        "--execute"
+      ],
+      "confirmed_post_create": 1,
+      "console_capture": "tee; shell pipefail; private umask 077",
+      "console_sha256": "83e008343f8cf3eff7d8e4c02d2f43ebb4d11f91041cdd535ce09db4527340b1",
+      "environment": {
+        "DBR_CRASH_TESTS": "0",
+        "DBR_INTEGRATION": "0",
+        "DBR_PHASE2_TESTS": "0",
+        "DBR_RESTART": "0",
+        "LANG": "C",
+        "LC_ALL": "C",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1"
+      },
+      "exit_code": 2,
+      "label": "runtime-command",
+      "operation_evidence_run": "run-881d6bd56f4049d391ae56c5f7ebe21d",
+      "post_start": 0,
+      "post_stop": 0,
+      "retry": false
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        ".local/phase3b-gate3-execution/<PRIVATE_RUN>/static.py"
+      ],
+      "duration_seconds": 0.6655905000006896,
+      "exit_code": 0,
+      "label": "static-after",
+      "output_sha256": "1310bdfb3093c30c9bfde9453307fcb55ab9a28760ebc846549a58810c74d84a",
+      "utc_ns": 1793165976080180611
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        ".local/phase3b-gate3-execution/<PRIVATE_RUN>/static.py"
+      ],
+      "duration_seconds": 0.6157636550015013,
+      "exit_code": 0,
+      "label": "static-final",
+      "output_sha256": "1bf9f95142a780038fd34523234ac9902903c9910b0d8d385ee8f03f27d47de2",
+      "utc_ns": 1793166180955842661
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/unit",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        ".local/phase3b-gate3-execution/<PRIVATE_RUN>/pytest-after",
+        "-q"
+      ],
+      "duration_seconds": 5.382389246999082,
+      "exit_code": 0,
+      "label": "units-after",
+      "output_sha256": "3157a97e3e2c923abeb0a39d7e8e62649971df3be71fcb2e0baa69b12e95cc0c",
+      "utc_ns": 1793165718567991612
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/unit",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        ".local/phase3b-gate3-execution/<PRIVATE_RUN>/pytest-before",
+        "-q"
+      ],
+      "duration_seconds": 5.181641056999069,
+      "exit_code": 0,
+      "label": "units-before",
+      "output_sha256": "0b388037d9c54f36e94d17f3ba53aca67893a3ce71b2729d40ed7bb5d91b7c4b",
+      "utc_ns": 1793165368578035509
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "tests/unit",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp",
+        ".local/phase3b-gate3-execution/<PRIVATE_RUN>/pytest-reviewed",
+        "-q"
+      ],
+      "duration_seconds": 5.233642614000928,
+      "exit_code": 0,
+      "label": "units-reviewed",
+      "output_sha256": "c6e9bf4a2057b48be9995e24c139b9689368e9e48474114a1e33cb0c4a22eb23",
+      "utc_ns": 1793165495979716137
+    },
+    {
+      "container_id": "dc023e3823d3b21052fc6c75c7a5b56894943a1436200220ae6b812d689341f8",
+      "count": 1,
+      "http_status": 201,
+      "kind": "native_request",
+      "method": "POST",
+      "path": "/containers/create?name=dbresilience_phase3_pitr-primary-1"
+    },
+    {
+      "count": 0,
+      "kind": "native_request",
+      "method": "POST",
+      "path": "/containers/OWNED_ID/start",
+      "result": "NOT RUN; post-create guard refused"
+    },
+    {
+      "count": 0,
+      "kind": "native_request",
+      "method": "POST",
+      "path": "/containers/OWNED_ID/stop?signal=SIGINT&t=-1",
+      "result": "NOT RUN; never started"
+    }
+  ],
+  "scope": "Sanitized actual commands; private paths replaced by placeholders; no approval challenge published"
+}

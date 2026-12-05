@@ -1,0 +1,8 @@
+{"utc": "2026-10-25T02:34:09.376371+00:00", "event": "scenario_started", "scenario": "CR-02"}
+{"utc": "2026-10-25T02:34:09.406501+00:00", "event": "acknowledged", "request": {"transfer_id": "9d998298-b8e7-54ef-8c4a-f66b9c766cba", "from_account": 1, "to_account": 2, "amount_cents": 76}}
+{"utc": "2026-10-25T02:34:09.433034+00:00", "event": "acknowledged", "request": {"transfer_id": "c554ca46-2f5b-5f92-84aa-60557d30b18d", "from_account": 1, "to_account": 2, "amount_cents": 23}}
+{"utc": "2026-10-25T02:34:09.460012+00:00", "event": "acknowledged", "request": {"transfer_id": "081a5c38-25a7-54d4-90d0-a1964bff4ec3", "from_account": 1, "to_account": 2, "amount_cents": 93}}
+{"utc": "2026-10-25T02:34:09.682377+00:00", "event": "fault_requested", "argv": ["docker", "kill", "--signal", "SIGKILL", "f4f0527322c97dc60c3c4c5f1c0f4ae17f2ee084eefd33a73f5c348b55b29851"]}
+{"utc": "2026-10-25T02:34:10.297045+00:00", "event": "fault_completed", "exit_code": 0}
+{"utc": "2026-10-25T02:34:10.517120+00:00", "event": "recovery_start", "argv": ["docker", "start", "f4f0527322c97dc60c3c4c5f1c0f4ae17f2ee084eefd33a73f5c348b55b29851"]}
+{"utc": "2026-10-25T02:34:16.219958+00:00", "event": "authenticated_ready", "elapsed_seconds": 5.7028334199999335}

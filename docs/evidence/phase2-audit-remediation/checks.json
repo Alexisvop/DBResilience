@@ -1,0 +1,289 @@
+{
+  "experimental_status": {
+    "concurrent_open_transactions": "VERIFIED within historical runs",
+    "current_corrected_crash_runtime": "NOT VERIFIED",
+    "fresh_corrected_bootstrap": "NOT VERIFIED",
+    "new_live_experiments": 0,
+    "previously_acknowledged_commits": "VERIFIED within historical evidence",
+    "sustained_load_at_failure": "NOT VERIFIED"
+  },
+  "git": {
+    "branch": "Fase_2",
+    "head": "3808f786dd3f790e74ede5bd6e869cf9c7e0ab93",
+    "index_unchanged": true,
+    "main": "a390c8da9a31dd3f1871b637493d6f59d1545195",
+    "preexisting_user_untracked_files_preserved": 1,
+    "publication_performed": false
+  },
+  "parse_counts": {
+    "json": 160,
+    "jsonl": 14,
+    "jsonl_rows": 175,
+    "python": 46
+  },
+  "preservation": {
+    "all_historical_manifests_unchanged": true,
+    "baseline_evidence_files_byte_identical": 323,
+    "command_raw_public_pairs_verified": {
+      "phase2": 24,
+      "phase2-corrections": 19
+    },
+    "cr_load_implementation_unchanged": true,
+    "historical_manifests": [
+      {
+        "entries_verified": 334,
+        "manifest": "docs/evidence/phase2/public-files.sha256",
+        "revision": "e5bd1d8"
+      },
+      {
+        "entries_verified": 390,
+        "manifest": "docs/evidence/phase2-corrections/public-files.sha256",
+        "revision": "33c82f4"
+      },
+      {
+        "entries_verified": 399,
+        "manifest": "docs/evidence/phase2-runtime-closure/public-files.sha256",
+        "revision": "3808f786dd3f790e74ede5bd6e869cf9c7e0ab93"
+      },
+      {
+        "entries_verified": 155,
+        "manifest": "docs/evidence/sanitized/current-files.sha256",
+        "revision": "a390c8da9a31dd3f1871b637493d6f59d1545195"
+      }
+    ],
+    "historical_private_archives": [
+      {
+        "entries_verified": 55,
+        "period": "initial"
+      },
+      {
+        "entries_verified": 82,
+        "period": "corrective"
+      },
+      {
+        "entries_verified": 148,
+        "period": "fresh"
+      }
+    ],
+    "historical_run_artifacts_verified": 100,
+    "master_specifications_unchanged": true,
+    "original_phase1_files_compared_to_fixed_sha": 124,
+    "sanitized_original_derivative_pairs_verified": 40
+  },
+  "privacy": {
+    "known_secret_or_prefix_matches": [],
+    "new_transcripts_published": false,
+    "private_key_token_matches": [],
+    "scope_limit": "Exact configured values/prefixes and selected patterns; not universal secret discovery",
+    "unexpected_personal_paths": []
+  },
+  "public_selection": {
+    "canonical_order": "Sorted unique repository-relative POSIX paths; exact bytes; SHA-256, two spaces, path, LF; excludes only itself",
+    "current_manifest_entries": 407,
+    "files": 408,
+    "manifest": "docs/evidence/phase2-audit-remediation/public-files.sha256",
+    "verification_order": "Manifest generated after this record and checked separately; this record does not self-attest its hash"
+  },
+  "python_source_sha256": {
+    "scripts/bootstrap_phase2.py": "71b21457f9c2730816db5b8ef26d0c4247e4766df085b3de148804d023ddec31",
+    "scripts/check_phase2_runtime.py": "f91f51c0e0afd44e5d2bb863adec68159316a0b6423472318a1ae5086ac68ee4",
+    "scripts/check_secrets.py": "2c7296acff989d2046771b081afa970cd2f8470edff30d27c4d78ac6c6e3c0c4",
+    "scripts/inspect_runtime.py": "2a90a4fa1d362c32bcc45d52be8e4e5dba559d6c3fc9702fa0e004adaf59091d",
+    "scripts/record_phase2_command.py": "8134f8bea96549ded55b63de5444d188b5ab9fa6b7c5ae8d8ca809247027dc37",
+    "scripts/setup_env.py": "4ba66089e32f6075404ac5d927455453b976ee7c7db6ab5915708fe4f81d9efa",
+    "scripts/validate_fresh_install.py": "77aabe1a91c31cf392299f0cfe72110ca2bebf8aad336668626a602cf472a053",
+    "scripts/verify_phase2_preservation.py": "d4821edf9fd27807e59a9a13b77b7d603012956c1ce433f6da96f0a8e3b44c66",
+    "src/dbresilience/__init__.py": "50b35a885df91023dddb80dd8acb2c7bafbf2d4014439f53141c65de1b248f63",
+    "src/dbresilience/cli.py": "b7bd70a31aff813bd1565358cc296eb373086bbdd990b19fcfe13cde8a7abc3e",
+    "src/dbresilience/compose_validation.py": "45ae62a8ea4860520c87d6898ac78aa5cd859e32760c8994b6e233146fac9b1a",
+    "src/dbresilience/config.py": "b9beb138498a29989b8b0a2429d27b3d7c61047671933a7efef3860766177c74",
+    "src/dbresilience/crash_safety.py": "fe6580ae090f4df4f5be60804c75530d3fa8d03b67022ab6c808eeba930a0be7",
+    "src/dbresilience/database.py": "cfdda36f513cb9dbcd9fe9fb3aad4b7d6dd7f232af05d5d85f5cba8e5fe84c9d",
+    "src/dbresilience/execution.py": "577fa1f590981315fc49787e5e59ea674da0a0ccf730378e7a4028270879b1e0",
+    "src/dbresilience/experiment_client.py": "6a7e7a3047066e98f53dd903d557e5205486cace08b08121835a7821630cf04c",
+    "src/dbresilience/experiment_evidence.py": "dc5596238c55d45f26aaa7a81a7865e430174958b76a8271c0363ef96e92d34a",
+    "src/dbresilience/experiments.py": "b34f1b0e597e404334ceb039ede47ba58270a40013f6bb52a22bfd8d790822cf",
+    "src/dbresilience/integrity.py": "d4125d8f9117ffc94449371c534307e39f355e763108a6c035216cecfdc7c1c9",
+    "src/dbresilience/owned_clients.py": "1337008010f19108a12aa6ed8e224c434868cadd776bdf94d800c19145b1be12",
+    "src/dbresilience/private_paths.py": "7e8db74892581c504f3eb3374c621b3cd0839ce7fb93f01bc6e20cf34a5cae8b",
+    "src/dbresilience/redaction.py": "1420529264dc2992744bef670bca6a5a2999c12c4312ba2c97411c3cbec4f6f7",
+    "src/dbresilience/safety.py": "47008098006421141b59d32eef0e35c96186faad7cdeadb09be98cb20b7ffc94",
+    "src/dbresilience/transfers.py": "1f10ad885980d67f93073e3d7269138ff24d8cd1901dc51c840a8a96d2ec05cc",
+    "src/dbresilience/wal.py": "18092e26f038965d7a2a8587197cfead83aeb357c5f5eb75bbfe7262c4f2609b",
+    "tests/crash/test_crash_scenarios.py": "2752394eb95a0becd4ae879174da401a38af5df5099bb9aed0e6e8aa52777250",
+    "tests/integration/conftest.py": "5c0901a06e5293a0f0a968bc3e57a93122d3603a06c2fd745c9a4c60123700b0",
+    "tests/integration/test_contention.py": "d40f51e7d73cc959eaab0b4fda5cab95d3f1f119aa8a04cfd1a65906a066052a",
+    "tests/integration/test_integrity.py": "d6778d9e2dc148e67c1737442ab3bd687dbb2a0b83604b37420dc0facb351f4e",
+    "tests/integration/test_transactions.py": "5250b5c86a758f5e9220667a5d013f9f70b38f42e22db228a19887f66cfae1d7",
+    "tests/integration/test_z_restart.py": "55ba68924b552b12ea0ca737fec29ff35b99f64bf194f8ff0d5cce1d062e0db6",
+    "tests/phase2/test_observations.py": "820edef01016834856abced4e30dde0f840f400dc0142d8f236c2135f70026dd",
+    "tests/unit/conftest.py": "d5ddd3e174c699dba68e50ed2933d9f3098a149ec741b115e4618b15612e96e5",
+    "tests/unit/test_config_safety.py": "6af7de119b2490cca40b40c5741a9c8741a08ce0f6c2b0016cba73e025575b25",
+    "tests/unit/test_errors.py": "580b7fa922e1ae1ee1adf47787336251393d9b87d7f685a35f0c7bb0de14588d",
+    "tests/unit/test_lab_identity.py": "4c84b9c51a03cdc9481dfbd0612fa52f1820d32df82edde80678678619e177d5",
+    "tests/unit/test_phase2_authorization_bootstrap.py": "4372e219d9e6f1c12042d2ff9a531d73086c709c298a98a25b6dd03ccd2eac0a",
+    "tests/unit/test_phase2_deadlines.py": "f5c4f306e8f69c341003e28b5c4f7d143efe97906e1effe7b78aa5f5f774fb92",
+    "tests/unit/test_phase2_evidence.py": "1613f4993c421714a868fb3a64ef8da89036fd9355eafb6a27825b7fcaefec96",
+    "tests/unit/test_phase2_finalization.py": "364e1c8053126647bb6b66f79263c05e62c425fd2e489d3f4aa49b5a62c2513e",
+    "tests/unit/test_phase2_outcomes_privacy_paths.py": "bd9cebc53e15e0599526776a518623c20ea712972db118ec87d3409248476805",
+    "tests/unit/test_phase2_preservation.py": "e872fd05fc330dec124cd12bd58cfe99f62eebf7b8d871f5460117ae33704052",
+    "tests/unit/test_phase2_safety.py": "ff2264ece59787ab93c75f962b12d99408f75e0e801d337d9346e9f9b1e55eab",
+    "tests/unit/test_restart_skip.py": "e040247051b535c65dabbbccc60f28adaf31c4ecdbf9881c27626c2131ca9800",
+    "tests/unit/test_runtime_harness.py": "edf7d33fe98b1690f5366fcf6bf0229956f2b657d49c16cb8e98cd2ddcbd6a6a",
+    "tests/unit/test_validation.py": "15143a847808cf949cfcae2a5f877969728011420d5925ae2b51fac118e1acf5"
+  },
+  "quality": {
+    "commands": [
+      {
+        "argv": [
+          ".venv/bin/pytest",
+          "tests/unit",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "--basetemp=<PRIVATE_RUN>/pytest-final",
+          "--junitxml=<PRIVATE_RUN>/unit-final.junit.xml"
+        ],
+        "cwd": ".",
+        "elapsed_seconds": 2.3878359139998793,
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T04:39:17.204198+00:00",
+        "name": "unit-final",
+        "started_at_utc": "2026-10-26T04:39:14.816077+00:00"
+      },
+      {
+        "argv": [
+          ".venv/bin/ruff",
+          "check",
+          "--no-cache",
+          "src",
+          "tests",
+          "scripts"
+        ],
+        "cwd": ".",
+        "elapsed_seconds": 0.027929037001740653,
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T04:39:17.232754+00:00",
+        "name": "ruff-final",
+        "started_at_utc": "2026-10-26T04:39:17.204267+00:00"
+      },
+      {
+        "argv": [
+          ".venv/bin/ruff",
+          "format",
+          "--check",
+          "--no-cache",
+          "src",
+          "tests",
+          "scripts"
+        ],
+        "cwd": ".",
+        "elapsed_seconds": 0.02927137300139293,
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T04:39:17.262676+00:00",
+        "name": "format-final",
+        "started_at_utc": "2026-10-26T04:39:17.232881+00:00"
+      },
+      {
+        "argv": [
+          "bash",
+          "-n",
+          "scripts/check_environment.sh"
+        ],
+        "cwd": ".",
+        "elapsed_seconds": 0.005956483997579198,
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T04:39:17.269136+00:00",
+        "name": "shell-0",
+        "started_at_utc": "2026-10-26T04:39:17.262793+00:00"
+      },
+      {
+        "argv": [
+          "bash",
+          "-n",
+          "scripts/run_phase1_demo.sh"
+        ],
+        "cwd": ".",
+        "elapsed_seconds": 0.004039474999444792,
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T04:39:17.273741+00:00",
+        "name": "shell-1",
+        "started_at_utc": "2026-10-26T04:39:17.269230+00:00"
+      },
+      {
+        "argv": [
+          "bash",
+          "-n",
+          "infra/postgres/001-bootstrap.sh"
+        ],
+        "cwd": ".",
+        "elapsed_seconds": 0.00379959699785104,
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T04:39:17.277981+00:00",
+        "name": "shell-2",
+        "started_at_utc": "2026-10-26T04:39:17.273829+00:00"
+      },
+      {
+        "argv": [
+          "bash",
+          "-n",
+          "infra/postgres/phase2-bootstrap.sh"
+        ],
+        "cwd": ".",
+        "elapsed_seconds": 0.0037112310019438155,
+        "exit_code": 0,
+        "finished_at_utc": "2026-10-26T04:39:17.282040+00:00",
+        "name": "shell-3",
+        "started_at_utc": "2026-10-26T04:39:17.278059+00:00"
+      }
+    ],
+    "environment_overrides": {
+      "DBR_CRASH_TESTS": "0",
+      "DBR_INTEGRATION": "0",
+      "DBR_PHASE2_TESTS": "0",
+      "DBR_RESTART": "0",
+      "GIT_OPTIONAL_LOCKS": "0",
+      "PYTEST_ADDOPTS": "",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "python_ast_files": 46,
+    "scope": "safe unit/static checks only",
+    "unit": {
+      "baseline_cases": 385,
+      "errors": 0,
+      "failures": 0,
+      "junit_seconds": 1.942,
+      "new_regression_cases": 28,
+      "skipped": 0,
+      "tests": 413
+    }
+  },
+  "references": {
+    "broken": [],
+    "heading_anchors": 6,
+    "local_markdown": 296
+  },
+  "schema_version": 1,
+  "scope": "AUD-01 through AUD-05; safe unit/static verification only",
+  "unit_output_provenance": {
+    "derivative_sha256": "766d0fc765c45f78843018d23bc3418cb9819d15f73d7262cc35597d9ebe2990",
+    "private_source": "<PRIVATE_RUN>/unit-final.stdout.txt",
+    "source_sha256": "766d0fc765c45f78843018d23bc3418cb9819d15f73d7262cc35597d9ebe2990",
+    "transformation": "Known local secret/prefix and personal/private path replacement; counts and timing retained"
+  },
+  "verified_at_utc": "2026-10-26T04:45:43.893362+00:00",
+  "whitespace": {
+    "blank_at_eof_paths": 7,
+    "blank_at_eol_paths": 4,
+    "complete_branch": {
+      "diagnostics": 0,
+      "exit_code": 0
+    },
+    "exact_path_exceptions": 11,
+    "global_relaxation": false,
+    "including_pending": {
+      "diagnostics": 0,
+      "exit_code": 0
+    }
+  }
+}

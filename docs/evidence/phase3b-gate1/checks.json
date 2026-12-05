@@ -1,0 +1,50 @@
+{
+  "python_ast": {
+    "passed": true,
+    "public_files": 62,
+    "private_audit_helpers": 12
+  },
+  "bash_syntax": {
+    "passed": true,
+    "files": 5
+  },
+  "json_syntax": {
+    "passed": true,
+    "files": 201
+  },
+  "markdown_local_references": {
+    "passed": true,
+    "documents": 3,
+    "links": 33
+  },
+  "scoped_privacy_and_whitespace": {
+    "passed": true,
+    "files": 26,
+    "scope": "Changed/new public text patterns, no actual credential reads"
+  },
+  "source_preservation": {
+    "passed": true,
+    "tracked_baseline_files": 491,
+    "historical_evidence_files_unchanged": 383,
+    "modified_existing_files": [
+      "docs/engineering-log.md"
+    ],
+    "all_product_source_infrastructure_and_master_unchanged": true
+  },
+  "runtime": {
+    "postgres_server_started": false,
+    "database_initialized": false,
+    "docker_volumes_created": 0,
+    "docker_networks_created": 0,
+    "ephemeral_probes": 7,
+    "ephemeral_containers_remaining": 0,
+    "operational_lock_active": true
+  },
+  "git": {
+    "branch": "Fase_3",
+    "head": "cd1d940a49253f7431e406aa5958edcd8dab0eab",
+    "index_empty": true,
+    "existing_main_unchanged": true,
+    "new_files": 25
+  }
+}

@@ -1,0 +1,14 @@
+$ docker compose --env-file <repo>/.local/pitr/.env -p dbresilience_pitr -f <repo>/compose.pitr.yaml --profile recovery run --rm --no-deps -T --entrypoint pgbackrest recovery --config=/etc/pgbackrest/recovery.conf --stanza=pitr --repo=1 --pg1-path=/var/lib/postgresql/18/recovery --set=20261205-152708F --no-delta --type=immediate --target-action=pause restore
+--- stdout
+2026-12-05 15:28:06.107 P00   INFO: restore command begin 2.60.0: --checksum-page-error --config=/etc/pgbackrest/recovery.conf --no-delta --exec-id=1-d9eb4806 --lock-path=/tmp/pgbackrest --log-level-console=info --log-level-file=off --pg1-path=/var/lib/postgresql/18/recovery --process-max=2 --repo=1 --repo1-path=/var/lib/pgbackrest --set=20261205-152708F --spool-path=/tmp/pgbackrest-spool --stanza=pitr --target-action=pause --type=immediate
+2026-12-05 15:28:06.123 P00   INFO: repo1: restore backup set 20261205-152708F, recovery will start at 2026-12-05 15:27:08
+2026-12-05 15:28:06.123 P00   INFO: remap data directory to '/var/lib/postgresql/18/recovery'
+2026-12-05 15:28:06.123 P00   WARN: unknown group 'root' in backup manifest mapped to current group
+2026-12-05 15:28:07.252 P00   INFO: write updated /var/lib/postgresql/18/recovery/postgresql.auto.conf
+2026-12-05 15:28:07.256 P00   INFO: restore global/pg_control (performed last to ensure aborted restores cannot be started)
+2026-12-05 15:28:07.256 P00   INFO: restore size = 46.2MB, file total = 1284
+2026-12-05 15:28:07.257 P00   INFO: restore command end: completed successfully (1154ms)
+
+--- stderr
+ Container dbresilience_pitr-recovery-run-dfc30c016f53 Creating 
+ Container dbresilience_pitr-recovery-run-dfc30c016f53 Created 

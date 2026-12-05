@@ -1,0 +1,58 @@
+{
+  "run_id": "20261205T155109Z-repl03-b96e03",
+  "command": "repl03",
+  "status": "passed",
+  "started_utc": "2026-12-05T15:51:09.491270Z",
+  "finished_utc": "2026-12-05T15:51:09.867835Z",
+  "error": null,
+  "events": [
+    {
+      "event": "probe-old-primary-from-standby",
+      "utc": "2026-12-05T15:51:09.786364Z",
+      "exit_code": 0,
+      "seconds": 0.162
+    },
+    {
+      "event": "promotion-decision",
+      "utc": "2026-12-05T15:51:09.821255Z"
+    },
+    {
+      "event": "rng-seed",
+      "utc": "2026-12-05T15:51:09.837294Z"
+    }
+  ],
+  "output": {
+    "scenario": "REPL-03",
+    "facts": {
+      "old_primary_state": "running",
+      "old_primary_networks": [
+        "dbresilience_repl_lab"
+      ],
+      "old_primary_reachable": true,
+      "old_primary_port_open": true,
+      "standby_in_recovery": true,
+      "receive_lsn": "0/3071700",
+      "replay_lsn": "0/3071700"
+    },
+    "promotion": {
+      "promoted": false,
+      "refused": [
+        "old_primary_running",
+        "old_primary_not_isolated",
+        "old_primary_reachable",
+        "old_primary_port_open"
+      ]
+    },
+    "standby_in_recovery_after": true,
+    "primary_write_ok": true,
+    "evaluation": {
+      "checks": {
+        "promotion_refused": true,
+        "refused_because_primary_running": true,
+        "standby_still_in_recovery": true,
+        "primary_still_single_writer": true
+      },
+      "status": "passed"
+    }
+  }
+}

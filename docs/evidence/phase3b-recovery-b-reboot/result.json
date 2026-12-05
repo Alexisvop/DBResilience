@@ -1,0 +1,57 @@
+{
+  "available_bytes": {
+    "dry_run_available_bytes": 16526340096,
+    "preflight_available_bytes": 16526503936
+  },
+  "bootstrap_authorized": false,
+  "branch": "Fase_3",
+  "broad_format_check": {
+    "exit_code": 1,
+    "scope": "pre-existing historical Markdown; not modified"
+  },
+  "code_format_check_exit_code": 0,
+  "conservative_admission_bytes": 16106127360,
+  "counts": {
+    "containers": 4,
+    "images": 5,
+    "networks": 8,
+    "volumes": 8
+  },
+  "dry_run": true,
+  "dry_run_exit_code": 0,
+  "final_sample_available_bytes": 16526155776,
+  "head": "d8bbcdc595f66dee9abb7ca2c38e13a654df8444",
+  "method": "DELETE",
+  "network_reconciliation": {
+    "accepted_fields": [
+      "Id",
+      "Created"
+    ],
+    "authorized_for_execution": false,
+    "kind": "reviewed_default_bridge_recreation",
+    "new_bridge_id": "319c0ae7d25b62ae4c202a4f6e7ac03cc0b5ed5aa2125d04ff7bc2f893cdb4c8",
+    "old_bridge_id": "88fabe0fe096c86a0fe7c5893525c04d753f10a9034e3b076cbf380c34a2dba1"
+  },
+  "original_controls_preserved": true,
+  "path": "/containers/dc023e3823d3b21052fc6c75c7a5b56894943a1436200220ae6b812d689341f8?v=false&force=false&link=false",
+  "plan_hash": "6a3cb71ae6e86983949674f762cf1d76c51090980badc9456dd35169e4533e87",
+  "preflight_recorder": {
+    "cause": "filename collision after collector PASS; preserved, no retry",
+    "wrapper_exit_code": 1
+  },
+  "protected_native_metadata_preserved": true,
+  "real_mutations": 0,
+  "result": "READY FOR CONTROLLED RECOVERY B",
+  "retirement": "NOT RUN",
+  "retirement_intent_resolution_absent": true,
+  "runtime_bootstrap": "NOT RUN",
+  "target_id": "dc023e3823d3b21052fc6c75c7a5b56894943a1436200220ae6b812d689341f8",
+  "unit_tests": {
+    "failed": 0,
+    "focused_passed": 110,
+    "new_cases": 36,
+    "passed": 1268,
+    "seconds": 5.85,
+    "skipped": 0
+  }
+}

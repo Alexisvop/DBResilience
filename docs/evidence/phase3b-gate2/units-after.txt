@@ -1,0 +1,42 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.8, pytest-9.1.1, pluggy-1.7.0
+rootdir: <workspace>
+configfile: pyproject.toml
+collected 1023 items
+
+tests/unit/test_config_safety.py .................                       [  1%]
+tests/unit/test_errors.py ......................                         [  3%]
+tests/unit/test_lab_identity.py .........................                [  6%]
+tests/unit/test_phase2_authorization_bootstrap.py ...................... [  8%]
+......................................................                   [ 13%]
+tests/unit/test_phase2_deadlines.py ..........................           [ 16%]
+tests/unit/test_phase2_evidence.py .....................                 [ 18%]
+tests/unit/test_phase2_finalization.py ..................                [ 20%]
+tests/unit/test_phase2_outcomes_privacy_paths.py ....................... [ 22%]
+..........................                                               [ 24%]
+tests/unit/test_phase2_preservation.py .................                 [ 26%]
+tests/unit/test_phase2_safety.py ....................................... [ 30%]
+..............                                                           [ 31%]
+tests/unit/test_phase3_backup.py ....................................... [ 35%]
+..............................                                           [ 38%]
+tests/unit/test_phase3_capacity.py ..................................... [ 42%]
+...........................                                              [ 44%]
+tests/unit/test_phase3_configuration.py ............................     [ 47%]
+tests/unit/test_phase3_process.py ...................................... [ 51%]
+...............                                                          [ 52%]
+tests/unit/test_phase3_provision.py .................................... [ 56%]
+................................................................         [ 62%]
+tests/unit/test_phase3_recovery.py ..................................... [ 65%]
+.......                                                                  [ 66%]
+tests/unit/test_phase3_remediation.py .................................. [ 69%]
+..............................................................           [ 76%]
+tests/unit/test_phase3_runtime.py ...................................... [ 79%]
+...................................................                      [ 84%]
+tests/unit/test_phase3_safety.py ....................................... [ 88%]
+............................                                             [ 91%]
+tests/unit/test_restart_skip.py .                                        [ 91%]
+tests/unit/test_runtime_harness.py ..................................... [ 95%]
+............................                                             [ 97%]
+tests/unit/test_validation.py .......................                    [100%]
+
+============================= 1023 passed in 3.32s =============================

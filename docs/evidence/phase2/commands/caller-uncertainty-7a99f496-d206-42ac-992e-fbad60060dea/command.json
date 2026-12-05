@@ -1,0 +1,16 @@
+{
+  "argv": [
+    ".venv/bin/python",
+    "-m",
+    "dbresilience.experiments",
+    "CR-03"
+  ],
+  "started_at_utc": "2026-10-25T02:30:46.278595+00:00",
+  "finished_at_utc": "2026-10-25T02:30:47.535964+00:00",
+  "exit_code": 0,
+  "raw_sha256": "38d11d4649f69f02612d6bda750c1ddf8c3c78575d5118b5754c0246b6e9bc45",
+  "public_sha256": "38d11d4649f69f02612d6bda750c1ddf8c3c78575d5118b5754c0246b6e9bc45",
+  "derivative": true,
+  "redactions": "Project/home paths replaced; configured secrets and prefixes suppressed.",
+  "private_original": ".local/phase2/commands/caller-uncertainty-7a99f496-d206-42ac-992e-fbad60060dea/output.txt"
+}

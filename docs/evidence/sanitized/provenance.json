@@ -1,0 +1,772 @@
+[
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "1f7a07ad682061432f508af26de0b79da2545ef62cd40f90e716cbea50c24090",
+    "format": "markdown",
+    "id": "S01",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/commands.md",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/commands.md",
+    "public_derivative": "docs/evidence/sanitized/commands.md",
+    "reason": "Phase 1 command inventory; personal checkout prefix is unnecessary for project-root reproduction.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "b05a0c781b3f5970e9c02e3575a778fb1e9b107dd4377aa2203402359a12359b",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "project_root_to_relative_dot": 1
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "cdac111371bd1455932bbd0695233e1e032fd3de0c8a484191d55cf755f652da",
+    "format": "jsonl",
+    "id": "S02",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/corrections/commands.jsonl",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/corrections/commands.jsonl",
+    "public_derivative": "docs/evidence/sanitized/corrections/commands.jsonl",
+    "reason": "Exact command/exit timeline and output relationships; resolve public output paths without retaining personal argv prefixes.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "b78796689c5f49f111b8250117b502652fc2840744076a3618d56d5799fea678",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "project_root_to_relative_dot": 18,
+      "public_output_reference_mapping": 18
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "d31dbdc8da6e6859e64cc338e758e9e6a281e9c376281f87322245f6f1fb2a5f",
+    "format": "terminal-text",
+    "id": "S03",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/corrections/dependency-check.txt",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/corrections/dependency-check.txt",
+    "public_derivative": "docs/evidence/sanitized/corrections/dependency-check.txt",
+    "reason": "Dependency-health observation and cache warning; remove only private home/cache location.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "a281393f270cb275c8adf57ffa07972e002de4ceef8f164062b7f84d334e2571",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "home_path_placeholder": 1
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "48d4ed66a1d44ced784ba4ac1c14c53b530c0f2ac210fa6c1aeb7c43bb7dfdb5",
+    "format": "terminal-text",
+    "id": "S04",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/corrections/healthcheck-application.txt",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/corrections/healthcheck-application.txt",
+    "public_derivative": "docs/evidence/sanitized/corrections/healthcheck-application.txt",
+    "reason": "Authorized healthcheck replacement/lifecycle evidence; preserve resource IDs, exact flags and database-preservation result.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "a24d17b4edce7597327f52691f10048a817af455f01b90c4f9cd85d3da0e6722",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "project_root_to_relative_dot": 2
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "cfab5a096b0bb17669f5670702f8f84dd686775fb5b0196efefc5146237ccf74",
+    "format": "terminal-text",
+    "id": "S05",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/corrections/integration-final.txt",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/corrections/integration-final.txt",
+    "public_derivative": "docs/evidence/sanitized/corrections/integration-final.txt",
+    "reason": "Independent integration execution record; retain scenarios, lock observations, counts and restart evidence; checkout path is unnecessary.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "1277fedb20c1ab50163ef967ab01eb686eac5b3cc7fdd24109ae0d1edf704d25",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "project_root_to_relative_dot": 2
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "6d7bd8447f1b40972ba847a719f6455f8c9e44a92a7efce2c982f6e5c25dc88d",
+    "format": "terminal-text",
+    "id": "S06",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/corrections/lock-resolution.txt",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/corrections/lock-resolution.txt",
+    "public_derivative": "docs/evidence/sanitized/corrections/lock-resolution.txt",
+    "reason": "Hash-lock resolution dry-run evidence, not installation proof; remove private cache path only.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "9811b29fb96bb4a2c826c23538bc3ff1a86276fd5446cacbe8d915cbdae12142",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "home_path_placeholder": 1
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "3e1670692cd2a9bae658b00ad6a6e9bd348ce384b37ddb4799132a2cec9ac08a",
+    "format": "terminal-text",
+    "id": "S07",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/corrections/preflight-attempt.txt",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/corrections/preflight-attempt.txt",
+    "public_derivative": "docs/evidence/sanitized/corrections/preflight-attempt.txt",
+    "reason": "Preserve sandbox Docker-access failure and traceback locations with project-relative paths.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "28189d58cd6626a226352f161e37881c0670578af3658d474ad3478fe6f9a843",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "project_root_to_relative_dot": 3
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "7c62df82a8919de5e2d28957ffd9e70acf3f2ad23060bbdd3b9ab8d161e7c5d8",
+    "format": "terminal-text",
+    "id": "S08",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/corrections/skipped-restart.txt",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/corrections/skipped-restart.txt",
+    "public_derivative": "docs/evidence/sanitized/corrections/skipped-restart.txt",
+    "reason": "Explicit skip and no-side-effect evidence; retain skip status, snapshot observation and count.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "df733f679754855527a9a7567e31d501f95fada10867b82c1658da03b4bd29d5",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "project_root_to_relative_dot": 3
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "50e5c958e199e10493a4bb4e5469827d3b95740c06150160aa3a6a6e024bc64d",
+    "format": "terminal-text",
+    "id": "S09",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/corrections/unit-final.txt",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/corrections/unit-final.txt",
+    "public_derivative": "docs/evidence/sanitized/corrections/unit-final.txt",
+    "reason": "Separate unit execution record; retain its exact cases, count, result and timing while replacing pytest checkout paths.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "16ec7b48487f5f7fc154950f5cc3d7b33e18e7b0ed02626b034139fefbe273ea",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "project_root_to_relative_dot": 2
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "77f33b0ada433f3a9a68a644b343b4d59f8b28e199e15642321ac8bf079ea5c4",
+    "format": "terminal-text",
+    "id": "S10",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/corrections/unit-initial.txt",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/corrections/unit-initial.txt",
+    "public_derivative": "docs/evidence/sanitized/corrections/unit-initial.txt",
+    "reason": "Separate unit execution record; retain its exact cases, count, result and timing while replacing pytest checkout paths.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "cfb7fe75da23e4bb17494c895331908623c9bf933c8febdc1069f04926bfddd3",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "project_root_to_relative_dot": 2
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "28491cb7f9ab7acc064517540fcce1a640b81554dfcbd95d17beb684f1642109",
+    "format": "markdown",
+    "id": "S11",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/corrections/verification-commands.md",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/corrections/verification-commands.md",
+    "public_derivative": "docs/evidence/sanitized/corrections/verification-commands.md",
+    "reason": "Historical command inventory and embedded verification probe sources are needed for audit; normalize the checkout prefix while retaining code structure and recorded outcomes.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "b4feabd9af1c13e7263cd2d50a6be9e9632b8a3dcedf12729dd1ad87f54198aa",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "project_root_to_relative_dot": 1
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "a9bbc2a480a5724f0b4b19d37219ea8fd8d4d78c8e8a48c5a2e8bc8bc740aa53",
+    "format": "terminal-text",
+    "id": "S12",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/environment-final.txt",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/environment-final.txt",
+    "public_derivative": "docs/evidence/sanitized/environment-final.txt",
+    "reason": "Measured software/capacity/network audit; retain lab settings and versions while anonymizing unrelated workloads and non-lab ports.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "da53d7cbf6b3bafd6777fe43f6d72f44e4e69686a621e9f7eae77a67c5899118",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "non_lab_local_ports": 17,
+      "project_root_to_relative_dot": 5,
+      "unrelated_resource_labels": 8
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "68c4214d39f66b072c3d5ae86d5fbb06c4e23566da235ed75a0470c5f9145a53",
+    "format": "terminal-text",
+    "id": "S13",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/environment.txt",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/environment.txt",
+    "public_derivative": "docs/evidence/sanitized/environment.txt",
+    "reason": "Measured software/capacity/network audit; retain lab settings and versions while anonymizing unrelated workloads and non-lab ports.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "91085cc3ec17bf0fdfbd9f94278365c013067193f6cc56a0727c557be620fb0b",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "non_lab_local_ports": 17,
+      "project_root_to_relative_dot": 5,
+      "unrelated_resource_labels": 8
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "da8b1f930cfce968e4f5763c48e554358574bae73dee45d02d2a1771377e9bf3",
+    "format": "jsonl",
+    "id": "S14",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/fresh-phase1-20261024/bootstrap/commands.jsonl",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/fresh-phase1-20261024/bootstrap/commands.jsonl",
+    "public_derivative": "docs/evidence/sanitized/fresh-phase1-20261024/bootstrap/commands.jsonl",
+    "reason": "Exact command/exit timeline and output relationships; resolve public output paths without retaining personal argv prefixes.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "8bf762c8e91f3ffab01730f8254da3a1f40326c2fbf82bb2199e1a3807f0ec07",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "project_root_to_relative_dot": 16,
+      "public_output_reference_mapping": 17
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "b241484240ee58bf132ceda7e8f337e21533aedc5465cadcd27ede78691f9214",
+    "format": "terminal-text",
+    "id": "S15",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/fresh-phase1-20261024/bootstrap/compose-rendered.txt",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/fresh-phase1-20261024/bootstrap/compose-rendered.txt",
+    "public_derivative": "docs/evidence/sanitized/fresh-phase1-20261024/bootstrap/compose-rendered.txt",
+    "reason": "Resolved new-lab image/volume/port/mount configuration; existing secret redactions remain and host checkout paths become relative.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "3a29afc4bfe01c2b30ad570d6566f285cb0263f9f656f3883587626fbd922e1e",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "project_root_to_relative_dot": 2
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "1ba0982353456f5f181a94c18525309b27c023e7aecb78768ee1cbbeb086cd24",
+    "format": "terminal-text",
+    "id": "S16",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/fresh-phase1-20261024/bootstrap/containers-before.txt",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/fresh-phase1-20261024/bootstrap/containers-before.txt",
+    "public_derivative": "docs/evidence/sanitized/fresh-phase1-20261024/bootstrap/containers-before.txt",
+    "reason": "Preflight inventory proves relevant lab presence/absence; unrelated containers need stable anonymous labels only.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "808b5d8f77c095974dbfbbd67cb731e39a0799d9e447ea23ea06d92c36747804",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "unrelated_resource_labels": 4
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "55f547b93ec085274b8d44dc79b17766db8e80f11aca3928332f76a2288d968a",
+    "format": "json",
+    "id": "S17",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/fresh-phase1-20261024/bootstrap/execution-context.json",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/fresh-phase1-20261024/bootstrap/execution-context.json",
+    "public_derivative": "docs/evidence/sanitized/fresh-phase1-20261024/bootstrap/execution-context.json",
+    "reason": "Recorded cwd/private-file selection; project-relative paths preserve command execution from the repository root.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "1027f6d4af849e6c61e131881b0395c88913687212c3de605756b9d1067d122e",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "project_root_to_relative_dot": 2
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "ad3873a40798e7dca12567b6ffb74ab77d5a46cc108e9b4e7ce2ffb6fa26d3fe",
+    "format": "terminal-text",
+    "id": "S18",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/fresh-phase1-20261024/bootstrap/networks-before.txt",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/fresh-phase1-20261024/bootstrap/networks-before.txt",
+    "public_derivative": "docs/evidence/sanitized/fresh-phase1-20261024/bootstrap/networks-before.txt",
+    "reason": "Preflight network absence/presence proof; retain DBResilience names and neutralize the unrelated network label.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "309122394f5e8f1ee21f22b67133b85b191fff57ee3b2d0092513802d10f8888",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "unrelated_resource_labels": 1
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "47c7746177a505d1d200d2e64327fde442d417343034c34597c0bce6b1e5b574",
+    "format": "terminal-text",
+    "id": "S19",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/fresh-phase1-20261024/bootstrap/volumes-before.txt",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/fresh-phase1-20261024/bootstrap/volumes-before.txt",
+    "public_derivative": "docs/evidence/sanitized/fresh-phase1-20261024/bootstrap/volumes-before.txt",
+    "reason": "Preflight data-volume separation proof; retain DBResilience volume names and neutralize the unrelated volume label.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "6d9374e63232effdb4fee061ea28fc7b5b8ae2ad3579ef1cdf6fbb14465109b3",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "unrelated_resource_labels": 1
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "9ea42db091df33a782b0b39693337e9f00b265e1b973119ee6b8487c7076b4b5",
+    "format": "terminal-text",
+    "id": "S20",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/fresh-phase1-20261024/clean-bootstrap.txt",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/fresh-phase1-20261024/clean-bootstrap.txt",
+    "public_derivative": "docs/evidence/sanitized/fresh-phase1-20261024/clean-bootstrap.txt",
+    "reason": "Aggregate fresh bootstrap transcript; preserve all observations, redacting private paths and unrelated inventory labels.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "233d05c27cb722a4a71131d6d9c2a2c25ea5efe4756d6289a81cc3ac042c87eb",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "project_root_to_relative_dot": 18,
+      "unrelated_resource_labels": 6
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "279f2dc2b96ba0749c31bf63f4364c10bb90d80476186e6d8870cbf2765d1f7d",
+    "format": "json",
+    "id": "S21",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/fresh-phase1-20261024/final-runtime.json",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/fresh-phase1-20261024/final-runtime.json",
+    "public_derivative": "docs/evidence/sanitized/fresh-phase1-20261024/final-runtime.json",
+    "reason": "Structured final identities/roles/integrity and original-lab comparison; mount/config paths become project-relative only.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "ab5490871afa332bfdedd9b7a349c2bf171eac205e87a6c3d58f3bdcc13fc903",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "project_root_to_relative_dot": 3
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "f05dc785591e36a4f88b8cc3ff6b156cd171d75e6cb4d922360fd11188c02c73",
+    "format": "terminal-text",
+    "id": "S22",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/fresh-phase1-20261024/integration-new-lab.txt",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/fresh-phase1-20261024/integration-new-lab.txt",
+    "public_derivative": "docs/evidence/sanitized/fresh-phase1-20261024/integration-new-lab.txt",
+    "reason": "Independent integration execution record; retain scenarios, lock observations, counts and restart evidence; checkout path is unnecessary.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "19be24625084f7a886179e7891e8ef7a4728a5b5bcd7aac358047b06ea79ed8f",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "project_root_to_relative_dot": 2
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "d29835d5b83d6469d2903c3d4766f422a89930f827be001cfdd5be2f01425f0c",
+    "format": "terminal-text",
+    "id": "S23",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/fresh-phase1-20261024/original-after.json",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/fresh-phase1-20261024/original-after.json",
+    "public_derivative": "docs/evidence/sanitized/fresh-phase1-20261024/original-after.txt",
+    "reason": "Original-lab preservation snapshot; retain all counts/hashes/container state and normalize only identifying mount paths.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "3af22c1dfa0f9d20978cc6c09d5d8d0c0cf8d7bd2cbb7a9d1cb0291ebbaff3bd",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "project_root_to_relative_dot": 2
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "b579db69900a2ab5e6a059903734b7bde8c063e881e833229570dd8c24881b0a",
+    "format": "terminal-text",
+    "id": "S24",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/fresh-phase1-20261024/original-before-attempt.txt",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/fresh-phase1-20261024/original-before-attempt.txt",
+    "public_derivative": "docs/evidence/sanitized/fresh-phase1-20261024/original-before-attempt.txt",
+    "reason": "Preserve sandbox Docker-access failure and traceback locations with project-relative paths.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "dcdd6761b8e8b0bda7144a30ca34293c96ca36d3bb8773a232c64858f116d44c",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "project_root_to_relative_dot": 3
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "2f16875e2bba0b4ddbcec13289f15575ecd79612b5ba05308529c61cb4e3ae51",
+    "format": "json",
+    "id": "S25",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/fresh-phase1-20261024/original-before.json",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/fresh-phase1-20261024/original-before.json",
+    "public_derivative": "docs/evidence/sanitized/fresh-phase1-20261024/original-before.json",
+    "reason": "Original-lab preservation snapshot; retain all counts/hashes/container state and normalize only identifying mount paths.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "086bf840fa92c76f1580d05a5dc1f03bacd3504111a6cfbc09daf6766c93710d",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "project_root_to_relative_dot": 2
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "8756664989155ad221357ce83b265138cfc61c53bc76407613f387438f9e6c1f",
+    "format": "terminal-text",
+    "id": "S26",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/fresh-phase1-20261024/reuse-refusal.txt",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/fresh-phase1-20261024/reuse-refusal.txt",
+    "public_derivative": "docs/evidence/sanitized/fresh-phase1-20261024/reuse-refusal.txt",
+    "reason": "Expected preflight refusal of an existing lab; keep rejection, resource proof and traceback while anonymizing unrelated inventory.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "1301841053f85b6a31949a5495682ecb7c01db445121844fdd420c6e24f4f819",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "project_root_to_relative_dot": 3,
+      "unrelated_resource_labels": 6
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "8601c83a501ae5776384a5e3eb67b391b4eed586d38f20848f882c13fcb8a23d",
+    "format": "terminal-text",
+    "id": "S27",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/fresh-phase1-20261024/reuse-refusal/containers-before.txt",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/fresh-phase1-20261024/reuse-refusal/containers-before.txt",
+    "public_derivative": "docs/evidence/sanitized/fresh-phase1-20261024/reuse-refusal/containers-before.txt",
+    "reason": "Preflight inventory proves relevant lab presence/absence; unrelated containers need stable anonymous labels only.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "3e4c1c71e9a5f69ab6429399f0b86b041639334839aa1d3415686b1d64cc5b98",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "unrelated_resource_labels": 4
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "9961b8c89c76b02f1a285ab7c90b8e0b02ae14b5945b34657238843e36ceed6b",
+    "format": "terminal-text",
+    "id": "S28",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/fresh-phase1-20261024/reuse-refusal/networks-before.txt",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/fresh-phase1-20261024/reuse-refusal/networks-before.txt",
+    "public_derivative": "docs/evidence/sanitized/fresh-phase1-20261024/reuse-refusal/networks-before.txt",
+    "reason": "Preflight network absence/presence proof; retain DBResilience names and neutralize the unrelated network label.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "eaf2cb2e8ec1a89e8f1074e9c2038523f4398bbb0f6d6fe9c5b199ae16e00021",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "unrelated_resource_labels": 1
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "6a01d31464de2942e851dda55679324cb0c04ff88afc3ec5cdccc3eb173162d7",
+    "format": "terminal-text",
+    "id": "S29",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/fresh-phase1-20261024/reuse-refusal/volumes-before.txt",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/fresh-phase1-20261024/reuse-refusal/volumes-before.txt",
+    "public_derivative": "docs/evidence/sanitized/fresh-phase1-20261024/reuse-refusal/volumes-before.txt",
+    "reason": "Preflight data-volume separation proof; retain DBResilience volume names and neutralize the unrelated volume label.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "e4fccb4d48606309adc0623f31252e3455e47305ad0cc6b095ca8e9ba1cefb07",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "unrelated_resource_labels": 1
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "2f7b3155be5523dcd5884cc0fd4152af11a6e4ac5cc4b2500a3333dd8a4df083",
+    "format": "terminal-text",
+    "id": "S30",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/fresh-phase1-20261024/unit-final.txt",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/fresh-phase1-20261024/unit-final.txt",
+    "public_derivative": "docs/evidence/sanitized/fresh-phase1-20261024/unit-final.txt",
+    "reason": "Separate unit execution record; retain its exact cases, count, result and timing while replacing pytest checkout paths.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "36ee24a9c5e7b44de2cf6b60513a6f2c0619499bcf41b0bfbff580bc9ac8e090",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "project_root_to_relative_dot": 2
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "a534d762e9a21395197e0f0dcd1d87baf7f59af0cac1c105bb793c23255bcb97",
+    "format": "terminal-text",
+    "id": "S31",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/fresh-phase1-20261024/unit-initial.txt",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/fresh-phase1-20261024/unit-initial.txt",
+    "public_derivative": "docs/evidence/sanitized/fresh-phase1-20261024/unit-initial.txt",
+    "reason": "Separate unit execution record; retain its exact cases, count, result and timing while replacing pytest checkout paths.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "be4314d2493eb3f38181d023df39cf95c1fb4a26848e290f5957b782d3c0d459",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "project_root_to_relative_dot": 2
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "88238025694ae10d16572454bf75ae862d5b48212c582e1babb17c7741adcdaa",
+    "format": "markdown",
+    "id": "S32",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/fresh-phase1-20261024/verification-commands.md",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/fresh-phase1-20261024/verification-commands.md",
+    "public_derivative": "docs/evidence/sanitized/fresh-phase1-20261024/verification-commands.md",
+    "reason": "Historical command inventory and embedded verification probe sources are needed for audit; normalize the checkout prefix while retaining code structure and recorded outcomes.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "4671978bd30b78ba1580741b252528f9cbe3ea9b39aade7c268dd42e3ec7701b",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "project_root_to_relative_dot": 18
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "db68cb72930d08fd6f0ce4726417b2af46b34b0483384d72da0ca274c98a0d2d",
+    "format": "terminal-text",
+    "id": "S33",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/integration-final.txt",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/integration-final.txt",
+    "public_derivative": "docs/evidence/sanitized/integration-final.txt",
+    "reason": "Independent integration execution record; retain scenarios, lock observations, counts and restart evidence; checkout path is unnecessary.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "e3be81fe702fec2c0ba914935dbc727a11a2122f79ff8eeb4452f0abc8137165",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "project_root_to_relative_dot": 2
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "4a501251e223a943352f903d0748f81db29676978619d3714b6da60ebe33a0f3",
+    "format": "terminal-text",
+    "id": "S34",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/integration-initial.txt",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/integration-initial.txt",
+    "public_derivative": "docs/evidence/sanitized/integration-initial.txt",
+    "reason": "Failed initial integration attempt (26 setup errors), already credential-redacted in the input; preserve failures, frames and existing redactions.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "3c7c388379bad24e673919feebdf5bfb64ce2da499bff0c7e80dd0b0014b9577",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "project_root_to_relative_dot": 2
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "ca03af81a30f13769ca354598028cbea1df2e9a53bac399ec0f62c9823caf17d",
+    "format": "terminal-text",
+    "id": "S35",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/integration-run2.txt",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/integration-run2.txt",
+    "public_derivative": "docs/evidence/sanitized/integration-run2.txt",
+    "reason": "Independent integration execution record; retain scenarios, lock observations, counts and restart evidence; checkout path is unnecessary.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "7747d6d8dcefd71ee808c0f658d254e9c4b15b0b714fbb194a42acf44460bb99",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "project_root_to_relative_dot": 2
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "7bea0ef53d68bb1aa4092aa763fe2ba1cf1925fa68c270d0db1d20f30c6aa97f",
+    "format": "terminal-text",
+    "id": "S36",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/unit-final.txt",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/unit-final.txt",
+    "public_derivative": "docs/evidence/sanitized/unit-final.txt",
+    "reason": "Separate unit execution record; retain its exact cases, count, result and timing while replacing pytest checkout paths.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "7fe08fa128f42d416f2b4dc2756890af81ef1a1412b07c8ec109190fe1718c91",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "project_root_to_relative_dot": 2
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "f03a28cbfee8d283adf1d9f6074711efda4e3b39c33641c9cc2817b76c0e0483",
+    "format": "terminal-text",
+    "id": "S37",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/unit-initial.txt",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/unit-initial.txt",
+    "public_derivative": "docs/evidence/sanitized/unit-initial.txt",
+    "reason": "Separate unit execution record; retain its exact cases, count, result and timing while replacing pytest checkout paths.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "23c7413adb9f5605fc9049ecf58e64572779ef9417f93d2147b0a94375307275",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "project_root_to_relative_dot": 2
+    }
+  },
+  {
+    "classification": "SANITIZE",
+    "derivative_sha256": "e5379f1960a1aa2ea6b4e9158b85714d40bc4fd1f1c7b36987a500df28bd6fed",
+    "format": "terminal-text",
+    "id": "S38",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/unit-run2.txt",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/unit-run2.txt",
+    "public_derivative": "docs/evidence/sanitized/unit-run2.txt",
+    "reason": "Separate unit execution record; retain its exact cases, count, result and timing while replacing pytest checkout paths.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "58efd58dd5dad47be942ce63742c404e78851f6f8bb6c8f3e0e9a3dbe127a2d3",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "project_root_to_relative_dot": 2
+    }
+  },
+  {
+    "additional_reason": "Unflagged output registry also needs a derivative so its public output references remain resolvable.",
+    "classification": "SANITIZE",
+    "derivative_sha256": "d5381a4c97ca63129908b42f135ca2bdf7d24ba35330c6230d64281c01474554",
+    "format": "jsonl",
+    "id": "S39",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/fresh-phase1-20261024/commands.jsonl",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/fresh-phase1-20261024/commands.jsonl",
+    "public_derivative": "docs/evidence/sanitized/fresh-phase1-20261024/commands.jsonl",
+    "reason": "Exact command/exit timeline and output relationships; resolve public output paths without retaining personal argv prefixes.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "f3baf8ff3ea290b628e8e6c73de8bd06848b3097c4ceee970c5f1c7ea9d2cf27",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "public_output_reference_mapping": 24
+    }
+  },
+  {
+    "additional_reason": "Unflagged output registry also needs a derivative so its public output references remain resolvable.",
+    "classification": "SANITIZE",
+    "derivative_sha256": "73825efef621623fc8011520f6c3e9b34477b7efe60b84caffff0131b5c1583e",
+    "format": "jsonl",
+    "id": "S40",
+    "needed_as_evidence": true,
+    "needed_for_reproducibility": true,
+    "original_path": "docs/evidence/fresh-phase1-20261024/reuse-refusal/commands.jsonl",
+    "private_archive": ".local/privacy-review/original-tree/docs/evidence/fresh-phase1-20261024/reuse-refusal/commands.jsonl",
+    "public_derivative": "docs/evidence/sanitized/fresh-phase1-20261024/reuse-refusal/commands.jsonl",
+    "reason": "Exact command/exit timeline and output relationships; resolve public output paths without retaining personal argv prefixes.",
+    "redundancy": "Keep execution-specific context; aggregate transcripts intentionally overlap referenced individual outputs.",
+    "retained_local_input_ignored": true,
+    "source_sha256": "226fd9d7894313445d04d4a843b3f800cc9406217ad9d9ab353ec7dd7b9349ba",
+    "source_was_retained_input_not_preexisting_credential_raw": true,
+    "transformations": {
+      "public_output_reference_mapping": 4
+    }
+  }
+]

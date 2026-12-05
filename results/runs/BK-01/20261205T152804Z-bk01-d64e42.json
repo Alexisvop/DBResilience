@@ -1,0 +1,95 @@
+{
+  "artifacts": [
+    {
+      "path": "docs/evidence/pitr/backup.json",
+      "sha256": "642e19c2562e9248ec94225d182923344aae0f43c2e310d904638bba60198df6"
+    },
+    {
+      "path": "docs/evidence/pitr/bk01-2-restore.txt",
+      "sha256": "bb0b34bafed7e3d149d16e6bac3cc4ea3f9f397372fd9461443c467a31d5e072"
+    },
+    {
+      "path": "docs/evidence/pitr/bk01-2-server-log.txt",
+      "sha256": "6a0657111cd85f25cdc0850ed6c7cd76097504ffaccbf8d328c08487e0e36ad5"
+    },
+    {
+      "path": "docs/evidence/pitr/bk01-2.json",
+      "sha256": "cf477b7742e1d9aaac795a0a4b0e2a67f00c551ccd999dbbb3773520d52fef9c"
+    }
+  ],
+  "checks": {
+    "accounts_equal": true,
+    "integrity_ok": true,
+    "ledger_rows_equal": true,
+    "paused_at_target": true,
+    "transfer_ids_equal": true
+  },
+  "failure_method": null,
+  "finished_at_utc": "2026-12-05T15:28:15.017374Z",
+  "integrity_checks": {
+    "accounts": 10,
+    "initial_total_cents": 1000000,
+    "negative_accounts": 0,
+    "ok": true,
+    "total_cents": 1000000,
+    "transfers": 5,
+    "unbalanced_transfers": 0,
+    "unreconciled_accounts": 0
+  },
+  "measurements": [
+    {
+      "definition": "full backup duration",
+      "name": "backup_seconds",
+      "unit": "s",
+      "value": 4.259
+    },
+    {
+      "definition": "database size reported by pgBackRest",
+      "name": "backup_size",
+      "unit": "bytes",
+      "value": 48434030
+    },
+    {
+      "definition": "compressed size in repo",
+      "name": "repository_size",
+      "unit": "bytes",
+      "value": 3765666
+    },
+    {
+      "definition": "pgBackRest restore duration",
+      "name": "restore_seconds",
+      "unit": "s",
+      "value": 1.7326845649999996
+    },
+    {
+      "definition": "server start until replay paused at the target",
+      "name": "startup_seconds",
+      "unit": "s",
+      "value": 6.8547468169999775
+    },
+    {
+      "definition": "recovery decision until validated integrity (monotonic)",
+      "name": "total_rto_seconds",
+      "unit": "s",
+      "value": 9.63398800899995
+    }
+  ],
+  "notes": [
+    "run from an uncommitted working tree; evidence committed in ce3548b63167238058e1ba1bdce33a23a50a0093"
+  ],
+  "phase": 3,
+  "postgres_version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+  "run_id": "20261205T152804Z-bk01-d64e42",
+  "scenario_id": "BK-01",
+  "schema_version": 1,
+  "source_commit": null,
+  "started_at_utc": "2026-12-05T15:28:04.648230Z",
+  "status": "passed",
+  "status_reason": null,
+  "target": "backup 20261205-152708F, --type=immediate",
+  "tooling": {
+    "image": "dbresilience-pitr:pg18.6-pgbackrest2.60.0",
+    "pgbackrest": "2.60.0"
+  },
+  "working_tree_dirty": true
+}

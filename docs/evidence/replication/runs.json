@@ -1,0 +1,199 @@
+[
+  {
+    "run_id": "20261205T155021Z-up-e06e2c",
+    "command": "up",
+    "status": "passed",
+    "started_utc": "2026-12-05T15:50:21.923353Z",
+    "finished_utc": "2026-12-05T15:50:35.719496Z",
+    "error": null,
+    "events": [
+      {
+        "event": "image-inspect",
+        "utc": "2026-12-05T15:50:22.003089Z",
+        "exit_code": 1,
+        "seconds": 0.033
+      },
+      {
+        "event": "build",
+        "utc": "2026-12-05T15:50:23.503260Z",
+        "exit_code": 0,
+        "seconds": 1.5
+      },
+      {
+        "event": "up",
+        "utc": "2026-12-05T15:50:35.504513Z",
+        "exit_code": 0,
+        "seconds": 12.001
+      }
+    ]
+  },
+  {
+    "run_id": "20261205T155038Z-seed-3c74b6",
+    "command": "seed",
+    "status": "passed",
+    "started_utc": "2026-12-05T15:50:38.817371Z",
+    "finished_utc": "2026-12-05T15:50:39.096284Z",
+    "error": null,
+    "events": [
+      {
+        "event": "rng-seed",
+        "utc": "2026-12-05T15:50:38.942378Z"
+      }
+    ]
+  },
+  {
+    "run_id": "20261205T155046Z-repl01-63bc6b",
+    "command": "repl01",
+    "status": "failed",
+    "started_utc": "2026-12-05T15:50:46.090229Z",
+    "finished_utc": "2026-12-05T15:50:46.856797Z",
+    "error": null,
+    "events": [
+      {
+        "event": "rng-seed",
+        "utc": "2026-12-05T15:50:46.329172Z"
+      },
+      {
+        "event": "rng-seed",
+        "utc": "2026-12-05T15:50:46.533313Z"
+      }
+    ]
+  },
+  {
+    "run_id": "20261205T155108Z-repl01-f1c927",
+    "command": "repl01",
+    "status": "passed",
+    "started_utc": "2026-12-05T15:51:08.507818Z",
+    "finished_utc": "2026-12-05T15:51:09.225954Z",
+    "error": null,
+    "events": [
+      {
+        "event": "rng-seed",
+        "utc": "2026-12-05T15:51:08.703022Z"
+      },
+      {
+        "event": "rng-seed",
+        "utc": "2026-12-05T15:51:08.920226Z"
+      }
+    ]
+  },
+  {
+    "run_id": "20261205T155109Z-repl03-b96e03",
+    "command": "repl03",
+    "status": "passed",
+    "started_utc": "2026-12-05T15:51:09.491270Z",
+    "finished_utc": "2026-12-05T15:51:09.867835Z",
+    "error": null,
+    "events": [
+      {
+        "event": "probe-old-primary-from-standby",
+        "utc": "2026-12-05T15:51:09.786364Z",
+        "exit_code": 0,
+        "seconds": 0.162
+      },
+      {
+        "event": "promotion-decision",
+        "utc": "2026-12-05T15:51:09.821255Z"
+      },
+      {
+        "event": "rng-seed",
+        "utc": "2026-12-05T15:51:09.837294Z"
+      }
+    ]
+  },
+  {
+    "run_id": "20261205T155113Z-repl02-598265",
+    "command": "repl02",
+    "status": "passed",
+    "started_utc": "2026-12-05T15:51:13.675674Z",
+    "finished_utc": "2026-12-05T15:51:24.965525Z",
+    "error": null,
+    "events": [
+      {
+        "event": "rng-seed",
+        "utc": "2026-12-05T15:51:13.817168Z"
+      },
+      {
+        "event": "primary-loss-decision",
+        "utc": "2026-12-05T15:51:16.819248Z"
+      },
+      {
+        "event": "kill-primary",
+        "utc": "2026-12-05T15:51:17.043825Z",
+        "exit_code": 0,
+        "seconds": 0.225
+      },
+      {
+        "event": "primary-killed",
+        "utc": "2026-12-05T15:51:17.043912Z"
+      },
+      {
+        "event": "fence-disconnect",
+        "utc": "2026-12-05T15:51:18.204838Z",
+        "exit_code": 0,
+        "seconds": 0.044
+      },
+      {
+        "event": "fenced",
+        "utc": "2026-12-05T15:51:18.269746Z"
+      },
+      {
+        "event": "replay-drained",
+        "utc": "2026-12-05T15:51:18.284550Z"
+      },
+      {
+        "event": "probe-old-primary-from-standby",
+        "utc": "2026-12-05T15:51:21.467065Z",
+        "exit_code": 2,
+        "seconds": 3.153
+      },
+      {
+        "event": "promotion-decision",
+        "utc": "2026-12-05T15:51:21.514546Z"
+      },
+      {
+        "event": "promoted",
+        "utc": "2026-12-05T15:51:21.632208Z"
+      },
+      {
+        "event": "rng-seed",
+        "utc": "2026-12-05T15:51:21.650048Z"
+      },
+      {
+        "event": "first-write-validated",
+        "utc": "2026-12-05T15:51:21.675264Z"
+      },
+      {
+        "event": "probe-old-primary-from-standby",
+        "utc": "2026-12-05T15:51:24.933219Z",
+        "exit_code": 2,
+        "seconds": 3.17
+      }
+    ]
+  },
+  {
+    "run_id": "20261205T155141Z-down-e51a7f",
+    "command": "down",
+    "status": "passed",
+    "started_utc": "2026-12-05T15:51:41.098793Z",
+    "finished_utc": "2026-12-05T15:51:41.430554Z",
+    "error": null,
+    "events": [
+      {
+        "event": "stop",
+        "utc": "2026-12-05T15:51:41.430496Z",
+        "exit_code": 0,
+        "seconds": 0.332
+      }
+    ]
+  },
+  {
+    "run_id": "20261205T155141Z-up-25f54c",
+    "command": "up",
+    "status": "refused",
+    "started_utc": "2026-12-05T15:51:41.788244Z",
+    "finished_utc": "2026-12-05T15:51:41.788483Z",
+    "error": "lab_failed_over_old_primary_must_not_restart",
+    "events": []
+  }
+]

@@ -1,0 +1,258 @@
+# Sanitized historical derivative S20; not unmodified raw execution output. Original input: docs/evidence/fresh-phase1-20261024/clean-bootstrap.txt. See the provenance catalog in docs/evidence/sanitized/. Personal paths are project-relative or <USER_HOME>; unrelated resources/ports use stable placeholders. Commands assume the project root; statuses, timestamps, counts, lab identities and money are preserved.
+
+{"utc": "2026-10-24T07:04:46.350310+00:00", "argv": ["docker", "ps", "--all", "--format", "{{.Names}}"], "exit_code": 0, "expected_exit_code": 0, "output": "containers-before.txt"}
+dbresilience_lab-postgres-1
+UNRELATED_CONTAINER_01
+UNRELATED_CONTAINER_02
+UNRELATED_CONTAINER_03
+UNRELATED_CONTAINER_04
+{"utc": "2026-10-24T07:04:46.384315+00:00", "argv": ["docker", "ps", "--all", "--filter", "label=com.docker.compose.project=dbresilience_fresh_phase1_20261024", "--format", "{{.ID}}"], "exit_code": 0, "expected_exit_code": 0, "output": "project-before.txt"}
+{"utc": "2026-10-24T07:04:46.414770+00:00", "argv": ["docker", "volume", "ls", "--format", "{{.Name}}"], "exit_code": 0, "expected_exit_code": 0, "output": "volumes-before.txt"}
+dbresilience_lab_pgdata
+UNRELATED_VOLUME_01
+{"utc": "2026-10-24T07:04:46.446050+00:00", "argv": ["docker", "network", "ls", "--format", "{{.Name}}"], "exit_code": 0, "expected_exit_code": 0, "output": "networks-before.txt"}
+UNRELATED_NETWORK_01
+bridge
+dbresilience_lab_lab
+host
+none
+{"utc": "2026-10-24T07:04:46.571113+00:00", "argv": ["docker", "compose", "--project-name", "dbresilience_fresh_phase1_20261024", "--env-file", "./.local/fresh-phase1/.env", "--file", "./compose.yaml", "config", "--format", "json"], "exit_code": 0, "expected_exit_code": 0, "output": "compose-rendered.txt"}
+{
+  "name": "dbresilience_fresh_phase1_20261024",
+  "networks": {
+    "lab": {
+      "name": "dbresilience_fresh_phase1_20261024_lab",
+      "driver": "bridge",
+      "ipam": {}
+    }
+  },
+  "services": {
+    "postgres": {
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "DBR_APP_PASSWORD": "[REDACTED]",
+        "DBR_LAB_TOKEN": "[REDACTED]",
+        "DBR_PROJECT": "dbresilience_fresh_phase1_20261024",
+        "POSTGRES_DB": "dbresilience",
+        "POSTGRES_INITDB_ARGS": "--auth-host=scram-sha-256 --auth-local=scram-sha-256",
+        "POSTGRES_PASSWORD": "[REDACTED]",
+        "POSTGRES_USER": "dbresilience_admin"
+      },
+      "image": "postgres:18.6-bookworm@sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc",
+      "labels": {
+        "org.dbresilience.scope": "phase1"
+      },
+      "mem_limit": "536870912",
+      "networks": {
+        "lab": null
+      },
+      "shm_size": "134217728",
+      "stop_grace_period": "2m0s",
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "pgdata",
+          "target": "/var/lib/postgresql",
+          "volume": {}
+        },
+        {
+          "type": "bind",
+          "source": "./infra/postgres/001-bootstrap.sh",
+          "target": "/docker-entrypoint-initdb.d/001-bootstrap.sh",
+          "read_only": true,
+          "bind": {}
+        },
+        {
+          "type": "bind",
+          "source": "./sql",
+          "target": "/opt/dbresilience/sql",
+          "read_only": true,
+          "bind": {}
+        }
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "pg_isready -h 127.0.0.1 -p 5432 -U dbresilience_admin -d dbresilience"
+        ],
+        "timeout": "3s",
+        "interval": "2s",
+        "retries": 30,
+        "start_period": "10s"
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 5432,
+          "published": "55433",
+          "protocol": "tcp"
+        }
+      ]
+    }
+  },
+  "volumes": {
+    "pgdata": {
+      "name": "dbresilience_fresh_phase1_20261024_pgdata",
+      "labels": {
+        "org.dbresilience.scope": "phase1"
+      }
+    }
+  }
+}{"utc": "2026-10-24T07:04:46.671309+00:00", "argv": ["docker", "image", "inspect", "--format", "{{json .RepoDigests}}", "postgres:18.6-bookworm@sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc"], "exit_code": 0, "expected_exit_code": 0, "output": "image-before.txt"}
+["postgres@sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc"]
+PREFLIGHT PASSED: no existing resource will be reused or recreated.
+{"utc": "2026-10-24T07:04:52.782284+00:00", "argv": ["docker", "compose", "--project-name", "dbresilience_fresh_phase1_20261024", "--env-file", "./.local/fresh-phase1/.env", "--file", "./compose.yaml", "up", "--detach", "--no-recreate", "--no-deps", "--wait", "--wait-timeout", "90", "postgres"], "exit_code": 0, "expected_exit_code": 0, "output": "startup.txt"}
+ Network dbresilience_fresh_phase1_20261024_lab Creating 
+ Volume dbresilience_fresh_phase1_20261024_pgdata Creating 
+ Network dbresilience_fresh_phase1_20261024_lab Creating 
+ Volume dbresilience_fresh_phase1_20261024_pgdata Creating 
+ Volume dbresilience_fresh_phase1_20261024_pgdata Created 
+ Volume dbresilience_fresh_phase1_20261024_pgdata Created 
+ Network dbresilience_fresh_phase1_20261024_lab Created 
+ Network dbresilience_fresh_phase1_20261024_lab Created 
+ Container dbresilience_fresh_phase1_20261024-postgres-1 Creating 
+ Container dbresilience_fresh_phase1_20261024-postgres-1 Created 
+ Container dbresilience_fresh_phase1_20261024-postgres-1 Starting 
+ Container dbresilience_fresh_phase1_20261024-postgres-1 Started 
+ Container dbresilience_fresh_phase1_20261024-postgres-1 Waiting 
+ Container dbresilience_fresh_phase1_20261024-postgres-1 Healthy 
+{"utc": "2026-10-24T07:04:53.238409+00:00", "argv": ["docker", "exec", "d28803f46f60322bdc82c0f1ec6c3d8de54b2b1e528460390787f05d745cae1c", "pg_isready", "-h", "127.0.0.1", "-p", "5432", "-U", "dbresilience_admin", "-d", "dbresilience"], "exit_code": 0, "expected_exit_code": 0, "output": "tcp-ready.txt"}
+127.0.0.1:5432 - accepting connections
+{"utc": "2026-10-24T07:04:53.496051+00:00", "argv": ["./.venv/bin/dbresilience", "seed"], "exit_code": 0, "expected_exit_code": 0, "output": "seed.txt"}
+{"inserted": 10}
+{"utc": "2026-10-24T07:04:53.756150+00:00", "argv": ["./.venv/bin/dbresilience", "seed"], "exit_code": 0, "expected_exit_code": 0, "output": "seed-repeat.txt"}
+{"inserted": 0}
+{"utc": "2026-10-24T07:04:54.043546+00:00", "argv": ["./.venv/bin/dbresilience", "transfer", "1", "2", "12345", "44444444-4444-4444-8444-444444444444"], "exit_code": 0, "expected_exit_code": 0, "output": "transfer.txt"}
+{"amount_cents": 12345, "confirmed_at": "2026-10-24 07:04:53.969435+00:00", "from_account": 1, "replayed": false, "state": "confirmed", "to_account": 2, "transfer_id": "44444444-4444-4444-8444-444444444444"}
+{"utc": "2026-10-24T07:04:54.324822+00:00", "argv": ["./.venv/bin/dbresilience", "transfer", "1", "2", "12345", "44444444-4444-4444-8444-444444444444"], "exit_code": 0, "expected_exit_code": 0, "output": "retry.txt"}
+{"amount_cents": 12345, "confirmed_at": "2026-10-24 07:04:53.969435+00:00", "from_account": 1, "replayed": true, "state": "confirmed", "to_account": 2, "transfer_id": "44444444-4444-4444-8444-444444444444"}
+{"utc": "2026-10-24T07:04:54.657588+00:00", "argv": ["./.venv/bin/dbresilience", "transfer", "1", "2", "100000", "55555555-5555-4555-8555-555555555555"], "exit_code": 2, "expected_exit_code": 2, "output": "insufficient.txt"}
+{"outcome": "rejected", "message": "Insufficient funds."}
+{"utc": "2026-10-24T07:04:54.964900+00:00", "argv": ["./.venv/bin/dbresilience", "verify-integrity"], "exit_code": 0, "expected_exit_code": 0, "output": "integrity.txt"}
+{"accounts": 10, "initial_total_cents": 1000000, "negative_accounts": 0, "ok": true, "total_cents": 1000000, "transfers": 1, "unbalanced_transfers": 0, "unreconciled_accounts": 0}
+{"utc": "2026-10-24T07:04:55.632608+00:00", "argv": ["docker", "compose", "--project-name", "dbresilience_fresh_phase1_20261024", "--env-file", "./.local/fresh-phase1/.env", "--file", "./compose.yaml", "stop", "--timeout", "-1", "postgres"], "exit_code": 0, "expected_exit_code": 0, "output": "normal-stop.txt"}
+ Container dbresilience_fresh_phase1_20261024-postgres-1 Stopping 
+ Container dbresilience_fresh_phase1_20261024-postgres-1 Stopped 
+{"utc": "2026-10-24T07:05:01.897076+00:00", "argv": ["docker", "compose", "--project-name", "dbresilience_fresh_phase1_20261024", "--env-file", "./.local/fresh-phase1/.env", "--file", "./compose.yaml", "up", "--detach", "--no-recreate", "--no-deps", "--wait", "--wait-timeout", "90", "postgres"], "exit_code": 0, "expected_exit_code": 0, "output": "normal-start.txt"}
+ Container dbresilience_fresh_phase1_20261024-postgres-1 Starting 
+ Container dbresilience_fresh_phase1_20261024-postgres-1 Started 
+ Container dbresilience_fresh_phase1_20261024-postgres-1 Waiting 
+ Container dbresilience_fresh_phase1_20261024-postgres-1 Healthy 
+{"utc": "2026-10-24T07:05:02.627017+00:00", "argv": ["docker", "compose", "--project-name", "dbresilience_fresh_phase1_20261024", "--env-file", "./.local/fresh-phase1/.env", "--file", "./compose.yaml", "logs", "--no-color", "postgres"], "exit_code": 0, "expected_exit_code": 0, "output": "server-log.txt"}
+postgres-1  | The files belonging to this database system will be owned by user "postgres".
+postgres-1  | This user must also own the server process.
+postgres-1  | 
+postgres-1  | The database cluster will be initialized with locale "en_US.utf8".
+postgres-1  | The default database encoding has accordingly been set to "UTF8".
+postgres-1  | The default text search configuration will be set to "english".
+postgres-1  | 
+postgres-1  | Data page checksums are enabled.
+postgres-1  | 
+postgres-1  | fixing permissions on existing directory /var/lib/postgresql/18/docker ... ok
+postgres-1  | creating subdirectories ... ok
+postgres-1  | selecting dynamic shared memory implementation ... posix
+postgres-1  | selecting default "max_connections" ... 100
+postgres-1  | selecting default "shared_buffers" ... 128MB
+postgres-1  | selecting default time zone ... Etc/UTC
+postgres-1  | creating configuration files ... ok
+postgres-1  | running bootstrap script ... ok
+postgres-1  | performing post-bootstrap initialization ... ok
+postgres-1  | syncing data to disk ... ok
+postgres-1  | 
+postgres-1  | Success. You can now start the database server using:
+postgres-1  | 
+postgres-1  |     pg_ctl -D /var/lib/postgresql/18/docker -l logfile start
+postgres-1  | 
+postgres-1  | waiting for server to start....2026-10-24 07:04:48.172 UTC [53] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+postgres-1  | 2026-10-24 07:04:48.173 UTC [53] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres-1  | 2026-10-24 07:04:48.182 UTC [59] LOG:  database system was shut down at 2026-10-24 07:04:48 UTC
+postgres-1  | 2026-10-24 07:04:48.190 UTC [53] LOG:  database system is ready to accept connections
+postgres-1  |  done
+postgres-1  | server started
+postgres-1  | CREATE DATABASE
+postgres-1  | 
+postgres-1  | 
+postgres-1  | /usr/local/bin/docker-entrypoint.sh: sourcing /docker-entrypoint-initdb.d/001-bootstrap.sh
+postgres-1  | CREATE ROLE
+postgres-1  | CREATE ROLE
+postgres-1  | REVOKE
+postgres-1  | GRANT
+postgres-1  | CREATE DATABASE
+postgres-1  | REVOKE
+postgres-1  | GRANT
+postgres-1  | BEGIN
+postgres-1  | REVOKE
+postgres-1  | CREATE SCHEMA
+postgres-1  | SET
+postgres-1  | SET
+postgres-1  | CREATE TABLE
+postgres-1  | INSERT 0 1
+postgres-1  | CREATE TABLE
+postgres-1  | CREATE TABLE
+postgres-1  | CREATE TABLE
+postgres-1  | CREATE INDEX
+postgres-1  | CREATE FUNCTION
+postgres-1  | REVOKE
+postgres-1  | GRANT
+postgres-1  | GRANT
+postgres-1  | GRANT
+postgres-1  | GRANT
+postgres-1  | GRANT
+postgres-1  | COMMIT
+postgres-1  | BEGIN
+postgres-1  | REVOKE
+postgres-1  | CREATE SCHEMA
+postgres-1  | SET
+postgres-1  | SET
+postgres-1  | CREATE TABLE
+postgres-1  | INSERT 0 1
+postgres-1  | CREATE TABLE
+postgres-1  | CREATE TABLE
+postgres-1  | CREATE TABLE
+postgres-1  | CREATE INDEX
+postgres-1  | CREATE FUNCTION
+postgres-1  | REVOKE
+postgres-1  | GRANT
+postgres-1  | GRANT
+postgres-1  | GRANT
+postgres-1  | GRANT
+postgres-1  | GRANT
+postgres-1  | COMMIT
+postgres-1  | 
+postgres-1  | waiting for server to shut down...2026-10-24 07:04:48.783 UTC [53] LOG:  received fast shutdown request
+postgres-1  | .2026-10-24 07:04:48.784 UTC [53] LOG:  aborting any active transactions
+postgres-1  | 2026-10-24 07:04:48.787 UTC [53] LOG:  background worker "logical replication launcher" (PID 62) exited with exit code 1
+postgres-1  | 2026-10-24 07:04:48.788 UTC [57] LOG:  shutting down
+postgres-1  | 2026-10-24 07:04:48.788 UTC [57] LOG:  checkpoint starting: shutdown immediate
+postgres-1  | 2026-10-24 07:04:48.869 UTC [57] LOG:  checkpoint complete: wrote 1916 buffers (11.7%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.034 s, sync=0.044 s, total=0.081 s; sync files=638, longest=0.001 s, average=0.001 s; distance=8917 kB, estimate=8917 kB; lsn=0/200EA80, redo lsn=0/200EA80
+postgres-1  | 2026-10-24 07:04:48.890 UTC [53] LOG:  database system is shut down
+postgres-1  |  done
+postgres-1  | server stopped
+postgres-1  | 
+postgres-1  | PostgreSQL init process complete; ready for start up.
+postgres-1  | 
+postgres-1  | 2026-10-24 07:04:49.029 UTC [1] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+postgres-1  | 2026-10-24 07:04:49.030 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgres-1  | 2026-10-24 07:04:49.030 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgres-1  | 2026-10-24 07:04:49.031 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres-1  | 2026-10-24 07:04:49.037 UTC [81] LOG:  database system was shut down at 2026-10-24 07:04:48 UTC
+postgres-1  | 2026-10-24 07:04:49.043 UTC [1] LOG:  database system is ready to accept connections
+postgres-1  | 2026-10-24 07:04:55.405 UTC [1] LOG:  received fast shutdown request
+postgres-1  | 2026-10-24 07:04:55.406 UTC [1] LOG:  aborting any active transactions
+postgres-1  | 2026-10-24 07:04:55.408 UTC [1] LOG:  background worker "logical replication launcher" (PID 84) exited with exit code 1
+postgres-1  | 2026-10-24 07:04:55.409 UTC [79] LOG:  shutting down
+postgres-1  | 2026-10-24 07:04:55.410 UTC [79] LOG:  checkpoint starting: shutdown immediate
+postgres-1  | 2026-10-24 07:04:55.420 UTC [79] LOG:  checkpoint complete: wrote 31 buffers (0.2%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.003 s, total=0.011 s; sync files=21, longest=0.001 s, average=0.001 s; distance=117 kB, estimate=117 kB; lsn=0/202C1B0, redo lsn=0/202C1B0
+postgres-1  | 2026-10-24 07:04:55.436 UTC [1] LOG:  database system is shut down
+postgres-1  | 
+postgres-1  | PostgreSQL Database directory appears to contain a database; Skipping initialization
+postgres-1  | 
+postgres-1  | 2026-10-24 07:04:56.481 UTC [1] LOG:  starting PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+postgres-1  | 2026-10-24 07:04:56.481 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+postgres-1  | 2026-10-24 07:04:56.481 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+postgres-1  | 2026-10-24 07:04:56.484 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+postgres-1  | 2026-10-24 07:04:56.492 UTC [32] LOG:  database system was shut down at 2026-10-24 07:04:55 UTC
+postgres-1  | 2026-10-24 07:04:56.498 UTC [1] LOG:  database system is ready to accept connections
+FRESH INSTALL PASSED; original unchanged; new container and volume retained.

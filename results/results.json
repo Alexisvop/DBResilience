@@ -1,0 +1,1922 @@
+{
+  "data": "synthetic",
+  "note": "Hand-maintained verdicts. A verdict is the current assessment documented in docs/experiments.md; raw run statuses are kept separately in each run record and may differ.",
+  "project": "DBResilience",
+  "scenarios": [
+    {
+      "evidence": [
+        "docs/phase1-reproducibility-report.md"
+      ],
+      "expected": "Conserved total and correct ledger.",
+      "id": "TX-01",
+      "phase": 1,
+      "runs": [],
+      "title": "Valid transfer",
+      "verdict": "PASS",
+      "verdict_reason": "Integration tests in the reproducibility report."
+    },
+    {
+      "evidence": [
+        "docs/phase1-reproducibility-report.md"
+      ],
+      "expected": "No committed balance changes or partial effects.",
+      "id": "TX-02",
+      "phase": 1,
+      "runs": [],
+      "title": "Insufficient funds",
+      "verdict": "PASS",
+      "verdict_reason": "Integration tests in the reproducibility report."
+    },
+    {
+      "evidence": [
+        "docs/phase1-reproducibility-report.md"
+      ],
+      "expected": "Previous state visible after rollback.",
+      "id": "TX-03",
+      "phase": 1,
+      "runs": [],
+      "title": "Error before COMMIT",
+      "verdict": "PASS",
+      "verdict_reason": "Integration tests in the reproducibility report."
+    },
+    {
+      "evidence": [
+        "docs/phase1-reproducibility-report.md"
+      ],
+      "expected": "No double debit.",
+      "id": "TX-04",
+      "phase": 1,
+      "runs": [],
+      "title": "Same-ID retry",
+      "verdict": "PASS",
+      "verdict_reason": "Integration tests in the reproducibility report."
+    },
+    {
+      "evidence": [
+        "docs/phase1-reproducibility-report.md"
+      ],
+      "expected": "No negative balances/double spend under documented isolation.",
+      "id": "TX-05",
+      "phase": 1,
+      "runs": [],
+      "title": "Concurrent transfers",
+      "verdict": "PASS",
+      "verdict_reason": "Integration tests in the reproducibility report."
+    },
+    {
+      "evidence": [
+        "docs/phase2-closure.md"
+      ],
+      "expected": "Before/after configuration and LSN.",
+      "id": "WAL-01",
+      "phase": 2,
+      "runs": [
+        {
+          "artifacts": [
+            {
+              "path": "docs/evidence/phase2/runs/WAL-01-b92d6194-9dd1-4be1-912f-cdb7bf885668/after.json",
+              "sha256": "7ccfd09d087b5b204622fbe27c648898f1e5917846a88d844429ff932803098c"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/WAL-01-b92d6194-9dd1-4be1-912f-cdb7bf885668/before.json",
+              "sha256": "ef5584b98138e40c44690016097a8bb000d04efd7a1c6e13a9273377b9f678bd"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/WAL-01-b92d6194-9dd1-4be1-912f-cdb7bf885668/events.jsonl",
+              "sha256": "57a534e47f0bf5ca3f93c973ead53acef1f57a423ff89bc384c8abe8b4de6958"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/WAL-01-b92d6194-9dd1-4be1-912f-cdb7bf885668/initial.json",
+              "sha256": "b8da78ddea75fb9b7bb319e7f8e9dfdab0c718dc413b9e1c6221e01044b293e4"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/WAL-01-b92d6194-9dd1-4be1-912f-cdb7bf885668/result.json",
+              "sha256": "962485c5956d2bfe11f00b079d7954b567a82d87f31a88e2c435d34c6eee0ee1"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/WAL-01-b92d6194-9dd1-4be1-912f-cdb7bf885668/sha256.json",
+              "sha256": "b8bcf5de68516e1ccc8b9c847fd5ed482798538fefa508785daf6405bb8e19b5"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/WAL-01-b92d6194-9dd1-4be1-912f-cdb7bf885668/summary.md",
+              "sha256": "f7b73c7104180c795564f445870455572541a82e16082783ce6de9cfdfa838ec"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/WAL-01-b92d6194-9dd1-4be1-912f-cdb7bf885668/wal-after.json",
+              "sha256": "0f6789dd2df958e69ab47543bbee122314cf36707a87a42696b27963f8d45c84"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/WAL-01-b92d6194-9dd1-4be1-912f-cdb7bf885668/wal-before.json",
+              "sha256": "5fd0a6284e21d49270a483fc09e0b5d6a01b58d7b10bb8dbd1ca9716d3f2ed35"
+            }
+          ],
+          "checks": {},
+          "failure_method": null,
+          "finished_at_utc": "2026-10-25T02:30:09.621872Z",
+          "integrity_checks": {
+            "accounts": 10,
+            "initial_total_cents": 1000000,
+            "negative_accounts": 0,
+            "ok": true,
+            "total_cents": 1000000,
+            "transfers": 4,
+            "unbalanced_transfers": 0,
+            "unreconciled_accounts": 0
+          },
+          "measurements": [
+            {
+              "definition": "client-acknowledged synthetic transfers in the run",
+              "name": "acknowledged_transfers",
+              "unit": "count",
+              "value": 4
+            },
+            {
+              "definition": "not recorded by this run",
+              "name": "recovery_duration",
+              "unit": "ms",
+              "value": null
+            }
+          ],
+          "notes": [
+            "Raw run status; see the scenario verdict for the current assessment."
+          ],
+          "phase": 2,
+          "postgres_version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+          "run_id": "b92d6194-9dd1-4be1-912f-cdb7bf885668",
+          "scenario_id": "WAL-01",
+          "schema_version": 1,
+          "source_commit": "a390c8da9a31dd3f1871b637493d6f59d1545195",
+          "started_at_utc": "2026-10-25T02:30:08.940485Z",
+          "status": "passed",
+          "status_reason": null,
+          "target": null,
+          "tooling": {
+            "image_digest": "sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc"
+          },
+          "working_tree_dirty": true
+        },
+        {
+          "artifacts": [
+            {
+              "path": "docs/evidence/phase2/runs/WAL-01-88cca750-af4c-4e96-8c23-3d8818188ffa/after.json",
+              "sha256": "873dc1f6a5fc9e9806418a9a6aa5a20e77069aa6d8652deae9309d2becd3ce7d"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/WAL-01-88cca750-af4c-4e96-8c23-3d8818188ffa/before.json",
+              "sha256": "cbec4844ab84e5fcfee5c0ed2e36399d14d06914857fd31e78d27674d1807872"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/WAL-01-88cca750-af4c-4e96-8c23-3d8818188ffa/events.jsonl",
+              "sha256": "966990a2a030baab711240766c2bf7f7f7b50a7a985cdd081056828104756424"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/WAL-01-88cca750-af4c-4e96-8c23-3d8818188ffa/initial.json",
+              "sha256": "1200f92881b19a10b8c07a6ca33734b299cec24382a075f886c40bc47bcf2a5b"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/WAL-01-88cca750-af4c-4e96-8c23-3d8818188ffa/result.json",
+              "sha256": "0747d53b9089a2692cafcdef0f32fde3d6f77912b789fcaa6bee9793cb08ccd8"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/WAL-01-88cca750-af4c-4e96-8c23-3d8818188ffa/sha256.json",
+              "sha256": "b646d2c78379f4eb843a5dc0cb95b592d2f85ebcfadc9d3f8e16a2236eb4115f"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/WAL-01-88cca750-af4c-4e96-8c23-3d8818188ffa/summary.md",
+              "sha256": "dd7e33b81fc4c195b70885c6aeb4404deba42c15f2abdd2a2f1d90d3c9e9adc1"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/WAL-01-88cca750-af4c-4e96-8c23-3d8818188ffa/wal-after.json",
+              "sha256": "c2e5d73d2b883f34e70e8bd2f5f75de512909993e2d1ebef2355c2582a2e25bc"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/WAL-01-88cca750-af4c-4e96-8c23-3d8818188ffa/wal-before.json",
+              "sha256": "01ce846cdfeb6b6aa50f40d89242e856de84d9dcb67038f706d688ae3ae0db38"
+            }
+          ],
+          "checks": {},
+          "failure_method": null,
+          "finished_at_utc": "2026-10-25T02:31:26.314012Z",
+          "integrity_checks": {
+            "accounts": 10,
+            "initial_total_cents": 1000000,
+            "negative_accounts": 0,
+            "ok": true,
+            "total_cents": 1000000,
+            "transfers": 9,
+            "unbalanced_transfers": 0,
+            "unreconciled_accounts": 0
+          },
+          "measurements": [
+            {
+              "definition": "client-acknowledged synthetic transfers in the run",
+              "name": "acknowledged_transfers",
+              "unit": "count",
+              "value": 4
+            },
+            {
+              "definition": "not recorded by this run",
+              "name": "recovery_duration",
+              "unit": "ms",
+              "value": null
+            }
+          ],
+          "notes": [
+            "Raw run status; see the scenario verdict for the current assessment."
+          ],
+          "phase": 2,
+          "postgres_version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+          "run_id": "88cca750-af4c-4e96-8c23-3d8818188ffa",
+          "scenario_id": "WAL-01",
+          "schema_version": 1,
+          "source_commit": "a390c8da9a31dd3f1871b637493d6f59d1545195",
+          "started_at_utc": "2026-10-25T02:31:25.639250Z",
+          "status": "passed",
+          "status_reason": null,
+          "target": null,
+          "tooling": {
+            "image_digest": "sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc"
+          },
+          "working_tree_dirty": true
+        }
+      ],
+      "title": "LSN/checkpoint inspection",
+      "verdict": "PASS",
+      "verdict_reason": "Recorded runs; see the Phase 2 closure."
+    },
+    {
+      "evidence": [
+        "docs/phase2-closure.md"
+      ],
+      "expected": "No partial committed changes.",
+      "id": "CR-01",
+      "phase": 2,
+      "runs": [
+        {
+          "artifacts": [
+            {
+              "path": "docs/evidence/phase2/runs/CR-01-31dd5894-0ffa-4e5d-8bc2-fe6d12644600/after.json",
+              "sha256": "7ccfd09d087b5b204622fbe27c648898f1e5917846a88d844429ff932803098c"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-01-31dd5894-0ffa-4e5d-8bc2-fe6d12644600/before.json",
+              "sha256": "7ccfd09d087b5b204622fbe27c648898f1e5917846a88d844429ff932803098c"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-01-31dd5894-0ffa-4e5d-8bc2-fe6d12644600/events.jsonl",
+              "sha256": "b55555d24f7b78acc8f93fe9bdadd8feb99a0f004900a3a5b05a6e012207627f"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-01-31dd5894-0ffa-4e5d-8bc2-fe6d12644600/initial.json",
+              "sha256": "7561bda988066d8552d89243b0b490a92a047c1585f68109ad7a946ccefbe163"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-01-31dd5894-0ffa-4e5d-8bc2-fe6d12644600/result.json",
+              "sha256": "edf84fc31ad1052069df1b93451794fd9da24d424504b8b660e58f6599d182c8"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-01-31dd5894-0ffa-4e5d-8bc2-fe6d12644600/sha256.json",
+              "sha256": "9978126f17e476d264ec90f3be4687f6e82fed3a776526c24639d0ea0cdc231c"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-01-31dd5894-0ffa-4e5d-8bc2-fe6d12644600/summary.md",
+              "sha256": "be78fb4988b39cefc8b41bcffbc651c789c554a175991a33ea0d3cc3333081a4"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-01-31dd5894-0ffa-4e5d-8bc2-fe6d12644600/wal-after.json",
+              "sha256": "4535ab1ad301926f9e68d6ed4469179b079f9e73751c41dbe7dadc353490cec4"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-01-31dd5894-0ffa-4e5d-8bc2-fe6d12644600/wal-before.json",
+              "sha256": "94959ac0007d90039aa94b104bbad92c046c4e450b102f69d0a498002a7fb281"
+            }
+          ],
+          "checks": {},
+          "failure_method": null,
+          "finished_at_utc": "2026-10-25T02:30:21.335099Z",
+          "integrity_checks": {
+            "accounts": 10,
+            "initial_total_cents": 1000000,
+            "negative_accounts": 0,
+            "ok": true,
+            "total_cents": 1000000,
+            "transfers": 4,
+            "unbalanced_transfers": 0,
+            "unreconciled_accounts": 0
+          },
+          "measurements": [
+            {
+              "definition": "client-acknowledged synthetic transfers in the run",
+              "name": "acknowledged_transfers",
+              "unit": "count",
+              "value": 0
+            },
+            {
+              "definition": "not recorded by this run",
+              "name": "recovery_duration",
+              "unit": "ms",
+              "value": null
+            }
+          ],
+          "notes": [
+            "Raw run status; see the scenario verdict for the current assessment."
+          ],
+          "phase": 2,
+          "postgres_version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+          "run_id": "31dd5894-0ffa-4e5d-8bc2-fe6d12644600",
+          "scenario_id": "CR-01",
+          "schema_version": 1,
+          "source_commit": "a390c8da9a31dd3f1871b637493d6f59d1545195",
+          "started_at_utc": "2026-10-25T02:30:20.187760Z",
+          "status": "passed",
+          "status_reason": null,
+          "target": null,
+          "tooling": {
+            "image_digest": "sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc"
+          },
+          "working_tree_dirty": true
+        },
+        {
+          "artifacts": [
+            {
+              "path": "docs/evidence/phase2/runs/CR-01-3c86cbbe-aa05-4eda-838a-2f0dced2dab8/after.json",
+              "sha256": "873dc1f6a5fc9e9806418a9a6aa5a20e77069aa6d8652deae9309d2becd3ce7d"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-01-3c86cbbe-aa05-4eda-838a-2f0dced2dab8/before.json",
+              "sha256": "873dc1f6a5fc9e9806418a9a6aa5a20e77069aa6d8652deae9309d2becd3ce7d"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-01-3c86cbbe-aa05-4eda-838a-2f0dced2dab8/events.jsonl",
+              "sha256": "8d1a61c6fc782770fe06efb5db7729db5c67ee764fdaf1f160515b19c574925f"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-01-3c86cbbe-aa05-4eda-838a-2f0dced2dab8/initial.json",
+              "sha256": "12d6bd28c732de5a95640ae38528bbe358623ba2c52cbd8149b228a8fd497a3d"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-01-3c86cbbe-aa05-4eda-838a-2f0dced2dab8/result.json",
+              "sha256": "990fdfbd208807f168adbad431f20e0f9b268592d42c39ff8e22aed3a4c03159"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-01-3c86cbbe-aa05-4eda-838a-2f0dced2dab8/sha256.json",
+              "sha256": "2f198840b9babb1ed7e91eadd9d611cd8093049dd75b864aaddf1ceec8d4afab"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-01-3c86cbbe-aa05-4eda-838a-2f0dced2dab8/summary.md",
+              "sha256": "fc7be41210651138493f40fe62a9ca4331dfafd77891a94ede9296c847d1e05d"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-01-3c86cbbe-aa05-4eda-838a-2f0dced2dab8/wal-after.json",
+              "sha256": "23bab7994a4f14d746cdeb1eace2cc0fd65295b1a0bd514df6b675cfa55719fe"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-01-3c86cbbe-aa05-4eda-838a-2f0dced2dab8/wal-before.json",
+              "sha256": "938de842fd0547b1c782181b435ed94c67646a0629b82f556203941fd1a6c270"
+            }
+          ],
+          "checks": {},
+          "failure_method": null,
+          "finished_at_utc": "2026-10-25T02:31:27.746840Z",
+          "integrity_checks": {
+            "accounts": 10,
+            "initial_total_cents": 1000000,
+            "negative_accounts": 0,
+            "ok": true,
+            "total_cents": 1000000,
+            "transfers": 9,
+            "unbalanced_transfers": 0,
+            "unreconciled_accounts": 0
+          },
+          "measurements": [
+            {
+              "definition": "client-acknowledged synthetic transfers in the run",
+              "name": "acknowledged_transfers",
+              "unit": "count",
+              "value": 0
+            },
+            {
+              "definition": "not recorded by this run",
+              "name": "recovery_duration",
+              "unit": "ms",
+              "value": null
+            }
+          ],
+          "notes": [
+            "Raw run status; see the scenario verdict for the current assessment."
+          ],
+          "phase": 2,
+          "postgres_version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+          "run_id": "3c86cbbe-aa05-4eda-838a-2f0dced2dab8",
+          "scenario_id": "CR-01",
+          "schema_version": 1,
+          "source_commit": "a390c8da9a31dd3f1871b637493d6f59d1545195",
+          "started_at_utc": "2026-10-25T02:31:26.506944Z",
+          "status": "passed",
+          "status_reason": null,
+          "target": null,
+          "tooling": {
+            "image_digest": "sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc"
+          },
+          "working_tree_dirty": true
+        }
+      ],
+      "title": "Terminate client with open transaction",
+      "verdict": "PASS",
+      "verdict_reason": "Closure rows E/F/G."
+    },
+    {
+      "evidence": [
+        "docs/phase2-closure.md"
+      ],
+      "expected": "Consistency after restart and acknowledged-commit evidence.",
+      "id": "CR-02",
+      "phase": 2,
+      "runs": [
+        {
+          "artifacts": [
+            {
+              "path": "docs/evidence/phase2/runs/CR-02-feaf8a44-48c9-4526-985f-06e727db9993/after.json",
+              "sha256": "5eadf3e1960def2b40ec50d84a843ba6bbd6312644e8eae8ce86a25a64e710ba"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-02-feaf8a44-48c9-4526-985f-06e727db9993/before.json",
+              "sha256": "52e51eaf3eff1f1cdea2ad626ebedc16be1a7028a3894a1623308abac360b597"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-02-feaf8a44-48c9-4526-985f-06e727db9993/events.jsonl",
+              "sha256": "2e8ed15823e6fe2a6723628c5b162b7fb8115c0e4830e6c637b75d523666f936"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-02-feaf8a44-48c9-4526-985f-06e727db9993/fault.json",
+              "sha256": "1f5b68c75ae6bb8805323ee3a34f71f01aff59bc605838076ddaea0ddfbb5b05"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-02-feaf8a44-48c9-4526-985f-06e727db9993/initial.json",
+              "sha256": "d8125ac0953cddda5d3785fc8d6f4eeb209ae2d8a9812774e7bd19dd4d4d7950"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-02-feaf8a44-48c9-4526-985f-06e727db9993/pre-crash.json",
+              "sha256": "5eadf3e1960def2b40ec50d84a843ba6bbd6312644e8eae8ce86a25a64e710ba"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-02-feaf8a44-48c9-4526-985f-06e727db9993/recovered-before-reconciliation.json",
+              "sha256": "5eadf3e1960def2b40ec50d84a843ba6bbd6312644e8eae8ce86a25a64e710ba"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-02-feaf8a44-48c9-4526-985f-06e727db9993/recovery-logs.json",
+              "sha256": "84c8affbe86f9d3a630fd245fa870c80e7f30910354b56a7a8d5a15a75fcfb4e"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-02-feaf8a44-48c9-4526-985f-06e727db9993/result.json",
+              "sha256": "b68ec75df9daca7009d5ba9de249f3cf559c57b871db9a8b0dbb17dea7d96c2f"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-02-feaf8a44-48c9-4526-985f-06e727db9993/sha256.json",
+              "sha256": "d235428aa42cd1f8d4e1320c23aa04d0f00f2b145a27a924973a1e97b8b8be14"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-02-feaf8a44-48c9-4526-985f-06e727db9993/summary.md",
+              "sha256": "ca40ba7fa3b37f1b56949b2ab1c6cada3bc5106f07b87dfe7f0cd66aa09be96b"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-02-feaf8a44-48c9-4526-985f-06e727db9993/wal-after.json",
+              "sha256": "d9234dc316631fd739d57eee546121ec73cc5c6c2e8c9e1ff4815b363e71f0ea"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-02-feaf8a44-48c9-4526-985f-06e727db9993/wal-before.json",
+              "sha256": "2c704422ed8cc797fe76199fa4eb1c70f77988cfdf2810cbf3ac3789bcf650b0"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-02-feaf8a44-48c9-4526-985f-06e727db9993/wal-pre-crash.json",
+              "sha256": "08bea8d0d42fa8fa04eae01f585c324f828a32be79b076936e097f1bba2cf9ec"
+            }
+          ],
+          "checks": {},
+          "failure_method": null,
+          "finished_at_utc": "2026-10-25T02:34:00.649469Z",
+          "integrity_checks": {
+            "accounts": 10,
+            "initial_total_cents": 1000000,
+            "negative_accounts": 0,
+            "ok": true,
+            "total_cents": 1000000,
+            "transfers": 13,
+            "unbalanced_transfers": 0,
+            "unreconciled_accounts": 0
+          },
+          "measurements": [
+            {
+              "definition": "client-acknowledged synthetic transfers in the run",
+              "name": "acknowledged_transfers",
+              "unit": "count",
+              "value": 3
+            },
+            {
+              "definition": "not recorded by this run",
+              "name": "recovery_duration",
+              "unit": "ms",
+              "value": null
+            }
+          ],
+          "notes": [
+            "Container SIGKILL does not simulate power loss, disk failure or lost kernel caches.",
+            "Workload final COMMITs were gated before send; actual ambiguous network ACK loss was not reproduced.",
+            "Raw run status; see the scenario verdict for the current assessment."
+          ],
+          "phase": 2,
+          "postgres_version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+          "run_id": "feaf8a44-48c9-4526-985f-06e727db9993",
+          "scenario_id": "CR-02",
+          "schema_version": 1,
+          "source_commit": "a390c8da9a31dd3f1871b637493d6f59d1545195",
+          "started_at_utc": "2026-10-25T02:33:53.457084Z",
+          "status": "passed",
+          "status_reason": null,
+          "target": null,
+          "tooling": {
+            "image_digest": "sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc"
+          },
+          "working_tree_dirty": true
+        },
+        {
+          "artifacts": [
+            {
+              "path": "docs/evidence/phase2/runs/CR-02-97889913-3213-46a6-8f9e-c5810963f545/after.json",
+              "sha256": "dacd11314cc36d1fae7c362361b1fb134e845c098d96fdfe4782a7642e99b8f7"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-02-97889913-3213-46a6-8f9e-c5810963f545/before.json",
+              "sha256": "f0ef19c55d1dd2e396ec12f59e61b5303a11c55e0a417d279081df77d5826de9"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-02-97889913-3213-46a6-8f9e-c5810963f545/events.jsonl",
+              "sha256": "920aa7098001d5ae6fd908fe20d364ce0c5bf71e789ecad1c27715c758a71b39"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-02-97889913-3213-46a6-8f9e-c5810963f545/fault.json",
+              "sha256": "19fb979b97cc883a7a4892857203f656bda6fb35f59fbfd122eb11b48e5ffdc3"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-02-97889913-3213-46a6-8f9e-c5810963f545/initial.json",
+              "sha256": "0b264e7a1128ef2c64133961ed12ab35681c38ee2e2c96b7b8e7b7412ead992d"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-02-97889913-3213-46a6-8f9e-c5810963f545/pre-crash.json",
+              "sha256": "dacd11314cc36d1fae7c362361b1fb134e845c098d96fdfe4782a7642e99b8f7"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-02-97889913-3213-46a6-8f9e-c5810963f545/recovered-before-reconciliation.json",
+              "sha256": "dacd11314cc36d1fae7c362361b1fb134e845c098d96fdfe4782a7642e99b8f7"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-02-97889913-3213-46a6-8f9e-c5810963f545/recovery-logs.json",
+              "sha256": "2dde9df32c9d650cb0620cdb045f12c0e2e57cf49fa8ff90182b176634bcdc93"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-02-97889913-3213-46a6-8f9e-c5810963f545/result.json",
+              "sha256": "f0a57de4a5f9a0041158219c49699285e02e3c82b84a4195bbc007355f05a670"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-02-97889913-3213-46a6-8f9e-c5810963f545/sha256.json",
+              "sha256": "abd7841550cc0b7327de8a784025a07d5840ad44297c9360746d23210f9960cc"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-02-97889913-3213-46a6-8f9e-c5810963f545/summary.md",
+              "sha256": "22f40b1940c1d98c95c805c0b2ff11726512eeb9e76137366210041c3b674c88"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-02-97889913-3213-46a6-8f9e-c5810963f545/wal-after.json",
+              "sha256": "0799234c6aa050f996fb2ebb59db111aef7b1b32e3ec59ffb3d305c4cef08677"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-02-97889913-3213-46a6-8f9e-c5810963f545/wal-before.json",
+              "sha256": "4a78fa94af45c0d17404af268ce3328c25e91b5dcdd8b34b2dd8809d8b75f5f6"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-02-97889913-3213-46a6-8f9e-c5810963f545/wal-pre-crash.json",
+              "sha256": "8339e1b6d0e236aca0e18bab20b5ecaee60fcc7e83a73e27da4c5d0923decc4d"
+            }
+          ],
+          "checks": {},
+          "failure_method": null,
+          "finished_at_utc": "2026-10-25T02:34:16.527194Z",
+          "integrity_checks": {
+            "accounts": 10,
+            "initial_total_cents": 1000000,
+            "negative_accounts": 0,
+            "ok": true,
+            "total_cents": 1000000,
+            "transfers": 38,
+            "unbalanced_transfers": 0,
+            "unreconciled_accounts": 0
+          },
+          "measurements": [
+            {
+              "definition": "client-acknowledged synthetic transfers in the run",
+              "name": "acknowledged_transfers",
+              "unit": "count",
+              "value": 3
+            },
+            {
+              "definition": "not recorded by this run",
+              "name": "recovery_duration",
+              "unit": "ms",
+              "value": null
+            }
+          ],
+          "notes": [
+            "Container SIGKILL does not simulate power loss, disk failure or lost kernel caches.",
+            "Workload final COMMITs were gated before send; actual ambiguous network ACK loss was not reproduced.",
+            "Raw run status; see the scenario verdict for the current assessment."
+          ],
+          "phase": 2,
+          "postgres_version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+          "run_id": "97889913-3213-46a6-8f9e-c5810963f545",
+          "scenario_id": "CR-02",
+          "schema_version": 1,
+          "source_commit": "a390c8da9a31dd3f1871b637493d6f59d1545195",
+          "started_at_utc": "2026-10-25T02:34:09.153052Z",
+          "status": "passed",
+          "status_reason": null,
+          "target": null,
+          "tooling": {
+            "image_digest": "sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc"
+          },
+          "working_tree_dirty": true
+        }
+      ],
+      "title": "Lab PostgreSQL SIGKILL",
+      "verdict": "PASS WITH LIMITATIONS",
+      "verdict_reason": "Historical pre-correction cycles only; the corrected crash/recovery path is NOT VERIFIED."
+    },
+    {
+      "evidence": [
+        "docs/phase2-closure.md"
+      ],
+      "expected": "Uncertain outcome and reconciliation; no invented lost-ACK certainty.",
+      "id": "CR-03",
+      "phase": 2,
+      "runs": [
+        {
+          "artifacts": [
+            {
+              "path": "docs/evidence/phase2/runs/CR-03-876a53a6-2d6f-43b3-8f8c-ad7c5ab13108/after.json",
+              "sha256": "cbec4844ab84e5fcfee5c0ed2e36399d14d06914857fd31e78d27674d1807872"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-03-876a53a6-2d6f-43b3-8f8c-ad7c5ab13108/before.json",
+              "sha256": "7ccfd09d087b5b204622fbe27c648898f1e5917846a88d844429ff932803098c"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-03-876a53a6-2d6f-43b3-8f8c-ad7c5ab13108/events.jsonl",
+              "sha256": "259f021795eb389824165e77045c38e44898f6f73151bf6a22ced45d43eba0a9"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-03-876a53a6-2d6f-43b3-8f8c-ad7c5ab13108/initial.json",
+              "sha256": "96c8e11e9a92bf052a1ea1fa6de9677303c0dca483d26d13434173a78fb5dee0"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-03-876a53a6-2d6f-43b3-8f8c-ad7c5ab13108/result.json",
+              "sha256": "763a3dd3af8900ae47f9729a3dd774e48eedc1618a4866f3eb0d3c39ac2e4d4a"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-03-876a53a6-2d6f-43b3-8f8c-ad7c5ab13108/sha256.json",
+              "sha256": "4e790074841ce3c1fd1d67d58db91550c013c24730795c5d919e31b4407909e9"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-03-876a53a6-2d6f-43b3-8f8c-ad7c5ab13108/summary.md",
+              "sha256": "c9265d9052819b6fe06db6fcd4fff5ae2b9da5090ce3ab0141c9e17354e468aa"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-03-876a53a6-2d6f-43b3-8f8c-ad7c5ab13108/wal-after.json",
+              "sha256": "37b9e847fe233cd4527ea4bba6e1ba769368fe71d7d5b1ec1a59f4045870665f"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-03-876a53a6-2d6f-43b3-8f8c-ad7c5ab13108/wal-before.json",
+              "sha256": "374dae6f47bff9269e044555cb0a863b6a0a00154da9a4bf87a34e3a96ef338b"
+            }
+          ],
+          "checks": {},
+          "failure_method": null,
+          "finished_at_utc": "2026-10-25T02:30:47.416810Z",
+          "integrity_checks": {
+            "accounts": 10,
+            "initial_total_cents": 1000000,
+            "negative_accounts": 0,
+            "ok": true,
+            "total_cents": 1000000,
+            "transfers": 5,
+            "unbalanced_transfers": 0,
+            "unreconciled_accounts": 0
+          },
+          "measurements": [
+            {
+              "definition": "client-acknowledged synthetic transfers in the run",
+              "name": "acknowledged_transfers",
+              "unit": "count",
+              "value": 1
+            },
+            {
+              "definition": "not recorded by this run",
+              "name": "recovery_duration",
+              "unit": "ms",
+              "value": null
+            }
+          ],
+          "notes": [
+            "Real child termination after driver ACK but before caller response; not a reproduced PostgreSQL-to-driver lost ACK.",
+            "Raw run status; see the scenario verdict for the current assessment."
+          ],
+          "phase": 2,
+          "postgres_version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+          "run_id": "876a53a6-2d6f-43b3-8f8c-ad7c5ab13108",
+          "scenario_id": "CR-03",
+          "schema_version": 1,
+          "source_commit": "a390c8da9a31dd3f1871b637493d6f59d1545195",
+          "started_at_utc": "2026-10-25T02:30:46.669927Z",
+          "status": "passed",
+          "status_reason": null,
+          "target": null,
+          "tooling": {
+            "image_digest": "sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc"
+          },
+          "working_tree_dirty": true
+        },
+        {
+          "artifacts": [
+            {
+              "path": "docs/evidence/phase2/runs/CR-03-da1d789e-ba95-4dcb-a051-01075ee68474/after.json",
+              "sha256": "52e51eaf3eff1f1cdea2ad626ebedc16be1a7028a3894a1623308abac360b597"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-03-da1d789e-ba95-4dcb-a051-01075ee68474/before.json",
+              "sha256": "873dc1f6a5fc9e9806418a9a6aa5a20e77069aa6d8652deae9309d2becd3ce7d"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-03-da1d789e-ba95-4dcb-a051-01075ee68474/events.jsonl",
+              "sha256": "08e6ce6b766c8415823ab62533a2eec175263a2e419cdb44eb4474c5ad6c2ac2"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-03-da1d789e-ba95-4dcb-a051-01075ee68474/initial.json",
+              "sha256": "92e5bfde7cef4f0be9c502db455d8c6b775b2ba5f733f111dfd0624f31e24fb1"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-03-da1d789e-ba95-4dcb-a051-01075ee68474/result.json",
+              "sha256": "df1a58b69039dc2698bdaeaaa6c977e760a95c711cc0ebb6176662d146e2bfbc"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-03-da1d789e-ba95-4dcb-a051-01075ee68474/sha256.json",
+              "sha256": "da7fdfb1f7016ca7058fda23b046cf6049f5c50c742975f5640521a10b1cdf7d"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-03-da1d789e-ba95-4dcb-a051-01075ee68474/summary.md",
+              "sha256": "5bc763fe8c45f03e852e08921bb83ba48483a746a4e7017c547eb7ea2bb94cb9"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-03-da1d789e-ba95-4dcb-a051-01075ee68474/wal-after.json",
+              "sha256": "de8df7ac7f9416a7c9e7b5904dd30c74ef012fbec8b5953aa9c48ac98010ff3c"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-03-da1d789e-ba95-4dcb-a051-01075ee68474/wal-before.json",
+              "sha256": "62ecfaa424183f14df21f572bb545106ebaafafa15dc312c7ccc922c97c4576d"
+            }
+          ],
+          "checks": {},
+          "failure_method": null,
+          "finished_at_utc": "2026-10-25T02:31:28.672694Z",
+          "integrity_checks": {
+            "accounts": 10,
+            "initial_total_cents": 1000000,
+            "negative_accounts": 0,
+            "ok": true,
+            "total_cents": 1000000,
+            "transfers": 10,
+            "unbalanced_transfers": 0,
+            "unreconciled_accounts": 0
+          },
+          "measurements": [
+            {
+              "definition": "client-acknowledged synthetic transfers in the run",
+              "name": "acknowledged_transfers",
+              "unit": "count",
+              "value": 1
+            },
+            {
+              "definition": "not recorded by this run",
+              "name": "recovery_duration",
+              "unit": "ms",
+              "value": null
+            }
+          ],
+          "notes": [
+            "Real child termination after driver ACK but before caller response; not a reproduced PostgreSQL-to-driver lost ACK.",
+            "Raw run status; see the scenario verdict for the current assessment."
+          ],
+          "phase": 2,
+          "postgres_version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+          "run_id": "da1d789e-ba95-4dcb-a051-01075ee68474",
+          "scenario_id": "CR-03",
+          "schema_version": 1,
+          "source_commit": "a390c8da9a31dd3f1871b637493d6f59d1545195",
+          "started_at_utc": "2026-10-25T02:31:27.919579Z",
+          "status": "passed",
+          "status_reason": null,
+          "target": null,
+          "tooling": {
+            "image_digest": "sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc"
+          },
+          "working_tree_dirty": true
+        }
+      ],
+      "title": "Interruption during COMMIT",
+      "verdict": "PASS WITH LIMITATIONS",
+      "verdict_reason": "Caller-side ACK loss only; server-to-driver ACK loss is NOT VERIFIED."
+    },
+    {
+      "evidence": [
+        "docs/phase2-closure.md",
+        "docs/phase2-sustained-load-proposal.md"
+      ],
+      "expected": "Transaction arrival and COMMIT activity during the crash.",
+      "id": "CR-LOAD",
+      "phase": 2,
+      "runs": [
+        {
+          "artifacts": [
+            {
+              "path": "docs/evidence/phase2/runs/CR-LOAD-1b98194c-10f1-4020-8428-6451c4ce017d/after.json",
+              "sha256": "f0ef19c55d1dd2e396ec12f59e61b5303a11c55e0a417d279081df77d5826de9"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-LOAD-1b98194c-10f1-4020-8428-6451c4ce017d/before.json",
+              "sha256": "5eadf3e1960def2b40ec50d84a843ba6bbd6312644e8eae8ce86a25a64e710ba"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-LOAD-1b98194c-10f1-4020-8428-6451c4ce017d/events.jsonl",
+              "sha256": "95461cce762e26333dcd75c3983e51fc5134e3ed24566eeb9013bb69ef4975c8"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-LOAD-1b98194c-10f1-4020-8428-6451c4ce017d/fault.json",
+              "sha256": "feba2efe2fe2f1b951be64ba81b755498c1732de7b768ccd72c243ddaff3398c"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-LOAD-1b98194c-10f1-4020-8428-6451c4ce017d/initial.json",
+              "sha256": "32b98f007daa3debcbd6c19a41ffc4d2824ba7f2b257b8028e0605eb34749ee0"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-LOAD-1b98194c-10f1-4020-8428-6451c4ce017d/pre-crash.json",
+              "sha256": "f7d91ae143d328bf8666fdb10f0af60bb790fbebda626f2ae5234a6a93cf73f5"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-LOAD-1b98194c-10f1-4020-8428-6451c4ce017d/recovered-before-reconciliation.json",
+              "sha256": "f7d91ae143d328bf8666fdb10f0af60bb790fbebda626f2ae5234a6a93cf73f5"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-LOAD-1b98194c-10f1-4020-8428-6451c4ce017d/recovery-logs.json",
+              "sha256": "cb65d8caf43efaf5c205b94a47103c541a4869a8ba1e235882c70f7368399345"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-LOAD-1b98194c-10f1-4020-8428-6451c4ce017d/result.json",
+              "sha256": "8f0ff91a6ee1f0d2a2d7029de5bc537312fe94f99d40226e7a60e3eeca24ebfc"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-LOAD-1b98194c-10f1-4020-8428-6451c4ce017d/sha256.json",
+              "sha256": "a63d7eea552f1ce1086b133b50506992908f1d833a11ae564fa3bdeff5ab05f4"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-LOAD-1b98194c-10f1-4020-8428-6451c4ce017d/summary.md",
+              "sha256": "0fc8ee9a1c60a174c192d64e6660cb7ecb34a42185dbed21d3e12295bb2ffebc"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-LOAD-1b98194c-10f1-4020-8428-6451c4ce017d/wal-after.json",
+              "sha256": "9aac6932303af085d1a12842ebb9e3085844b35f77b6ae46e9a1e97abc19b48e"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-LOAD-1b98194c-10f1-4020-8428-6451c4ce017d/wal-before.json",
+              "sha256": "3c80c6225f9fbc563abb05f5a8008332e5d041f31702af9dc979751ec046fb98"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-LOAD-1b98194c-10f1-4020-8428-6451c4ce017d/wal-pre-crash.json",
+              "sha256": "30747a1956499e973876f68139bedf55f4019c77735f825c0c048c20c7f1875c"
+            }
+          ],
+          "checks": {},
+          "failure_method": null,
+          "finished_at_utc": "2026-10-25T02:34:08.972009Z",
+          "integrity_checks": {
+            "accounts": 10,
+            "initial_total_cents": 1000000,
+            "negative_accounts": 0,
+            "ok": true,
+            "total_cents": 1000000,
+            "transfers": 35,
+            "unbalanced_transfers": 0,
+            "unreconciled_accounts": 0
+          },
+          "measurements": [
+            {
+              "definition": "client-acknowledged synthetic transfers in the run",
+              "name": "acknowledged_transfers",
+              "unit": "count",
+              "value": 22
+            },
+            {
+              "definition": "not recorded by this run",
+              "name": "recovery_duration",
+              "unit": "ms",
+              "value": null
+            }
+          ],
+          "notes": [
+            "Container SIGKILL does not simulate power loss, disk failure or lost kernel caches.",
+            "Workload final COMMITs were gated before send; actual ambiguous network ACK loss was not reproduced.",
+            "Raw run status; see the scenario verdict for the current assessment."
+          ],
+          "phase": 2,
+          "postgres_version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+          "run_id": "1b98194c-10f1-4020-8428-6451c4ce017d",
+          "scenario_id": "CR-LOAD",
+          "schema_version": 1,
+          "source_commit": "a390c8da9a31dd3f1871b637493d6f59d1545195",
+          "started_at_utc": "2026-10-25T02:34:00.860942Z",
+          "status": "passed",
+          "status_reason": null,
+          "target": null,
+          "tooling": {
+            "image_digest": "sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc"
+          },
+          "working_tree_dirty": true
+        },
+        {
+          "artifacts": [
+            {
+              "path": "docs/evidence/phase2/runs/CR-LOAD-16f34d46-3bc9-44d3-a4f9-91de8ff6960e/after.json",
+              "sha256": "20d62b03cb62f5d3b2895e777e00e70523d614d8e64137612c340489515ec097"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-LOAD-16f34d46-3bc9-44d3-a4f9-91de8ff6960e/before.json",
+              "sha256": "dacd11314cc36d1fae7c362361b1fb134e845c098d96fdfe4782a7642e99b8f7"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-LOAD-16f34d46-3bc9-44d3-a4f9-91de8ff6960e/events.jsonl",
+              "sha256": "9d15ef377facff369a8fd8903db475c50fa26679ef1710cafb1cec0275eae622"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-LOAD-16f34d46-3bc9-44d3-a4f9-91de8ff6960e/fault.json",
+              "sha256": "a2a8e14793ea2d128c992135dc4dcaceb142929abd86c97bf367b3d9ed0dc700"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-LOAD-16f34d46-3bc9-44d3-a4f9-91de8ff6960e/initial.json",
+              "sha256": "bdc1bbcd377c737c73f89fe546ff6618b305c349b0a77c57da85415d85924505"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-LOAD-16f34d46-3bc9-44d3-a4f9-91de8ff6960e/pre-crash.json",
+              "sha256": "614d2f3ec38700b0ca2103e9438d0e2d680bcdf9e1cf6bd84a1a5baf07a679de"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-LOAD-16f34d46-3bc9-44d3-a4f9-91de8ff6960e/recovered-before-reconciliation.json",
+              "sha256": "614d2f3ec38700b0ca2103e9438d0e2d680bcdf9e1cf6bd84a1a5baf07a679de"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-LOAD-16f34d46-3bc9-44d3-a4f9-91de8ff6960e/recovery-logs.json",
+              "sha256": "9d0e3316315455ae0dc81e4fd0fec0adf5be9f5f3936ca37901bf16272983fd6"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-LOAD-16f34d46-3bc9-44d3-a4f9-91de8ff6960e/result.json",
+              "sha256": "e95175df7c079fc8ef8d4328efe1bf48f5fd17bc7d0b3ebed1304e9ea0522117"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-LOAD-16f34d46-3bc9-44d3-a4f9-91de8ff6960e/sha256.json",
+              "sha256": "5c71989ec5b0f8559fb759a44748282a55dbb9061ed8958db908023aa80fff98"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-LOAD-16f34d46-3bc9-44d3-a4f9-91de8ff6960e/summary.md",
+              "sha256": "8033ca4b6b4b4d46deb4a0217b71d3acdbd2589950b4742bb1a752fd7c90d091"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-LOAD-16f34d46-3bc9-44d3-a4f9-91de8ff6960e/wal-after.json",
+              "sha256": "02bac18c86e6d9117a0e44f374b057249766739546505cdf0ac429950d37ecfd"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-LOAD-16f34d46-3bc9-44d3-a4f9-91de8ff6960e/wal-before.json",
+              "sha256": "ff82050acba992cf1180ac2428527764028585241ede5df50c8f1ac4f090c7a1"
+            },
+            {
+              "path": "docs/evidence/phase2/runs/CR-LOAD-16f34d46-3bc9-44d3-a4f9-91de8ff6960e/wal-pre-crash.json",
+              "sha256": "8c31d8530e67276d0500e491c5484541c336a7e64a86825b6ac90bd76eb54f59"
+            }
+          ],
+          "checks": {},
+          "failure_method": null,
+          "finished_at_utc": "2026-10-25T02:34:24.863684Z",
+          "integrity_checks": {
+            "accounts": 10,
+            "initial_total_cents": 1000000,
+            "negative_accounts": 0,
+            "ok": true,
+            "total_cents": 1000000,
+            "transfers": 60,
+            "unbalanced_transfers": 0,
+            "unreconciled_accounts": 0
+          },
+          "measurements": [
+            {
+              "definition": "client-acknowledged synthetic transfers in the run",
+              "name": "acknowledged_transfers",
+              "unit": "count",
+              "value": 22
+            },
+            {
+              "definition": "not recorded by this run",
+              "name": "recovery_duration",
+              "unit": "ms",
+              "value": null
+            }
+          ],
+          "notes": [
+            "Container SIGKILL does not simulate power loss, disk failure or lost kernel caches.",
+            "Workload final COMMITs were gated before send; actual ambiguous network ACK loss was not reproduced.",
+            "Raw run status; see the scenario verdict for the current assessment."
+          ],
+          "phase": 2,
+          "postgres_version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+          "run_id": "16f34d46-3bc9-44d3-a4f9-91de8ff6960e",
+          "scenario_id": "CR-LOAD",
+          "schema_version": 1,
+          "source_commit": "a390c8da9a31dd3f1871b637493d6f59d1545195",
+          "started_at_utc": "2026-10-25T02:34:16.710641Z",
+          "status": "passed",
+          "status_reason": null,
+          "target": null,
+          "tooling": {
+            "image_digest": "sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc"
+          },
+          "working_tree_dirty": true
+        }
+      ],
+      "title": "Sustained load at failure",
+      "verdict": "NOT VERIFIED",
+      "verdict_reason": "The recorded runs report 'passed', but the closure found they did not prove sustained arrival and COMMIT activity at the failure instant."
+    },
+    {
+      "evidence": [
+        "docs/backup-and-pitr.md",
+        "docs/evidence/pitr/README.md"
+      ],
+      "expected": "Valid, readable second cluster.",
+      "id": "BK-01",
+      "phase": 3,
+      "runs": [
+        {
+          "artifacts": [
+            {
+              "path": "docs/evidence/pitr/bk01-1-restore.txt",
+              "sha256": "7201bb7b0123473d9a7dc3288560f6fd9b5e8f3e1f48de8826808f979457cb2b"
+            },
+            {
+              "path": "docs/evidence/pitr/bk01-1.json",
+              "sha256": "a710ac49b0ad5393203f403db906fb62dcc4fc783021f435c63a23fcc94579ac"
+            }
+          ],
+          "checks": {},
+          "failure_method": null,
+          "finished_at_utc": "2026-12-05T15:27:16.880384Z",
+          "integrity_checks": {},
+          "measurements": [
+            {
+              "definition": "full backup duration",
+              "name": "backup_seconds",
+              "unit": "s",
+              "value": 4.259
+            },
+            {
+              "definition": "database size reported by pgBackRest",
+              "name": "backup_size",
+              "unit": "bytes",
+              "value": 48434030
+            },
+            {
+              "definition": "compressed size in repo",
+              "name": "repository_size",
+              "unit": "bytes",
+              "value": 3765666
+            },
+            {
+              "definition": "pgBackRest restore duration",
+              "name": "restore_seconds",
+              "unit": "s",
+              "value": null
+            },
+            {
+              "definition": "server start until replay paused at the target",
+              "name": "startup_seconds",
+              "unit": "s",
+              "value": null
+            },
+            {
+              "definition": "recovery decision until validated integrity (monotonic)",
+              "name": "total_rto_seconds",
+              "unit": "s",
+              "value": null
+            }
+          ],
+          "notes": [
+            "run from an uncommitted working tree; evidence committed in ce3548b63167238058e1ba1bdce33a23a50a0093"
+          ],
+          "phase": 3,
+          "postgres_version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+          "run_id": "20261205T152715Z-bk01-9b4493",
+          "scenario_id": "BK-01",
+          "schema_version": 1,
+          "source_commit": null,
+          "started_at_utc": "2026-12-05T15:27:15.620924Z",
+          "status": "failed",
+          "status_reason": "pgbackrest-restore_failed_exit_31",
+          "target": "backup 20261205-152708F, --type=immediate",
+          "tooling": {
+            "image": "dbresilience-pitr:pg18.6-pgbackrest2.60.0",
+            "pgbackrest": "2.60.0"
+          },
+          "working_tree_dirty": true
+        },
+        {
+          "artifacts": [
+            {
+              "path": "docs/evidence/pitr/backup.json",
+              "sha256": "642e19c2562e9248ec94225d182923344aae0f43c2e310d904638bba60198df6"
+            },
+            {
+              "path": "docs/evidence/pitr/bk01-2-restore.txt",
+              "sha256": "bb0b34bafed7e3d149d16e6bac3cc4ea3f9f397372fd9461443c467a31d5e072"
+            },
+            {
+              "path": "docs/evidence/pitr/bk01-2-server-log.txt",
+              "sha256": "6a0657111cd85f25cdc0850ed6c7cd76097504ffaccbf8d328c08487e0e36ad5"
+            },
+            {
+              "path": "docs/evidence/pitr/bk01-2.json",
+              "sha256": "cf477b7742e1d9aaac795a0a4b0e2a67f00c551ccd999dbbb3773520d52fef9c"
+            }
+          ],
+          "checks": {
+            "accounts_equal": true,
+            "integrity_ok": true,
+            "ledger_rows_equal": true,
+            "paused_at_target": true,
+            "transfer_ids_equal": true
+          },
+          "failure_method": null,
+          "finished_at_utc": "2026-12-05T15:28:15.017374Z",
+          "integrity_checks": {
+            "accounts": 10,
+            "initial_total_cents": 1000000,
+            "negative_accounts": 0,
+            "ok": true,
+            "total_cents": 1000000,
+            "transfers": 5,
+            "unbalanced_transfers": 0,
+            "unreconciled_accounts": 0
+          },
+          "measurements": [
+            {
+              "definition": "full backup duration",
+              "name": "backup_seconds",
+              "unit": "s",
+              "value": 4.259
+            },
+            {
+              "definition": "database size reported by pgBackRest",
+              "name": "backup_size",
+              "unit": "bytes",
+              "value": 48434030
+            },
+            {
+              "definition": "compressed size in repo",
+              "name": "repository_size",
+              "unit": "bytes",
+              "value": 3765666
+            },
+            {
+              "definition": "pgBackRest restore duration",
+              "name": "restore_seconds",
+              "unit": "s",
+              "value": 1.7326845649999996
+            },
+            {
+              "definition": "server start until replay paused at the target",
+              "name": "startup_seconds",
+              "unit": "s",
+              "value": 6.8547468169999775
+            },
+            {
+              "definition": "recovery decision until validated integrity (monotonic)",
+              "name": "total_rto_seconds",
+              "unit": "s",
+              "value": 9.63398800899995
+            }
+          ],
+          "notes": [
+            "run from an uncommitted working tree; evidence committed in ce3548b63167238058e1ba1bdce33a23a50a0093"
+          ],
+          "phase": 3,
+          "postgres_version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+          "run_id": "20261205T152804Z-bk01-d64e42",
+          "scenario_id": "BK-01",
+          "schema_version": 1,
+          "source_commit": null,
+          "started_at_utc": "2026-12-05T15:28:04.648230Z",
+          "status": "passed",
+          "status_reason": null,
+          "target": "backup 20261205-152708F, --type=immediate",
+          "tooling": {
+            "image": "dbresilience-pitr:pg18.6-pgbackrest2.60.0",
+            "pgbackrest": "2.60.0"
+          },
+          "working_tree_dirty": true
+        }
+      ],
+      "title": "Complete backup and restore",
+      "verdict": "PASS",
+      "verdict_reason": "One passing run; the first attempt was refused by pgBackRest before writing and the option was fixed."
+    },
+    {
+      "evidence": [
+        "docs/backup-and-pitr.md",
+        "docs/evidence/pitr/README.md"
+      ],
+      "expected": "Earlier state restored; later losses documented.",
+      "id": "PITR-01",
+      "phase": 3,
+      "runs": [
+        {
+          "artifacts": [
+            {
+              "path": "docs/evidence/pitr/pitr01-1-restore.txt",
+              "sha256": "3aa24dbcbefd37aa6a4dffd4b29fef011d0e94c0bff0545be75e384441a1999d"
+            },
+            {
+              "path": "docs/evidence/pitr/pitr01-1-server-log.txt",
+              "sha256": "4b3f967a76b1e39be6b04cc1d07032f154150133bc68e4c1c3dc88383b9ea88d"
+            },
+            {
+              "path": "docs/evidence/pitr/pitr01.json",
+              "sha256": "ea9f5196d9ae87a82dd1af2d32b177cc6d0fc1019ec7651b31f6d9ad42f8420c"
+            }
+          ],
+          "checks": {
+            "accounts_equal": true,
+            "batch_a_included": true,
+            "batch_b_excluded": true,
+            "integrity_ok": true,
+            "ledger_rows_equal": true,
+            "paused_at_target": true,
+            "transfer_ids_equal": true
+          },
+          "failure_method": "synthetic TRUNCATE on the primary",
+          "finished_at_utc": "2026-12-05T15:28:33.036530Z",
+          "integrity_checks": {
+            "accounts": 10,
+            "initial_total_cents": 1000000,
+            "negative_accounts": 0,
+            "ok": true,
+            "total_cents": 1000000,
+            "transfers": 10,
+            "unbalanced_transfers": 0,
+            "unreconciled_accounts": 0
+          },
+          "measurements": [
+            {
+              "definition": "acknowledged transfers after the restore point (batch B), by design",
+              "name": "excluded_acknowledged_transfers",
+              "unit": "count",
+              "value": 5
+            },
+            {
+              "definition": "client-ACK window of excluded transfers; not exact commit-time loss",
+              "name": "ack_window",
+              "unit": "s",
+              "value": 0.254122
+            },
+            {
+              "definition": "pgBackRest restore duration",
+              "name": "restore_seconds",
+              "unit": "s",
+              "value": 1.7778441089994885
+            },
+            {
+              "definition": "server start until replay paused at the target",
+              "name": "startup_seconds",
+              "unit": "s",
+              "value": 6.923217972000202
+            },
+            {
+              "definition": "recovery decision until validated integrity (monotonic)",
+              "name": "total_rto_seconds",
+              "unit": "s",
+              "value": 9.74512902699962
+            }
+          ],
+          "notes": [
+            "run from an uncommitted working tree; evidence committed in ce3548b63167238058e1ba1bdce33a23a50a0093"
+          ],
+          "phase": 3,
+          "postgres_version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+          "run_id": "20261205T152821Z-pitr01-a877c0",
+          "scenario_id": "PITR-01",
+          "schema_version": 1,
+          "source_commit": null,
+          "started_at_utc": "2026-12-05T15:28:21.568393Z",
+          "status": "passed",
+          "status_reason": null,
+          "target": "restore point phase3_pitr01_963fa5b1",
+          "tooling": {
+            "image": "dbresilience-pitr:pg18.6-pgbackrest2.60.0",
+            "pgbackrest": "2.60.0"
+          },
+          "working_tree_dirty": true
+        }
+      ],
+      "title": "Synthetic deletion after restore point",
+      "verdict": "PASS",
+      "verdict_reason": "One run: batch A included, batch B excluded."
+    },
+    {
+      "evidence": [
+        "docs/backup-and-pitr.md",
+        "docs/evidence/pitr/README.md"
+      ],
+      "expected": "Controlled diagnostic restore failure, no false success.",
+      "id": "PITR-02",
+      "phase": 3,
+      "runs": [
+        {
+          "artifacts": [
+            {
+              "path": "docs/evidence/pitr/pitr02-1-restore.txt",
+              "sha256": "c1b857e79e4208f8dba047e7bf8b4578585e3150b20c7310c5057920f21afb91"
+            },
+            {
+              "path": "docs/evidence/pitr/pitr02-1-server-log.txt",
+              "sha256": "b37c816d46a78d05608a8623ed1579f383f420560cd04496f7d82e3dbf6ef8b6"
+            },
+            {
+              "path": "docs/evidence/pitr/pitr02-1.json",
+              "sha256": "87baf87fb1e64792a83f753ee780357fd1d652aac29d4cfa77aeec569aa1e829"
+            }
+          ],
+          "checks": {
+            "never_ready": false,
+            "nonzero_exit": true,
+            "server_exited": true,
+            "target_not_reached_reported": true
+          },
+          "failure_method": "one WAL segment deleted from a disposable repository copy",
+          "finished_at_utc": "2026-12-05T15:28:45.221914Z",
+          "integrity_checks": {},
+          "measurements": [
+            {
+              "definition": "recovery server exit",
+              "name": "server_exit_code",
+              "unit": "code",
+              "value": 1
+            },
+            {
+              "definition": "hot standby accepted read-only connections before the FATAL",
+              "name": "read_only_window_before_failure",
+              "unit": "boolean",
+              "value": null
+            }
+          ],
+          "notes": [
+            "run from an uncommitted working tree; evidence committed in ce3548b63167238058e1ba1bdce33a23a50a0093"
+          ],
+          "phase": 3,
+          "postgres_version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+          "run_id": "20261205T152838Z-pitr02-52bebe",
+          "scenario_id": "PITR-02",
+          "schema_version": 1,
+          "source_commit": null,
+          "started_at_utc": "2026-12-05T15:28:38.533239Z",
+          "status": "failed",
+          "status_reason": null,
+          "target": "restore point phase3_pitr01_963fa5b1",
+          "tooling": {
+            "image": "dbresilience-pitr:pg18.6-pgbackrest2.60.0",
+            "pgbackrest": "2.60.0"
+          },
+          "working_tree_dirty": true
+        },
+        {
+          "artifacts": [
+            {
+              "path": "docs/evidence/pitr/pitr02-2-restore.txt",
+              "sha256": "6c3d37e35eef9bd9dfbbb7b68fb5b0065986ca933f7f6b4a31b617c02751f279"
+            },
+            {
+              "path": "docs/evidence/pitr/pitr02-2-server-log.txt",
+              "sha256": "814a156e7204a467deb01f4616b17578bfb49b8a4006b6c5bb3a05c1c582744f"
+            },
+            {
+              "path": "docs/evidence/pitr/pitr02-2.json",
+              "sha256": "eaf3e75c4e283f761ce6d0ed0a63aff45765cc3afaa8ebe855e956c0db4a176e"
+            }
+          ],
+          "checks": {
+            "nonzero_exit": true,
+            "server_exited": true,
+            "target_never_reached_or_paused": true,
+            "target_not_reached_reported": true
+          },
+          "failure_method": "one WAL segment deleted from a disposable repository copy",
+          "finished_at_utc": "2026-12-05T15:29:36.508734Z",
+          "integrity_checks": {},
+          "measurements": [
+            {
+              "definition": "recovery server exit",
+              "name": "server_exit_code",
+              "unit": "code",
+              "value": 1
+            },
+            {
+              "definition": "hot standby accepted read-only connections before the FATAL",
+              "name": "read_only_window_before_failure",
+              "unit": "boolean",
+              "value": true
+            }
+          ],
+          "notes": [
+            "run from an uncommitted working tree; evidence committed in ce3548b63167238058e1ba1bdce33a23a50a0093"
+          ],
+          "phase": 3,
+          "postgres_version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+          "run_id": "20261205T152929Z-pitr02-5b3c3a",
+          "scenario_id": "PITR-02",
+          "schema_version": 1,
+          "source_commit": null,
+          "started_at_utc": "2026-12-05T15:29:29.939254Z",
+          "status": "passed",
+          "status_reason": null,
+          "target": "restore point phase3_pitr01_963fa5b1",
+          "tooling": {
+            "image": "dbresilience-pitr:pg18.6-pgbackrest2.60.0",
+            "pgbackrest": "2.60.0"
+          },
+          "working_tree_dirty": true
+        }
+      ],
+      "title": "Required WAL absent",
+      "verdict": "PASS",
+      "verdict_reason": "Second run; the first was marked failed by an over-strict criterion that the operator approved correcting."
+    },
+    {
+      "evidence": [
+        "docs/backup-and-pitr.md",
+        "docs/evidence/pitr/README.md"
+      ],
+      "expected": "failed_count increases, WAL retained, no false success.",
+      "id": "ARCH-FAIL",
+      "phase": 3,
+      "runs": [
+        {
+          "artifacts": [
+            {
+              "path": "docs/evidence/pitr/archive-fail-primary-log.txt",
+              "sha256": "2a1a712a884e25ad4db66dbbd1a350abec4db30452dd28f25581524c795cf39a"
+            },
+            {
+              "path": "docs/evidence/pitr/archive-fail.json",
+              "sha256": "0ac95aa52155fb4c8d1356b5af6c0696179db8f07408f456c1d83a5b672597d1"
+            }
+          ],
+          "checks": {
+            "archived_after_repair": true,
+            "failed_segment_reported": true,
+            "failure_counted": true,
+            "no_false_success": true,
+            "ready_status_kept": true,
+            "wal_retained_in_pg_wal": true
+          },
+          "failure_method": "archive directories made unwritable inside the primary",
+          "finished_at_utc": "2026-12-05T15:29:47.034974Z",
+          "integrity_checks": {},
+          "measurements": [
+            {
+              "definition": "pg_stat_archiver failures while the archive was unwritable",
+              "name": "failed_count_increase",
+              "unit": "count",
+              "value": 1
+            },
+            {
+              "definition": "must be 0: no false success",
+              "name": "archived_count_increase_while_failing",
+              "unit": "count",
+              "value": 0
+            }
+          ],
+          "notes": [
+            "run from an uncommitted working tree; evidence committed in ce3548b63167238058e1ba1bdce33a23a50a0093"
+          ],
+          "phase": 3,
+          "postgres_version": "PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+          "run_id": "20261205T152942Z-archive-fail-ac4b24",
+          "scenario_id": "ARCH-FAIL",
+          "schema_version": 1,
+          "source_commit": null,
+          "started_at_utc": "2026-12-05T15:29:42.555230Z",
+          "status": "passed",
+          "status_reason": null,
+          "target": null,
+          "tooling": {
+            "image": "dbresilience-pitr:pg18.6-pgbackrest2.60.0",
+            "pgbackrest": "2.60.0"
+          },
+          "working_tree_dirty": true
+        }
+      ],
+      "title": "Visible archive failure",
+      "verdict": "PASS",
+      "verdict_reason": "One run, using directory permissions rather than a read-only mount."
+    },
+    {
+      "evidence": [
+        "docs/replication-and-failover.md",
+        "docs/evidence/replication/README.md"
+      ],
+      "expected": "Observed LSN, state and lag.",
+      "id": "REPL-01",
+      "phase": 4,
+      "runs": [
+        {
+          "artifacts": [
+            {
+              "path": "docs/evidence/replication/repl01-1.json",
+              "sha256": "a001bfe5db3a4c0ea4367576d0a787aebf045aec26a8d49224a286168747448e"
+            },
+            {
+              "path": "docs/evidence/replication/standby-log.txt",
+              "sha256": "0b2cd284fdb6a28744f1e8b6769df654e00eef1fb53ff104de55cce0ab37bde7"
+            }
+          ],
+          "checks": {
+            "caught_up_after_resume": true,
+            "integrity_both": true,
+            "lag_observed_while_paused": true,
+            "one_streaming_async_sender": false,
+            "primary_not_in_recovery": true,
+            "receiver_streaming": true,
+            "single_transfers_visible": true,
+            "slot_active": true,
+            "snapshots_equal": true,
+            "standby_in_recovery": true,
+            "standby_write_refused": true
+          },
+          "failure_method": null,
+          "finished_at_utc": "2026-12-05T15:50:46.856797Z",
+          "integrity_checks": {
+            "primary": {
+              "accounts": 10,
+              "initial_total_cents": 1000000,
+              "negative_accounts": 0,
+              "ok": true,
+              "total_cents": 1000000,
+              "transfers": 15,
+              "unbalanced_transfers": 0,
+              "unreconciled_accounts": 0
+            },
+            "standby": {
+              "accounts": 10,
+              "initial_total_cents": 1000000,
+              "negative_accounts": 0,
+              "ok": true,
+              "total_cents": 1000000,
+              "transfers": 15,
+              "unbalanced_transfers": 0,
+              "unreconciled_accounts": 0
+            }
+          },
+          "measurements": [
+            {
+              "definition": "primary ACK until the transfer is visible on the standby",
+              "name": "visibility_min",
+              "unit": "s",
+              "value": 0.012
+            },
+            {
+              "definition": "same, maximum of the run",
+              "name": "visibility_max",
+              "unit": "s",
+              "value": 0.016
+            },
+            {
+              "definition": "received minus replayed WAL while replay was paused",
+              "name": "paused_replay_lag",
+              "unit": "bytes",
+              "value": 5304
+            },
+            {
+              "definition": "replay resume until caught up",
+              "name": "catch_up",
+              "unit": "s",
+              "value": 0.0357
+            }
+          ],
+          "notes": [
+            "run from an uncommitted working tree; evidence committed in 89923649545776a4de7e46beaa55fea08096b1c1",
+            "postgres_version not captured by the run; image pins 18.6"
+          ],
+          "phase": 4,
+          "postgres_version": null,
+          "run_id": "20261205T155046Z-repl01-63bc6b",
+          "scenario_id": "REPL-01",
+          "schema_version": 1,
+          "source_commit": null,
+          "started_at_utc": "2026-12-05T15:50:46.090229Z",
+          "status": "failed",
+          "status_reason": null,
+          "target": null,
+          "tooling": {
+            "image": "dbresilience-repl:pg18.6",
+            "replication": "asynchronous"
+          },
+          "working_tree_dirty": true
+        },
+        {
+          "artifacts": [
+            {
+              "path": "docs/evidence/replication/repl01-2.json",
+              "sha256": "eeaec5b2667ae001188038ec217f27ab66f8b82c61ef768a487ee16f23441179"
+            },
+            {
+              "path": "docs/evidence/replication/standby-log.txt",
+              "sha256": "0b2cd284fdb6a28744f1e8b6769df654e00eef1fb53ff104de55cce0ab37bde7"
+            }
+          ],
+          "checks": {
+            "caught_up_after_resume": true,
+            "integrity_both": true,
+            "lag_observed_while_paused": true,
+            "one_streaming_async_sender": true,
+            "primary_not_in_recovery": true,
+            "receiver_streaming": true,
+            "single_transfers_visible": true,
+            "slot_active": true,
+            "snapshots_equal": true,
+            "standby_in_recovery": true,
+            "standby_write_refused": true
+          },
+          "failure_method": null,
+          "finished_at_utc": "2026-12-05T15:51:09.225954Z",
+          "integrity_checks": {
+            "primary": {
+              "accounts": 10,
+              "initial_total_cents": 1000000,
+              "negative_accounts": 0,
+              "ok": true,
+              "total_cents": 1000000,
+              "transfers": 25,
+              "unbalanced_transfers": 0,
+              "unreconciled_accounts": 0
+            },
+            "standby": {
+              "accounts": 10,
+              "initial_total_cents": 1000000,
+              "negative_accounts": 0,
+              "ok": true,
+              "total_cents": 1000000,
+              "transfers": 25,
+              "unbalanced_transfers": 0,
+              "unreconciled_accounts": 0
+            }
+          },
+          "measurements": [
+            {
+              "definition": "primary ACK until the transfer is visible on the standby",
+              "name": "visibility_min",
+              "unit": "s",
+              "value": 0.0144
+            },
+            {
+              "definition": "same, maximum of the run",
+              "name": "visibility_max",
+              "unit": "s",
+              "value": 0.0165
+            },
+            {
+              "definition": "received minus replayed WAL while replay was paused",
+              "name": "paused_replay_lag",
+              "unit": "bytes",
+              "value": 5256
+            },
+            {
+              "definition": "replay resume until caught up",
+              "name": "catch_up",
+              "unit": "s",
+              "value": 0.0229
+            }
+          ],
+          "notes": [
+            "run from an uncommitted working tree; evidence committed in 89923649545776a4de7e46beaa55fea08096b1c1",
+            "postgres_version not captured by the run; image pins 18.6"
+          ],
+          "phase": 4,
+          "postgres_version": null,
+          "run_id": "20261205T155108Z-repl01-f1c927",
+          "scenario_id": "REPL-01",
+          "schema_version": 1,
+          "source_commit": null,
+          "started_at_utc": "2026-12-05T15:51:08.507818Z",
+          "status": "passed",
+          "status_reason": null,
+          "target": null,
+          "tooling": {
+            "image": "dbresilience-repl:pg18.6",
+            "replication": "asynchronous"
+          },
+          "working_tree_dirty": true
+        }
+      ],
+      "title": "Streaming standby",
+      "verdict": "PASS",
+      "verdict_reason": "Second run; the first was marked failed by a controller query bug (inet mask)."
+    },
+    {
+      "evidence": [
+        "docs/replication-and-failover.md",
+        "docs/evidence/replication/README.md"
+      ],
+      "expected": "One writer and repeatable measurements.",
+      "id": "REPL-02",
+      "phase": 4,
+      "runs": [
+        {
+          "artifacts": [
+            {
+              "path": "docs/evidence/replication/primary-log-tail.txt",
+              "sha256": "e8cbb536276c4f6d76b2297e787d53d6f025cff3ab66b7c44132fe47bd0efce9"
+            },
+            {
+              "path": "docs/evidence/replication/repl02.json",
+              "sha256": "9d69f17965cc4d90cbf2f5e79a11f86a682772f6da5b956d97ce283b57addfbb"
+            },
+            {
+              "path": "docs/evidence/replication/standby-log.txt",
+              "sha256": "0b2cd284fdb6a28744f1e8b6769df654e00eef1fb53ff104de55cce0ab37bde7"
+            }
+          ],
+          "checks": {
+            "fenced_before_promotion": true,
+            "first_write_ok": true,
+            "integrity_ok": true,
+            "load_active_at_failure": true,
+            "promoted": true,
+            "single_writer": true,
+            "timeline_advanced": true
+          },
+          "failure_method": "docker kill -s KILL of the primary under synthetic load",
+          "finished_at_utc": "2026-12-05T15:51:24.965525Z",
+          "integrity_checks": {
+            "accounts": 10,
+            "initial_total_cents": 1000000,
+            "negative_accounts": 0,
+            "ok": true,
+            "total_cents": 1000000,
+            "transfers": 167,
+            "unbalanced_transfers": 0,
+            "unreconciled_accounts": 0
+          },
+          "measurements": [
+            {
+              "definition": "ACKed before the kill",
+              "name": "acknowledged_transfers",
+              "unit": "count",
+              "value": 140
+            },
+            {
+              "definition": "ACKed transfers missing on the promoted standby (observed RPO)",
+              "name": "excluded_acknowledged_transfers",
+              "unit": "count",
+              "value": 0
+            },
+            {
+              "definition": "commit outcome unknown",
+              "name": "uncertain_transfers",
+              "unit": "count",
+              "value": 0
+            },
+            {
+              "definition": "new primary timeline",
+              "name": "timeline_after",
+              "unit": "id",
+              "value": 2
+            },
+            {
+              "definition": "includes a 1 s pause",
+              "name": "kill_to_fenced",
+              "unit": "s",
+              "value": 1.2258
+            },
+            {
+              "definition": "replay drain",
+              "name": "fenced_to_drained",
+              "unit": "s",
+              "value": 0.0148
+            },
+            {
+              "definition": "mostly the 3 s reachability-probe timeout; pg_promote about 0.12 s",
+              "name": "drained_to_promoted",
+              "unit": "s",
+              "value": 3.3477
+            },
+            {
+              "definition": "first validated write on the new primary",
+              "name": "promoted_to_first_write",
+              "unit": "s",
+              "value": 0.043
+            },
+            {
+              "definition": "kill decision until validated write; excludes failure detection",
+              "name": "total_rto",
+              "unit": "s",
+              "value": 4.856
+            }
+          ],
+          "notes": [
+            "run from an uncommitted working tree; evidence committed in 89923649545776a4de7e46beaa55fea08096b1c1",
+            "postgres_version not captured by the run; image pins 18.6"
+          ],
+          "phase": 4,
+          "postgres_version": null,
+          "run_id": "20261205T155113Z-repl02-598265",
+          "scenario_id": "REPL-02",
+          "schema_version": 1,
+          "source_commit": null,
+          "started_at_utc": "2026-12-05T15:51:13.675674Z",
+          "status": "passed",
+          "status_reason": null,
+          "target": null,
+          "tooling": {
+            "image": "dbresilience-repl:pg18.6",
+            "replication": "asynchronous"
+          },
+          "working_tree_dirty": true
+        }
+      ],
+      "title": "Promotion with fencing",
+      "verdict": "PASS WITH LIMITATIONS",
+      "verdict_reason": "One writer verified in a single run; repeatability is NOT VERIFIED and the RTO excludes failure detection."
+    },
+    {
+      "evidence": [
+        "docs/replication-and-failover.md",
+        "docs/evidence/replication/README.md"
+      ],
+      "expected": "Operation rejected.",
+      "id": "REPL-03",
+      "phase": 4,
+      "runs": [
+        {
+          "artifacts": [
+            {
+              "path": "docs/evidence/replication/repl03.json",
+              "sha256": "337706549c938960661bedb06dff337279d4f3fe2820128f4d1a0bba18060f4a"
+            }
+          ],
+          "checks": {
+            "primary_still_single_writer": true,
+            "promotion_refused": true,
+            "refused_because_primary_running": true,
+            "standby_still_in_recovery": true
+          },
+          "failure_method": "promotion attempted with primary alive",
+          "finished_at_utc": "2026-12-05T15:51:09.867835Z",
+          "integrity_checks": {},
+          "measurements": [],
+          "notes": [
+            "run from an uncommitted working tree; evidence committed in 89923649545776a4de7e46beaa55fea08096b1c1",
+            "postgres_version not captured by the run; image pins 18.6"
+          ],
+          "phase": 4,
+          "postgres_version": null,
+          "run_id": "20261205T155109Z-repl03-b96e03",
+          "scenario_id": "REPL-03",
+          "schema_version": 1,
+          "source_commit": null,
+          "started_at_utc": "2026-12-05T15:51:09.491270Z",
+          "status": "passed",
+          "status_reason": null,
+          "target": null,
+          "tooling": {
+            "image": "dbresilience-repl:pg18.6",
+            "replication": "asynchronous"
+          },
+          "working_tree_dirty": true
+        }
+      ],
+      "title": "Unsafe promotion attempt",
+      "verdict": "PASS",
+      "verdict_reason": "One run: refused with the primary alive."
+    }
+  ],
+  "schema_version": 1
+}

@@ -1,0 +1,14 @@
+# Sanitized historical derivative S06; not unmodified raw execution output. Original input: docs/evidence/corrections/lock-resolution.txt. See the provenance catalog in docs/evidence/sanitized/. Personal paths are project-relative or <USER_HOME>; unrelated resources/ports use stable placeholders. Commands assume the project root; statuses, timestamps, counts, lab identities and money are preserved.
+
+WARNING: The directory '<USER_HOME>/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Looking in links: .local/wheels
+Processing ./.local/wheels/iniconfig-2.3.1-py3-none-any.whl (from -r requirements.lock (line 4))
+Processing ./.local/wheels/packaging-26.3-py3-none-any.whl (from -r requirements.lock (line 5))
+Processing ./.local/wheels/pluggy-1.7.0-py3-none-any.whl (from -r requirements.lock (line 6))
+Processing ./.local/wheels/psycopg-3.3.6-py3-none-any.whl (from psycopg[binary]==3.3.6->-r requirements.lock (line 7))
+Processing ./.local/wheels/psycopg_binary-3.3.6-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (from -r requirements.lock (line 8))
+Processing ./.local/wheels/pygments-2.21.0-py3-none-any.whl (from -r requirements.lock (line 9))
+Processing ./.local/wheels/pytest-9.1.1-py3-none-any.whl (from -r requirements.lock (line 10))
+Processing ./.local/wheels/ruff-0.17.2-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from -r requirements.lock (line 11))
+Processing ./.local/wheels/setuptools-84.2.1-py3-none-any.whl (from -r requirements.lock (line 12))
+Would install Pygments-2.21.0 iniconfig-2.3.1 packaging-26.3 pluggy-1.7.0 psycopg-3.3.6 psycopg-binary-3.3.6 pytest-9.1.1 ruff-0.17.2 setuptools-84.2.1

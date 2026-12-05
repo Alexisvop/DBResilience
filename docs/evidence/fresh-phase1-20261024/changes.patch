@@ -1,0 +1,1200 @@
+--- before/.env.example
++++ after/.env.example
+@@ -1,5 +1,6 @@
+-# Generate private values with: python scripts/setup_env.py
++# Generate private values with: .venv/bin/python scripts/setup_env.py
+ DBR_PORT=55432
++DBR_PROJECT=dbresilience_lab
+ DBR_ADMIN_PASSWORD=GENERATE_LOCALLY
+ DBR_APP_PASSWORD=GENERATE_LOCALLY
+ DBR_LAB_TOKEN=GENERATE_LOCALLY
+--- before/README.md
++++ after/README.md
+@@ -25,7 +25,7 @@
+ python3.14 -m venv .venv
+ .venv/bin/python -m pip install --only-binary=:all: --require-hashes -r requirements.lock
+ .venv/bin/python -m pip install --no-deps --no-build-isolation -e .
+-python scripts/setup_env.py
++.venv/bin/python scripts/setup_env.py
+ docker compose --project-name dbresilience_lab --file compose.yaml config --quiet
+ docker compose --project-name dbresilience_lab --file compose.yaml up --detach --wait --wait-timeout 90
+ .venv/bin/dbresilience seed
+@@ -36,6 +36,11 @@
+ Do not source `.env` as a shell script. Edit only `DBR_PORT` if 55432 is already occupied;
+ the application always connects to `127.0.0.1`. Never print expanded Compose configuration.
+ Use `config --quiet` to validate it without displaying secrets.
++`DBR_PROJECT` defaults to `dbresilience_lab`, including for existing `.env` files that omit
++it. `DBR_ENV_FILE` selects another private configuration for Python commands. Internal
++Compose safety commands use that same file and explicit project name. See the
++[fresh installation procedure](docs/fresh-install.md) to create a separate cluster while
++preserving the original. Do not reuse an existing project's volume as a fresh installation.
+ 
+ The first startup creates `dbresilience` and the separate `dbresilience_test` database.
+ Schema initialization runs only against an empty named volume. Changing `.env`
+@@ -116,3 +121,5 @@
+ backups, replication or portfolio infrastructure is included.
+ See the [Phase 1 corrective report](docs/phase1-corrective-report.md) for the audit fixes,
+ new execution evidence, and remaining Python/Git limitations.
++The [fresh reproducibility report](docs/phase1-reproducibility-report.md) records a new,
++independent PostgreSQL bootstrap, normal restart and proof that the original lab was unchanged.
+--- before/compose.yaml
++++ after/compose.yaml
+@@ -1,4 +1,4 @@
+-name: dbresilience_lab
++name: ${DBR_PROJECT:-dbresilience_lab}
+ services:
+   postgres:
+     image: postgres:18.6-bookworm@sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc
+@@ -9,6 +9,7 @@
+       POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256 --auth-local=scram-sha-256
+       DBR_APP_PASSWORD: ${DBR_APP_PASSWORD:?Generate .env first}
+       DBR_LAB_TOKEN: ${DBR_LAB_TOKEN:?Generate .env first}
++      DBR_PROJECT: ${DBR_PROJECT:-dbresilience_lab}
+     ports:
+       - "127.0.0.1:${DBR_PORT:-55432}:5432"
+     volumes:
+--- before/docs/engineering-log.md
++++ after/docs/engineering-log.md
+@@ -86,3 +86,39 @@
+ 11. Preserved original evidence and added corrective command/output artifacts, filesystem
+     diff and report. PROJECT_SPEC.md remains unchanged. Git initialization/first commit still
+     need separate approval; Python 3.12/3.13 validation remains partial. No later phase work.
++
++## 2026-10-24 UTC — Final Phase 1 fresh reproducibility validation
++
++1. Re-read the master specification, corrective report and closing audit. Inventoried fixed
++   Compose/default project and volume, SQL marker, generator, test restart and legacy commands.
++   Created a filesystem baseline; no Git operation modified metadata. The first original-lab
++   snapshot attempt failed closed on sandbox Docker access; approved read-only access worked.
++2. Added private-file selection via DBR_ENV_FILE, validated DBR_PROJECT with the existing
++   default, derived volume names and consistent Compose commands. Added volume-label checks;
++   parameterized fresh SQL project markers without changing existing stored metadata.
++3. Added generator options for independent private configuration, project and port, retaining
++   exclusive creation and permissions. Added negative identity tests and a guarded fresh
++   validator. Initial lint found one unused sys import; removed it, preserved the failure log,
++   and reran lint successfully. Existing dependency versions and transfer logic were unchanged.
++4. Generated `.local/fresh-phase1/.env` with independent credentials/marker and mode 0600.
++   Verified project/container/volume/network absence, port 55433 availability, pinned local
++   image and exact rendered endpoint/mount/environment configuration before starting.
++5. Created only `dbresilience_fresh_phase1_20261024` resources. Fresh volume initialized
++   PostgreSQL 18.6 successfully, TCP health passed, roles and new cluster ID were verified.
++   Empty tables seeded ten accounts; repeated seed inserted zero. The 12345-cent transfer
++   confirmed and replayed once; insufficient funds rejected with no snapshot changes.
++6. The validator normally stopped/started only the new container and preserved full snapshots.
++   New cluster ID 7700126836146188331 differs from original 7700042295218901035. Original
++   container ID, start time, restart count and both database snapshots remained unchanged.
++7. Shared connection/safety configuration changed, justifying rerunning affected suites:
++   88 unit cases passed in 0.65s and all 42 integration cases passed in 19.30s on the new
++   test database, including its own normal restart. Zero failures/skips in these suites.
++   The new application snapshot was unchanged by integration; its integrity remained OK.
++8. Attempted resource reuse as a negative preflight; it correctly failed before startup.
++   Fresh application/admin passwords could not authenticate to the original endpoint; a
++   mismatched project marker was rejected on the new endpoint. Recorded final runtime,
++   role/port/volume/health checks and full command outputs without exposing credentials.
++9. Documented clean bootstrap and retained both labs/volumes. Python 3.14.8 remains the
++   only measured runtime; 3.12/3.13 and a clean-host Python install are not claimed. Git
++   remains empty/uninitialized; initialization and first commit require separate approval.
++   No Phase 2 functionality, crash injection, cleanup, push or deployment was performed.
+--- before/docs/fresh-install.md
++++ after/docs/fresh-install.md
+@@ -0,0 +1,133 @@
++# Fresh PostgreSQL installation without changing the existing lab
++
++This procedure starts an independent Phase 1 PostgreSQL cluster with its own Compose project,
++volume, network, host port, passwords and database marker. Existing resources are retained.
++It validates a clean PostgreSQL installation using the existing verified Python environment;
++it does not claim a clean-host Python package installation. The normal first-install steps
++for a machine without any lab are in README.md. The parallel validator below intentionally
++requires the protected original lab to be available for before/after read-only comparisons.
++
++## Runtime and prerequisites
++
++The package declares Python >=3.12. The measured runtime and hash lock are **CPython 3.14.8
++on Linux x86_64**. Python 3.12/3.13 installation and execution remain unverified. Python 3.12
++requires psycopg's conditional typing-extensions dependency, absent from this lock.
++Use Docker Engine and its Compose plugin with daemon access already configured.
++
++If the project environment has not been installed, inspect the pinned wheels before installation
++and approve dependency installation as required by the execution environment. These are the
++documented setup commands; they were not repeated during the PostgreSQL bootstrap validation:
++
++```bash
++python3.14 -m venv .venv
++.venv/bin/python -m pip install --only-binary=:all: --require-hashes -r requirements.lock
++.venv/bin/python -m pip install --no-deps --no-build-isolation -e .
++```
++
++The original `dbresilience_lab` must be healthy, using its existing `.env`. Do not change
++its credentials, run Compose up against it, or remove its volume. Two configured PostgreSQL
++containers have separate 512 MiB memory limits; check current host capacity before starting.
++
++## Select an unused identity and create private configuration
++
++Run from the DBResilience project root. The example identity below already exists after this
++recorded validation: choose a different unused project, port, private path and evidence path
++for another clean run. Never delete the existing instance just to make the example reusable.
++
++```bash
++.venv/bin/python scripts/setup_env.py \
++  --env-file .local/fresh-phase1/.env \
++  --project dbresilience_fresh_phase1_20261024 \
++  --port 55433
++```
++
++The generator validates the project/port, creates independent 256-bit secrets, uses mode 0600,
++and refuses to overwrite configuration. Its destination must remain inside this repository.
++`.gitignore` excludes `.local/`. Project names must match `dbresilience_[a-z0-9_]{1,35}`; volume
++names are derived as `<project>_pgdata`. Database and role names are the same inside each
++separate cluster; their passwords and installation marker differ.
++
++## Run guarded clean bootstrap and persistence validation
++
++```bash
++.venv/bin/python scripts/validate_fresh_install.py \
++  --env-file .local/fresh-phase1/.env \
++  --evidence-dir docs/evidence/fresh-phase1-20261024/bootstrap
++```
++
++The validator refuses the original project/port, reused credentials or markers, an existing
++project/container/volume/network, an occupied port, or a rendered configuration that changes
++the expected image, data mount, bootstrap binds or endpoint. Checks fail before Compose up.
++All commands and full sanitized output are retained in the new evidence directory, which
++must not already exist. The volume must be absent, not merely empty-looking.
++
++The rendered volume is `dbresilience_fresh_phase1_20261024_pgdata`, mounted at
++`/var/lib/postgresql`. Initialization runs only on this new volume. PGDATA is
++`/var/lib/postgresql/18/docker`. Image:
++`postgres:18.6-bookworm@sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc`.
++The validator requires this image locally; it does not download or execute an installer.
++
++The validator starts only the new service, waits for TCP health, verifies authenticated
++database identity and restricted application privileges, and proves the cluster identifier
++differs from the original. It checks empty account/transfer/ledger tables, seeds 10 accounts,
++performs and replays one transfer, rejects insufficient funds, checks exact balances and ledger,
++and performs a normal stop/start. Complete snapshots must match after restart. The original
++container, start timestamp, restart count and both database snapshots must remain identical.
++
++The internal Compose operations are equivalent to:
++
++```bash
++docker compose --project-name dbresilience_fresh_phase1_20261024 \
++  --env-file .local/fresh-phase1/.env --file compose.yaml \
++  up --detach --no-recreate --no-deps --wait --wait-timeout 90 postgres
++docker compose --project-name dbresilience_fresh_phase1_20261024 \
++  --env-file .local/fresh-phase1/.env --file compose.yaml \
++  stop --timeout -1 postgres
++docker compose --project-name dbresilience_fresh_phase1_20261024 \
++  --env-file .local/fresh-phase1/.env --file compose.yaml \
++  up --detach --no-recreate --no-deps --wait --wait-timeout 90 postgres
++```
++
++Use the validator for initial creation so the identity and absence checks run first. For later
++manual lifecycle operations, verify `assert_container(Config.load(private_path))` beforehand.
++Never substitute the original project's name or omit the private environment file. Do not
++print expanded Compose environment arrays or source a private file as shell code.
++
++## Operate the selected installation
++
++Python commands use `DBR_ENV_FILE`; Compose commands use `--env-file` plus `--project-name`.
++Set the file explicitly on each command to avoid changing a shell's default target:
++
++```bash
++DBR_ENV_FILE=.local/fresh-phase1/.env .venv/bin/dbresilience balances
++DBR_ENV_FILE=.local/fresh-phase1/.env .venv/bin/dbresilience inspect-transfer \
++  44444444-4444-4444-8444-444444444444
++DBR_ENV_FILE=.local/fresh-phase1/.env .venv/bin/dbresilience verify-integrity
++.venv/bin/python scripts/check_secrets.py --env-file .local/fresh-phase1/.env
++```
++
++The default remains `.env` / `dbresilience_lab` / port 55432. Connections always use numeric
++loopback and verify project, phase, private marker and actual database. Resource checks verify
++Compose project/service/scope, pinned image, loopback port, volume mount and volume labels.
++Changing a project name in an existing private file does not migrate an existing cluster;
++its stored marker will differ and connection must fail closed.
++
++## Integration regression on the independent installation
++
++The identity change touches connection verification, so the full integration suite was run
++against the independent cluster's `dbresilience_test`, after bootstrap validation:
++
++```bash
++DBR_ENV_FILE=.local/fresh-phase1/.env DBR_INTEGRATION=1 DBR_RESTART=1 \
++  .venv/bin/pytest tests/integration -v -s -p no:cacheprovider
++```
++
++This replaces only the new test database's synthetic tables and normally restarts only the
++selected independent container. The new application database and both original databases
++are compared afterward. Without restart authorization, omit DBR_RESTART; its test is skipped
++before database fixtures. No skipped test counts as passed. Run one suite per installation
++at a time. The legacy `COMPOSE` constant and `scripts/check_environment.sh` refer to the
++original lab; independent lifecycle operations use `compose_command(config)` instead.
++
++Both labs and volumes are deliberately retained. There is no automatic cleanup, volume
++deletion, original-lab restart, Git initialization or later-phase experiment in this procedure.
+--- before/docs/limitations.md
++++ after/docs/limitations.md
+@@ -23,8 +23,8 @@
+   PostgreSQL traffic is local, without a configured TLS/certificate deployment.
+ - The bridge permits egress and host access; it is not an egress-isolated network.
+ - The healthcheck alone does not prove schema or application-password correctness.
+-  TCP probing excludes the socket-only bootstrap server. Bootstrap from a new volume
+-  is not repeated during corrections; existing volumes are preserved.
++  TCP probing excludes the socket-only bootstrap server. The later fresh-install validation
++  exercised bootstrap using a new independent volume; the original cluster and volume were retained.
+ - Seeding is fixed to ten accounts and does not reset balances or historical transfers.
+   There are no deposit/withdrawal operations or production schema migration framework.
+ - Integration tests require exclusive access to dbresilience_test and briefly affect both
+@@ -35,5 +35,8 @@
+ - No valid Git repository exists in the supplied folder. A tracked-secret/index audit,
+   Git diff summary and commit hash are unavailable. No commits, pushes or publications occurred.
+ - No repository license was selected automatically. External advisor/user audit is pending.
++- Fresh PostgreSQL bootstrap uses the existing verified Python 3.14 environment; a new Python
++  installation or clean-host package installation was not performed. The parallel validator
++  requires the original lab for protected before/after comparisons and refuses resource reuse.
+ 
+ Stop after Phase 1. Any later-phase implementation requires the user's explicit authorization.
+--- before/docs/phase1-reproducibility-report.md
++++ after/docs/phase1-reproducibility-report.md
+@@ -0,0 +1,132 @@
++# Phase 1 final reproducibility report
++
++Executed 2026-10-24 UTC / America/Mexico_City. Scope: clean, independent PostgreSQL
++bootstrap and normal persistence only. Git initialization and Phase 2 were not authorized.
++
++## Outcome
++
++**PASS for fresh PostgreSQL reproducibility on the measured Python 3.14 runtime.** A missing
++named volume initialized a different PostgreSQL cluster. Synthetic initialization, transfer,
++idempotency, rejection, integrity and normal stop/start all passed. The original lab retained
++the same container/start time/restart count, both database snapshots, cluster and volume.
++Both installations remain available; no resource was deleted or automatically cleaned up.
++
++## Identity and environment
++
++| Item | Independent installation | Protected original |
++| --- | --- | --- |
++| Compose project | dbresilience_fresh_phase1_20261024 | dbresilience_lab |
++| Host endpoint | 127.0.0.1:55433 | 127.0.0.1:55432 |
++| Volume | dbresilience_fresh_phase1_20261024_pgdata | dbresilience_lab_pgdata |
++| Network | dbresilience_fresh_phase1_20261024_lab | dbresilience_lab_lab |
++| Cluster identifier | 7700126836146188331 | 7700042295218901035 |
++| Private configuration | .local/fresh-phase1/.env | .env |
++| Passwords and marker | New independent values; mode 0600 | Preserved; mode 0600 |
++
++New container ID: `d28803f46f60322bdc82c0f1ec6c3d8de54b2b1e528460390787f05d745cae1c`.
++Original ID: `dd402dfe6fce5d8e43662d8a93dededf6ba5d9ac5bc7587a7ddf3bceede56b87`.
++Original start time stayed `2026-10-24T02:43:05.729798625Z`, restart count stayed zero.
++
++PostgreSQL 18.6 (Debian 18.6-1.pgdg12+2), image:
++`postgres:18.6-bookworm@sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc`.
++Mount `/var/lib/postgresql`; PGDATA `/var/lib/postgresql/18/docker`.
++Arch Linux, kernel 7.2.11-arch1-1 x86_64, Python 3.14.8, psycopg 3.3.6, pytest 9.1.1,
++Ruff 0.17.2, Docker 29.9.2, Compose 5.6.1, Git 2.56.0. No dependency upgrades/installations.
++
++## Minimal identity changes and fail-closed controls
++
++- Config retains the original default and accepts a separately selected private DBR_ENV_FILE.
++  DBR_PROJECT must match `dbresilience_[a-z0-9_]{1,35}`; the expected volume is derived.
++- Compose commands explicitly select the same project/file. Container project/service/scope,
++  immutable image, endpoint, mount and actual volume labels are checked before lifecycle/test
++  operations. Bootstrap SQL records the configured project; every connection checks it along
++  with phase, private token and actual database. Existing original metadata needs no migration.
++- Role and database names remain fixed inside separate clusters. Passwords and marker differ.
++  The preflight checks they do not overlap with the protected installation's secrets.
++- Before creation, no container/project, expected volume or network existed, the port could be
++  bound, and rendered Compose selected the pinned image and exact expected mounts/endpoint.
++  No arbitrary existing volume was accepted. Startup used --no-recreate and --no-deps.
++- A second bootstrap attempt was rejected because resources already existed. Fresh credentials
++  failed authentication at the original endpoint for both app/admin roles. A wrong project
++  marker was rejected at the new endpoint. These checks performed no database writes.
++
++The legacy COMPOSE constant and read-only environment script still identify the original lab;
++all configurable integration/restart paths now use compose_command(config). No safety check
++was disabled and no transfer algorithm, lock order or isolation level was changed.
++
++## Actual functional and persistence results
++
++| Check | Observed result |
++| --- | --- |
++| New volume / initialization | Resource absence recorded; initdb and initialization SQL completed |
++| Empty database | Zero accounts/transfers/ledger rows before seeding |
++| Roles | Admin authenticated; app restricted; object owner NOLOGIN |
++| TCP readiness | 127.0.0.1:5432 accepting; container healthy |
++| Seed | 10 inserted, then 0 on repeated seed |
++| Transfer | UUID 44444444-4444-4444-8444-444444444444; 12345 cents; confirmed |
++| Exact balances | Account 1: 87655; account 2: 112345; other eight: 100000 each |
++| Replay | Same UUID/payload; replayed=true; complete snapshot unchanged |
++| Insufficient funds | Exit 2, rejected; complete snapshot unchanged |
++| Ledger | One transfer, exactly (account 1, -12345) and (account 2, +12345) |
++| Integrity | Total and initial total 1000000; negative/unreconciled/unbalanced counts zero |
++| Normal stop/start | Same container/volume; complete account/transfer/ledger snapshots identical |
++| Integration isolation | All 42 cases ran against the new dbresilience_test; application snapshot unchanged |
++| Original lab | Both DB snapshots, cluster, container/start time/restart count/mounts/ports unchanged |
++
++New application snapshot before/after normal restart and after integration:
++`7d0c1d881deba311956cc41f6d6490af66c198cae0c22b4e7218af647859c18e`.
++Original application snapshot:
++`81d729ddec247caf0ccb7437a2b73c7738042eee5ebdcb3b8d7ffdf5a2a1007e`.
++Original test snapshot:
++`b7d3cbb7bad12c60ebc814a6a00356628dc4ed3d9c4f7e7de2f256d47fe8accf`.
++The new test database's own integration restart snapshot was
++`0ae10da90c7f67233c0405fd19e434cf11344806d30c2457aecc94225072b1d4`.
++
++TX-03 additionally verified rollback after actual balance/transfer writes and before COMMIT
++against the new test DB. The standalone insufficient-funds example is a rejected request,
++not evidence of COMMIT uncertainty or a server crash. No crash injection was performed.
++
++## Tests, commands and evidence
++
++Configuration/connection/restart targeting changed, so rerunning the affected suites was
++necessary: **88 unit tests passed in 0.65s**, **42 integration tests passed in 19.30s**,
++zero failed/skipped. New 25 unit cases check identity selection and rejection of unexpected
++names, markers, container project/service/scope/endpoint/image/mount/socket and volume labels.
++The full suites include these cases; counts are not added twice.
++
++Ruff check and format check passed (21 files formatted). An intermediate unused sys import
++failed lint; corrected result and original failure are retained. Initial sandbox Docker denial
++failed closed; approved execution then succeeded. Resource-reuse refusal intentionally exits
++1 and is separate from passing tests. Secret scans include both private files without printing
++values. A filesystem diff and exact execution commands are retained alongside full outputs.
++
++- [Top-level commands](evidence/fresh-phase1-20261024/commands.jsonl)
++- [Bootstrap commands](evidence/fresh-phase1-20261024/bootstrap/commands.jsonl)
++- [Readable commands and verification probes](evidence/fresh-phase1-20261024/verification-commands.md)
++- [Initialization and restart server log](evidence/fresh-phase1-20261024/bootstrap/server-log.txt)
++- [Bootstrap result](evidence/fresh-phase1-20261024/bootstrap/result.json)
++- [Unit output](evidence/fresh-phase1-20261024/unit-final.txt)
++- [Integration output](evidence/fresh-phase1-20261024/integration-new-lab.txt)
++- [Final runtime and original comparison](evidence/fresh-phase1-20261024/final-runtime.json)
++- [Expected reuse refusal](evidence/fresh-phase1-20261024/reuse-refusal.txt)
++- [Changed files](evidence/fresh-phase1-20261024/changes.txt)
++
++## Procedure, Python boundaries and Git
++
++The complete reproducible procedure is [fresh-install.md](fresh-install.md). The validator
++retains resources and refuses reuse; select a new identity/port/path for another clean run.
++Two normal stop/starts occurred on the new lab: standalone persistence and the full suite's
++restart test. The original lab was never stopped, restarted, recreated or reset.
++
++Declared package floor: Python >=3.12. Actually executed: CPython 3.14.8/Linux x86_64.
++Unverified: 3.12/3.13 runtime execution, compatible binary hash locks and the <3.13 conditional
++typing-extensions dependency. A clean Python environment was not installed during this task;
++the demonstrated clean installation is PostgreSQL, using the verified existing environment.
++
++Git metadata remains empty/invalid and unmodified. Pending actions, only after explicit
++authorization: `git init -b main .`; inspect status and ignore rules for .env/.local/.venv;
++scan/select intended files before staging. A first commit needs separate authorization.
++No commit, staging, remote, push or deployment occurred. PROJECT_SPEC.md is unchanged.
++
++Phase 1 clean PostgreSQL reproducibility is demonstrated. Broader Python verification and
++Git initialization remain explicit limitations, not fabricated successes. Stop at Phase 1.
+--- before/docs/security-and-safety.md
++++ after/docs/security-and-safety.md
+@@ -43,6 +43,12 @@
+ checks project, phase, per-installation private token and actual database name. Resets are
+ restricted to `dbresilience_test`; marker and schema ownership are not reset. Guards prevent
+ accidental targeting, not attacks by someone who controls Docker or the admin password.
++Independent installations use an explicitly selected private `DBR_ENV_FILE` and validated
++`DBR_PROJECT`; missing project configuration preserves the original default. Expected volume
++name is derived from the project, never discovered and accepted blindly. Volume project,
++logical-volume and Phase 1 labels are checked in addition to the container's mount and labels.
++Fresh bootstrap SQL stores the selected project; old default-lab metadata remains compatible
++without migration. Bootstrap role/database names remain fixed inside separate clusters.
+ The fixture also verifies the connection's actual database, user, numeric host address and
+ port before yielding the test configuration. Admin reset checks verify the actual test
+ database and admin role again. The restart skip marker is evaluated before all database
+@@ -58,6 +64,9 @@
+ initialization server. Application connections authenticate and verify the private marker
+ separately. Applying a changed healthcheck to an existing container requires an authorized
+ graceful stop and Compose recreation with the existing named volume, not a fresh database.
++For clean reproducibility, a separate new project/port/volume/marker/password set is required.
++The fresh validator rejects existing resources before startup, uses `--no-recreate`, and
++only stops the independently verified new container. It never updates the original container.
+ There is no forced shutdown, crash injection, custom WAL, backup or replication code.
+ The one network correction used project-scoped Compose down without the volume flag and
+ preserved the cluster's volume. Other stopped containers and the unrelated Oracle volume
+--- before/docs/testing.md
++++ after/docs/testing.md
+@@ -72,6 +72,28 @@
+ [integration-final.txt](evidence/integration-final.txt). Timings are observations of
+ these specific runs, not performance claims. TX-01 through TX-05 all passed.
+ 
++## Fresh reproducibility validation — 2026-10-24 UTC
++
++Identity verification now supports an explicitly selected independent lab without changing
++secure defaults. Because configuration, connection markers and restart targeting changed,
++the affected suites were rerun: **88 unit tests passed in 0.65s** and **42 integration tests
++passed in 19.30s**, zero failures/skips. The additional 25 unit cases cover configured
++project/volume identity, invalid names, wrong container labels/image/endpoint/mount/socket,
++wrong volume labels, database-marker mismatches and private-file selection.
++
++All 42 integration cases used the new `dbresilience_fresh_phase1_20261024` cluster and its
++exclusive `dbresilience_test`. Its application database was also unchanged by the integration
++suite, including the suite's normal restart. Neither original database was reset or restarted.
++The standalone clean validator separately created a missing volume, verified empty tables,
++seeded, transferred/replayed, rejected insufficient funds and compared full restart snapshots.
++The [fresh report](phase1-reproducibility-report.md) and
++[procedure](fresh-install.md) explain identity checks and the recorded evidence.
++
++A repeated fresh-bootstrap attempt was intentionally rejected before any startup operation
++because the independent container already existed. Its exit 1 is expected safety evidence,
++not a failed integration case. Initial sandbox Docker denial and an unused-import Ruff
++failure are retained; the approved retry and corrected lint passed. No evidence was overwritten.
++
+ ## Corrective audit execution — 2026-10-24 UTC
+ 
+ The corrected suites ran locally on CPython 3.14.8 / PostgreSQL 18.6:
+--- before/scripts/check_secrets.py
++++ after/scripts/check_secrets.py
+@@ -1,5 +1,6 @@
+ """Scan deliverable text for local secrets without displaying matching contents."""
+ 
++import argparse
+ from pathlib import Path
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+@@ -15,9 +16,13 @@
+     ".pytest_cache",
+     ".ruff_cache",
+ }
++parser = argparse.ArgumentParser(description=__doc__)
++parser.add_argument("--env-file", type=Path, action="append", default=[])
++args = parser.parse_args()
+ secrets = [
+     line.split("=", 1)[1]
+-    for line in (ROOT / ".env").read_text().splitlines()
++    for path in [ROOT / ".env", *args.env_file]
++    for line in path.read_text().splitlines()
+     if "PASSWORD=" in line or "TOKEN=" in line
+ ]
+ checked = 0
+--- before/scripts/setup_env.py
++++ after/scripts/setup_env.py
+@@ -1,12 +1,24 @@
+ """Generate local secrets without displaying them or overwriting configuration."""
+ 
++import argparse
+ import os
+ import secrets
+ from pathlib import Path
+ 
++from dbresilience.config import Config
++
+ root = Path(__file__).resolve().parents[1]
+-path = root / ".env"
+-content = "DBR_PORT=55432\n" + "".join(
++parser = argparse.ArgumentParser(description=__doc__)
++parser.add_argument("--env-file", type=Path, default=root / ".env")
++parser.add_argument("--project", default="dbresilience_lab")
++parser.add_argument("--port", type=int, default=55432)
++args = parser.parse_args()
++path = args.env_file.resolve()
++if not path.is_relative_to(root):
++    parser.error("The private environment file must remain inside this project.")
++Config(args.port, "", "", "", project=args.project)
++path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
++content = f"DBR_PORT={args.port}\nDBR_PROJECT={args.project}\n" + "".join(
+     f"{name}={secrets.token_hex(32)}\n"
+     for name in ("DBR_ADMIN_PASSWORD", "DBR_APP_PASSWORD", "DBR_LAB_TOKEN")
+ )
+--- before/scripts/validate_fresh_install.py
++++ after/scripts/validate_fresh_install.py
+@@ -0,0 +1,351 @@
++"""Validate a new Phase 1 cluster, preserve the original lab, and retain all resources."""
++
++import argparse
++import datetime
++import hashlib
++import json
++import os
++import re
++import socket
++import subprocess
++from dataclasses import replace
++from pathlib import Path
++
++from dbresilience.config import Config, ConfigurationError
++from dbresilience.database import connect
++from dbresilience.integrity import verify
++from dbresilience.safety import POSTGRES_IMAGE, ROOT, assert_container, compose_command
++
++
++def require(condition, message):
++    if not condition:
++        raise ConfigurationError(message)
++
++
++def snapshot(config):
++    with connect(config) as conn, conn.transaction():
++        conn.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
++        return {
++            table: conn.execute(f"SELECT * FROM lab.{table} ORDER BY 1,2").fetchall()
++            for table in ("accounts", "transfers", "ledger_entries")
++        }
++
++
++def original_state(config):
++    container = assert_container(config)
++    template = "{{json .Id}}\n{{json .State.StartedAt}}\n{{json .RestartCount}}"
++    values = subprocess.check_output(
++        ["docker", "inspect", "--format", template, container], text=True
++    ).splitlines()
++    return {
++        "container": list(map(json.loads, values)),
++        "databases": {
++            name: snapshot(replace(config, database=name))
++            for name in ("dbresilience", "dbresilience_test")
++        },
++    }
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--env-file", type=Path, required=True)
++    parser.add_argument("--evidence-dir", type=Path, required=True)
++    args = parser.parse_args()
++    original = Config.load(ROOT / ".env")
++    fresh = Config.load(args.env_file)
++    folder = args.evidence_dir.resolve()
++    require(folder.is_relative_to(ROOT), "Evidence must remain inside the project.")
++    require(original.project == "dbresilience_lab", "Unexpected protected original identity.")
++    require(
++        fresh.project != original.project and fresh.port != original.port,
++        "A fresh project and a different host port are required.",
++    )
++    require(fresh.env_file != original.env_file, "Separate private configuration is required.")
++    original_secrets = {original.app_password, original.admin_password, original.token}
++    fresh_secrets = {fresh.app_password, fresh.admin_password, fresh.token}
++    require(
++        len(fresh_secrets) == 3 and fresh_secrets.isdisjoint(original_secrets),
++        "Fresh credentials and marker must be distinct from the original installation.",
++    )
++    folder.mkdir(parents=True, exist_ok=False)
++    private_values = original_secrets | fresh_secrets
++
++    def save(name, value):
++        (folder / name).write_text(json.dumps(value, default=str, sort_keys=True, indent=2) + "\n")
++
++    def run(name, command, *, env=None, expected=0):
++        result = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, text=True)
++        output = result.stdout + result.stderr
++        for secret in private_values:
++            output = re.sub(re.escape(secret[:16]) + "[a-f0-9]*", "[REDACTED]", output)
++        (folder / f"{name}.txt").write_text(output)
++        record = dict(
++            utc=datetime.datetime.now(datetime.UTC).isoformat(),
++            argv=command,
++            exit_code=result.returncode,
++            expected_exit_code=expected,
++            output=f"{name}.txt",
++        )
++        if env is not None:
++            record["environment_overrides"] = {"DBR_ENV_FILE": env["DBR_ENV_FILE"]}
++        with (folder / "commands.jsonl").open("a") as stream:
++            stream.write(json.dumps(record) + "\n")
++        print(json.dumps(record), flush=True)
++        print(output, end="", flush=True)
++        require(
++            result.returncode == expected, f"Command failed: {name}; inspect sanitized evidence."
++        )
++        return result.stdout
++
++    compose = compose_command(fresh)
++    before_original = original_state(original)
++    save("original-before.json", before_original)
++    containers = run("containers-before", ["docker", "ps", "--all", "--format", "{{.Names}}"])
++    existing_project = run(
++        "project-before",
++        [
++            "docker",
++            "ps",
++            "--all",
++            "--filter",
++            f"label=com.docker.compose.project={fresh.project}",
++            "--format",
++            "{{.ID}}",
++        ],
++    )
++    volumes = run("volumes-before", ["docker", "volume", "ls", "--format", "{{.Name}}"])
++    networks = run("networks-before", ["docker", "network", "ls", "--format", "{{.Name}}"])
++    require(
++        not any(n.startswith(fresh.project + "-") for n in containers.splitlines()),
++        "A container already exists for the proposed fresh identity.",
++    )
++    require(not existing_project.strip(), "The proposed Compose project already has a container.")
++    require(fresh.volume not in volumes.splitlines(), "The fresh volume must not exist yet.")
++    require(f"{fresh.project}_lab" not in networks.splitlines(), "Fresh network already exists.")
++    with socket.socket() as probe:
++        probe.bind(("127.0.0.1", fresh.port))
++    config = json.loads(run("compose-rendered", [*compose, "config", "--format", "json"]))
++    service = config["services"]["postgres"]
++    require(
++        config["name"] == fresh.project and set(config["services"]) == {"postgres"},
++        "Unexpected Compose project or services.",
++    )
++    require(
++        service["image"] == POSTGRES_IMAGE
++        and service["labels"].get("org.dbresilience.scope") == "phase1",
++        "Unexpected pinned image or service scope.",
++    )
++    require(
++        config["volumes"]["pgdata"].get("name") == fresh.volume
++        and not config["volumes"]["pgdata"].get("external"),
++        "Unexpected volume resolution.",
++    )
++    require(
++        service["ports"]
++        == [
++            {
++                "mode": "ingress",
++                "host_ip": "127.0.0.1",
++                "target": 5432,
++                "published": str(fresh.port),
++                "protocol": "tcp",
++            }
++        ],
++        "Unexpected published endpoint.",
++    )
++    require(
++        service["environment"]["DBR_PROJECT"] == fresh.project
++        and service["environment"]["DBR_LAB_TOKEN"] == fresh.token
++        and service["environment"]["DBR_APP_PASSWORD"] == fresh.app_password
++        and service["environment"]["POSTGRES_PASSWORD"] == fresh.admin_password,
++        "Compose environment differs from the private verified configuration.",
++    )
++    require(
++        [m["source"] for m in service["volumes"] if m["type"] == "volume"] == ["pgdata"],
++        "Unexpected data volume source.",
++    )
++    expected_mounts = {
++        ("volume", "pgdata", "/var/lib/postgresql", False),
++        (
++            "bind",
++            str(ROOT / "infra/postgres/001-bootstrap.sh"),
++            "/docker-entrypoint-initdb.d/001-bootstrap.sh",
++            True,
++        ),
++        ("bind", str(ROOT / "sql"), "/opt/dbresilience/sql", True),
++    }
++    require(
++        {
++            (m["type"], m["source"], m["target"], m.get("read_only", False))
++            for m in service["volumes"]
++        }
++        == expected_mounts,
++        "Unexpected persistent or host mounts.",
++    )
++    run(
++        "image-before",
++        ["docker", "image", "inspect", "--format", "{{json .RepoDigests}}", service["image"]],
++    )
++    save(
++        "preflight.json",
++        dict(
++            project=fresh.project,
++            volume=fresh.volume,
++            port=fresh.port,
++            resources_absent=True,
++            secrets_distinct=True,
++            image=service["image"],
++        ),
++    )
++    print("PREFLIGHT PASSED: no existing resource will be reused or recreated.", flush=True)
++    run(
++        "startup",
++        [
++            *compose,
++            "up",
++            "--detach",
++            "--no-recreate",
++            "--no-deps",
++            "--wait",
++            "--wait-timeout",
++            "90",
++            "postgres",
++        ],
++    )
++    container = assert_container(fresh)
++    save("empty-snapshot.json", snapshot(fresh))
++    require(all(not rows for rows in snapshot(fresh).values()), "Fresh database is not empty.")
++    with connect(fresh, admin=True) as conn, conn.transaction():
++        conn.execute("SET TRANSACTION READ ONLY")
++        runtime = conn.execute(
++            "SELECT version(), current_user, current_database(), "
++            "(SELECT system_identifier FROM pg_control_system()) AS cluster"
++        ).fetchone()
++        roles = conn.execute(
++            "SELECT rolname, rolcanlogin, rolsuper, rolcreatedb, rolcreaterole, "
++            "rolreplication, rolbypassrls FROM pg_roles "
++            "WHERE rolname LIKE 'dbresilience_%' ORDER BY rolname"
++        ).fetchall()
++    with connect(original, admin=True) as conn, conn.transaction():
++        conn.execute("SET TRANSACTION READ ONLY")
++        original_cluster = conn.execute(
++            "SELECT system_identifier FROM pg_control_system()"
++        ).fetchone()
++    require(
++        runtime["cluster"] != original_cluster["system_identifier"],
++        "Cluster identity is not fresh.",
++    )
++    app = next(role for role in roles if role["rolname"] == "dbresilience_app")
++    require(
++        app["rolcanlogin"]
++        and not any(
++            app[k]
++            for k in ("rolsuper", "rolcreatedb", "rolcreaterole", "rolreplication", "rolbypassrls")
++        ),
++        "Unexpected application privileges.",
++    )
++    save("runtime.json", dict(**runtime, roles=roles, container=container, image=service["image"]))
++    run(
++        "tcp-ready",
++        [
++            "docker",
++            "exec",
++            container,
++            "pg_isready",
++            "-h",
++            "127.0.0.1",
++            "-p",
++            "5432",
++            "-U",
++            "dbresilience_admin",
++            "-d",
++            "dbresilience",
++        ],
++    )
++    cli = [str(ROOT / ".venv/bin/dbresilience")]
++    env = {**os.environ, "DBR_ENV_FILE": str(fresh.env_file)}
++    key = "44444444-4444-4444-8444-444444444444"
++    require(json.loads(run("seed", [*cli, "seed"], env=env)) == {"inserted": 10}, "Seed failed.")
++    require(
++        json.loads(run("seed-repeat", [*cli, "seed"], env=env)) == {"inserted": 0},
++        "Seed changed rows.",
++    )
++    transfer = json.loads(run("transfer", [*cli, "transfer", "1", "2", "12345", key], env=env))
++    require(
++        transfer["state"] == "confirmed" and not transfer["replayed"], "Transfer not confirmed."
++    )
++    before_retry = snapshot(fresh)
++    replay = json.loads(run("retry", [*cli, "transfer", "1", "2", "12345", key], env=env))
++    require(
++        replay["replayed"] and snapshot(fresh) == before_retry, "Retry duplicated or changed rows."
++    )
++    run(
++        "insufficient",
++        [*cli, "transfer", "1", "2", "100000", "55555555-5555-4555-8555-555555555555"],
++        env=env,
++        expected=2,
++    )
++    require(snapshot(fresh) == before_retry, "Rejected transfer changed committed data.")
++    run("integrity", [*cli, "verify-integrity"], env=env)
++    state = snapshot(fresh)
++    require(
++        [a["balance_cents"] for a in state["accounts"]] == [87655, 112345] + [100000] * 8,
++        "Unexpected exact account balances.",
++    )
++    require(
++        len(state["transfers"]) == 1 and len(state["ledger_entries"]) == 2,
++        "Unexpected transfer or ledger count.",
++    )
++    require(
++        [(e["account_id"], e["delta_cents"]) for e in state["ledger_entries"]]
++        == [(1, -12345), (2, 12345)],
++        "Incorrect double-entry ledger.",
++    )
++    require(verify(fresh)["ok"], "Integrity verification failed.")
++    save("before-restart.json", state)
++    require(assert_container(fresh) == container, "Fresh container changed before stop.")
++    run("normal-stop", [*compose, "stop", "--timeout", "-1", "postgres"])
++    require(assert_container(fresh) == container, "Fresh container changed while stopped.")
++    run(
++        "normal-start",
++        [
++            *compose,
++            "up",
++            "--detach",
++            "--no-recreate",
++            "--no-deps",
++            "--wait",
++            "--wait-timeout",
++            "90",
++            "postgres",
++        ],
++    )
++    require(
++        assert_container(fresh) == container and snapshot(fresh) == state, "Persistence mismatch."
++    )
++    save("after-restart.json", snapshot(fresh))
++    after_original = original_state(original)
++    save("original-after.json", after_original)
++    require(after_original == before_original, "Original lab changed during fresh validation.")
++    run("server-log", [*compose, "logs", "--no-color", "postgres"])
++    save(
++        "result.json",
++        dict(
++            status="passed",
++            project=fresh.project,
++            volume=fresh.volume,
++            host_port=fresh.port,
++            original_unchanged=True,
++            integrity=verify(fresh),
++            snapshot_sha256=hashlib.sha256(
++                json.dumps(state, default=str, sort_keys=True).encode()
++            ).hexdigest(),
++            normal_restart_persistence=True,
++            resources_retained=True,
++        ),
++    )
++    print("FRESH INSTALL PASSED; original unchanged; new container and volume retained.")
++
++
++if __name__ == "__main__":
++    main()
+--- before/sql/001_schema.sql
++++ after/sql/001_schema.sql
+@@ -1,4 +1,5 @@
+ \getenv lab_token DBR_LAB_TOKEN
++\getenv lab_project DBR_PROJECT
+ BEGIN;
+ REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+ CREATE SCHEMA lab AUTHORIZATION dbresilience_owner;
+@@ -6,12 +7,12 @@
+ SET LOCAL search_path = lab, pg_catalog;
+ CREATE TABLE lab_metadata (
+     singleton boolean PRIMARY KEY DEFAULT true CHECK (singleton),
+-    project text NOT NULL CHECK (project = 'dbresilience_lab'),
++    project text NOT NULL CHECK (project ~ '^dbresilience_[a-z0-9_]+$' AND length(project) <= 48),
+     phase integer NOT NULL CHECK (phase = 1),
+     token text NOT NULL,
+     database_name text NOT NULL
+ );
+-INSERT INTO lab_metadata VALUES (true, 'dbresilience_lab', 1, :'lab_token', current_database());
++INSERT INTO lab_metadata VALUES (true, :'lab_project', 1, :'lab_token', current_database());
+ CREATE TABLE accounts (
+     account_id bigint PRIMARY KEY CHECK (account_id > 0),
+     owner_label text NOT NULL CHECK (owner_label LIKE 'Synthetic owner %'),
+--- before/src/dbresilience/config.py
++++ after/src/dbresilience/config.py
+@@ -1,6 +1,7 @@
+ """Strict local configuration. Never evaluate shell content or print secrets."""
+ 
+ import os
++import re
+ import stat
+ from dataclasses import dataclass, field
+ from pathlib import Path
+@@ -17,9 +18,22 @@
+     admin_password: str = field(repr=False)
+     token: str = field(repr=False)
+     database: str = "dbresilience"
++    project: str = "dbresilience_lab"
++    env_file: Path = field(default=Path(".env"), repr=False)
++
++    def __post_init__(self):
++        if not re.fullmatch(r"dbresilience_[a-z0-9_]{1,35}", self.project):
++            raise ConfigurationError("Invalid DBResilience Compose project identity.")
++        if type(self.port) is not int or not 1024 <= self.port <= 65535:
++            raise ConfigurationError("DBR_PORT must be between 1024 and 65535.")
++
++    @property
++    def volume(self):
++        return f"{self.project}_pgdata"
+ 
+     @classmethod
+-    def load(cls, path: Path = Path(".env"), *, test: bool = False):
++    def load(cls, path: Path | None = None, *, test: bool = False):
++        path = Path(os.environ.get("DBR_ENV_FILE", ".env")) if path is None else path
+         try:
+             metadata = path.stat()
+             if (
+@@ -45,7 +59,13 @@
+             port = int(values["DBR_PORT"])
+             if not 1024 <= port <= 65535:
+                 raise ConfigurationError("DBR_PORT must be between 1024 and 65535.")
+-            return cls(port, *secrets, database="dbresilience_test" if test else "dbresilience")
++            return cls(
++                port,
++                *secrets,
++                database="dbresilience_test" if test else "dbresilience",
++                project=values.get("DBR_PROJECT", "dbresilience_lab"),
++                env_file=path.resolve(),
++            )
+         except (OSError, KeyError, ValueError) as exc:
+             if isinstance(exc, ConfigurationError):
+                 raise
+--- before/src/dbresilience/database.py
++++ after/src/dbresilience/database.py
+@@ -19,7 +19,7 @@
+         row["token"],
+         row["database_name"],
+         row["actual"],
+-    ) != ("dbresilience_lab", 1, config.token, config.database, config.database):
++    ) != (config.project, 1, config.token, config.database, config.database):
+         raise ConfigurationError("Destination is not the expected Phase 1 lab.")
+ 
+ 
+--- before/src/dbresilience/safety.py
++++ after/src/dbresilience/safety.py
+@@ -7,6 +7,9 @@
+ from dbresilience.config import ConfigurationError
+ 
+ ROOT = Path(__file__).resolve().parents[2]
++POSTGRES_IMAGE = (
++    "postgres:18.6-bookworm@sha256:bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc"
++)
+ COMPOSE = [
+     "docker",
+     "compose",
+@@ -17,6 +20,19 @@
+ ]
+ 
+ 
++def compose_command(config):
++    return [
++        "docker",
++        "compose",
++        "--project-name",
++        config.project,
++        "--env-file",
++        str(config.env_file.resolve()),
++        "--file",
++        str(ROOT / "compose.yaml"),
++    ]
++
++
+ def docker_output(args):
+     result = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, check=False)
+     if result.returncode:
+@@ -25,7 +41,7 @@
+ 
+ 
+ def assert_container(config):
+-    container = docker_output([*COMPOSE, "ps", "--all", "--quiet", "postgres"])
++    container = docker_output([*compose_command(config), "ps", "--all", "--quiet", "postgres"])
+     if not container or "\n" in container:
+         raise ConfigurationError("Exactly one lab PostgreSQL container is required.")
+     template = (
+@@ -36,23 +52,31 @@
+         json.loads,
+         docker_output(["docker", "inspect", "--format", template, container]).splitlines(),
+     )
+-    expected_image = (
+-        "postgres:18.6-bookworm@sha256:"
+-        "bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc"
+-    )
+     if (
+-        labels.get("com.docker.compose.project") != "dbresilience_lab"
++        labels.get("com.docker.compose.project") != config.project
+         or labels.get("com.docker.compose.service") != "postgres"
+         or labels.get("org.dbresilience.scope") != "phase1"
+         or ports != {"5432/tcp": [{"HostIp": "127.0.0.1", "HostPort": str(config.port)}]}
+-        or image != expected_image
++        or image != POSTGRES_IMAGE
+         or not any(
+             m.get("Type") == "volume"
+-            and m.get("Name") == "dbresilience_lab_pgdata"
++            and m.get("Name") == config.volume
+             and m.get("Destination") == "/var/lib/postgresql"
+             for m in mounts
+         )
+         or any("docker.sock" in m.get("Source", "") for m in mounts)
+     ):
+         raise ConfigurationError("Container identity, image, port or volume does not match lab.")
++    volume_labels = json.loads(
++        docker_output(
++            ["docker", "volume", "inspect", "--format", "{{json .Labels}}", config.volume]
++        )
++    )
++    if (
++        not isinstance(volume_labels, dict)
++        or volume_labels.get("com.docker.compose.project") != config.project
++        or volume_labels.get("com.docker.compose.volume") != "pgdata"
++        or volume_labels.get("org.dbresilience.scope") != "phase1"
++    ):
++        raise ConfigurationError("Volume identity does not match the verified lab.")
+     return container
+--- before/tests/integration/test_z_restart.py
++++ after/tests/integration/test_z_restart.py
+@@ -8,7 +8,7 @@
+ 
+ from dbresilience.database import connect
+ from dbresilience.integrity import verify
+-from dbresilience.safety import COMPOSE, ROOT, assert_container
++from dbresilience.safety import ROOT, assert_container, compose_command
+ from dbresilience.transfers import transfer
+ 
+ pytestmark = [
+@@ -23,6 +23,7 @@
+ 
+ def test_normal_shutdown_restart_preserves_all_data(db):
+     container = assert_container(db)
++    compose = compose_command(db)
+     transfer(db, 1, 2, 4321, KEY)
+     before = snapshot(db)
+     with connect(db, admin=True) as conn:
+@@ -30,10 +31,10 @@
+             "SELECT system_identifier FROM pg_control_system()"
+         ).fetchone()
+     # Unlimited graceful shutdown timeout prevents escalation to forced termination.
+-    subprocess.run([*COMPOSE, "stop", "--timeout", "-1", "postgres"], cwd=ROOT, check=True)
++    subprocess.run([*compose, "stop", "--timeout", "-1", "postgres"], cwd=ROOT, check=True)
+     assert assert_container(db) == container
+     subprocess.run(
+-        [*COMPOSE, "up", "--detach", "--wait", "--wait-timeout", "90", "postgres"],
++        [*compose, "up", "--detach", "--no-recreate", "--wait", "--wait-timeout", "90", "postgres"],
+         cwd=ROOT,
+         check=True,
+     )
+--- before/tests/unit/test_lab_identity.py
++++ after/tests/unit/test_lab_identity.py
+@@ -0,0 +1,149 @@
++import json
++from dataclasses import replace
++from unittest.mock import MagicMock
++
++import pytest
++
++from dbresilience import safety
++from dbresilience.config import Config, ConfigurationError
++from dbresilience.database import assert_lab
++
++
++def identity_parts(config):
++    return [
++        {
++            "com.docker.compose.project": config.project,
++            "com.docker.compose.service": "postgres",
++            "org.dbresilience.scope": "phase1",
++        },
++        [{"Type": "volume", "Name": config.volume, "Destination": "/var/lib/postgresql"}],
++        {"5432/tcp": [{"HostIp": "127.0.0.1", "HostPort": str(config.port)}]},
++        "postgres:18.6-bookworm@sha256:"
++        "bbf83594798e144bff365a9c191c5d779f181fb3135902064ab8ff11918020fc",
++    ]
++
++
++@pytest.mark.parametrize("project", ["dbresilience_lab", "dbresilience_fresh_phase1"])
++def test_explicit_identity_and_volume_are_verified(monkeypatch, tmp_path, project):
++    config = Config(55433, "a", "b", "c", project=project, env_file=tmp_path / ".env")
++    labels = {
++        "com.docker.compose.project": project,
++        "com.docker.compose.volume": "pgdata",
++        "org.dbresilience.scope": "phase1",
++    }
++    calls = []
++    responses = iter(
++        ["container", "\n".join(map(json.dumps, identity_parts(config))), json.dumps(labels)]
++    )
++
++    def output(command):
++        calls.append(command)
++        return next(responses)
++
++    monkeypatch.setattr(safety, "docker_output", output)
++    assert safety.assert_container(config) == "container"
++    assert calls[0] == [*safety.compose_command(config), "ps", "--all", "--quiet", "postgres"]
++    assert str(config.env_file.resolve()) in calls[0]
++    assert calls[2][-1] == config.volume
++
++
++@pytest.mark.parametrize(
++    "field", ["project", "service", "scope", "port", "mount", "image", "socket"]
++)
++def test_distinct_lab_rejects_unexpected_container(monkeypatch, field):
++    config = Config(55433, "a", "b", "c", project="dbresilience_fresh_phase1")
++    parts = identity_parts(config)
++    if field in {"project", "service", "scope"}:
++        key = {
++            "project": "com.docker.compose.project",
++            "service": "com.docker.compose.service",
++            "scope": "org.dbresilience.scope",
++        }[field]
++        parts[0][key] = "dbresilience_lab"
++    elif field == "port":
++        parts[2]["5432/tcp"][0]["HostPort"] = "55432"
++    elif field == "mount":
++        parts[1][0]["Name"] = "dbresilience_lab_pgdata"
++    elif field == "socket":
++        parts[1].append({"Type": "bind", "Source": "/var/run/docker.sock"})
++    else:
++        parts[3] = "postgres:18"
++    responses = iter(["container", "\n".join(map(json.dumps, parts))])
++    monkeypatch.setattr(safety, "docker_output", lambda _: next(responses))
++    with pytest.raises(ConfigurationError):
++        safety.assert_container(config)
++
++
++@pytest.mark.parametrize("field", ["project", "volume", "scope", "missing"])
++def test_volume_labels_fail_closed(monkeypatch, field):
++    config = Config(55433, "a", "b", "c", project="dbresilience_fresh_phase1")
++    labels = {
++        "com.docker.compose.project": config.project,
++        "com.docker.compose.volume": "pgdata",
++        "org.dbresilience.scope": "phase1",
++    }
++    if field == "missing":
++        labels = None
++    else:
++        key = {
++            "project": "com.docker.compose.project",
++            "volume": "com.docker.compose.volume",
++            "scope": "org.dbresilience.scope",
++        }[field]
++        labels[key] = "unexpected"
++    responses = iter(
++        ["container", "\n".join(map(json.dumps, identity_parts(config))), json.dumps(labels)]
++    )
++    monkeypatch.setattr(safety, "docker_output", lambda _: next(responses))
++    with pytest.raises(ConfigurationError, match="Volume identity"):
++        safety.assert_container(config)
++
++
++@pytest.mark.parametrize(
++    "project",
++    [
++        "",
++        "production",
++        "dbresilience_",
++        "dbresilience_UPPER",
++        "dbresilience_a/b",
++        "dbresilience_" + "a" * 36,
++    ],
++)
++def test_invalid_project_is_rejected(project):
++    with pytest.raises(ConfigurationError):
++        Config(55433, "a", "b", "c", project=project)
++
++
++@pytest.mark.parametrize("field", ["project", "phase", "token", "database_name", "actual"])
++def test_database_identity_mismatch_is_rejected(field):
++    config = Config(55433, "a", "b", "c", project="dbresilience_fresh_phase1")
++    row = dict(
++        project=config.project,
++        phase=1,
++        token=config.token,
++        database_name=config.database,
++        actual=config.database,
++    )
++    conn = MagicMock()
++    conn.execute.return_value.fetchone.return_value = row
++    assert_lab(conn, config)
++    row[field] = "unexpected"
++    with pytest.raises(ConfigurationError):
++        assert_lab(conn, config)
++
++
++def test_private_config_selects_identity_without_changing_original(monkeypatch, tmp_path):
++    path = tmp_path / ".env"
++    path.write_text(
++        "DBR_PORT=55433\nDBR_PROJECT=dbresilience_fresh_phase1\n"
++        f"DBR_APP_PASSWORD={'a' * 64}\nDBR_ADMIN_PASSWORD={'b' * 64}\nDBR_LAB_TOKEN={'c' * 64}\n"
++    )
++    path.chmod(0o600)
++    monkeypatch.setenv("DBR_ENV_FILE", str(path))
++    config = Config.load()
++    assert config.project == "dbresilience_fresh_phase1" and config.port == 55433
++    assert config.env_file == path.resolve()
++    assert config.volume == "dbresilience_fresh_phase1_pgdata"
++    assert replace(config, database="dbresilience_test").project == config.project
++    assert Config(55432, "a", "b", "c").project == "dbresilience_lab"

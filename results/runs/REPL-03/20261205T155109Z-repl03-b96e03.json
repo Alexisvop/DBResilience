@@ -1,0 +1,37 @@
+{
+  "artifacts": [
+    {
+      "path": "docs/evidence/replication/repl03.json",
+      "sha256": "337706549c938960661bedb06dff337279d4f3fe2820128f4d1a0bba18060f4a"
+    }
+  ],
+  "checks": {
+    "primary_still_single_writer": true,
+    "promotion_refused": true,
+    "refused_because_primary_running": true,
+    "standby_still_in_recovery": true
+  },
+  "failure_method": "promotion attempted with primary alive",
+  "finished_at_utc": "2026-12-05T15:51:09.867835Z",
+  "integrity_checks": {},
+  "measurements": [],
+  "notes": [
+    "run from an uncommitted working tree; evidence committed in 89923649545776a4de7e46beaa55fea08096b1c1",
+    "postgres_version not captured by the run; image pins 18.6"
+  ],
+  "phase": 4,
+  "postgres_version": null,
+  "run_id": "20261205T155109Z-repl03-b96e03",
+  "scenario_id": "REPL-03",
+  "schema_version": 1,
+  "source_commit": null,
+  "started_at_utc": "2026-12-05T15:51:09.491270Z",
+  "status": "passed",
+  "status_reason": null,
+  "target": null,
+  "tooling": {
+    "image": "dbresilience-repl:pg18.6",
+    "replication": "asynchronous"
+  },
+  "working_tree_dirty": true
+}
