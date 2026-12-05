@@ -16,6 +16,7 @@ Start here; these describe the project as it is.
 | How it is tested | [Testing](testing.md) |
 | Safety controls | [Security and safety](security-and-safety.md) |
 | What is not claimed | [Limitations](limitations.md) |
+| Setup, CLI and tests for the Phase 1 lab | [Running the Phase 1 lab](local-lab.md) |
 | Separate fresh Phase 1 cluster | [Fresh installation](fresh-install.md) |
 | Decisions over time | [Engineering log](engineering-log.md) |
 | Measured artifacts | [Evidence](evidence/) |

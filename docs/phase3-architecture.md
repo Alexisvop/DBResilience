@@ -12,7 +12,7 @@ The Stage C primary stopped cleanly (exit 0); its container, network and image w
 The new Compose project `dbresilience_pitr` is built and verified (healthy primary,
 authenticated SQL, real archive_command, clean shutdown); see [backup and PITR](backup-and-pitr.md).
 Real backup, restore and PITR are **NOT VERIFIED**; they need the simpler controller; see the
-[README roadmap](../README.md#roadmap-to-completion). The design below still applies: it
+[README status](../README.md#status). The design below still applies: it
 defines storage isolation, the restore safety contract, target semantics, the planned
 BK-01/PITR-01/PITR-02 steps and the RPO/RTO method. The kept modules `backup_safety.py`,
 `backup.py` and `recovery.py` (with their unit tests) implement those contracts. Sections
