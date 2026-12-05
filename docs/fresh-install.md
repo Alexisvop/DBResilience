@@ -2,6 +2,11 @@
 
 This procedure starts an independent Phase 1 PostgreSQL cluster with its own Compose project,
 volume, network, host port, passwords and database marker. Existing resources are retained.
+
+> On 2026-12-05, by operator decision, the validated `dbresilience_fresh_phase1_20261024`
+> container, volume and network were removed. Its evidence stays in
+> [the reproducibility report](phase1-reproducibility-report.md). Following this procedure
+> creates the resources again.
 It validates a clean PostgreSQL installation using the existing verified Python environment;
 it does not claim a clean-host Python package installation. The normal first-install steps
 for a machine without any lab are in README.md. The parallel validator below intentionally
@@ -129,5 +134,5 @@ before database fixtures. No skipped test counts as passed. Run one suite per in
 at a time. The legacy `COMPOSE` constant refers to the
 original lab; independent lifecycle operations use `compose_command(config)` instead.
 
-Both labs and volumes are deliberately retained. There is no automatic cleanup, volume
+The procedure retains both labs and volumes. There is no automatic cleanup, volume
 deletion, original-lab restart, Git initialization or later-phase experiment in this procedure.

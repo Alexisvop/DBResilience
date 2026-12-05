@@ -4,9 +4,9 @@
 
 The gated Phase 3B controller (signed reservations, HMAC permits, TTY challenges, Recovery
 B/C) was retired on 2026-12-05. It is preserved in the private development history (tag `phase3-gated-controller`) and the
-[Phase 3 archive](archive/phase3/README.md). The Stage C primary is stopped (clean exit 0
-during a host poweroff). Its volumes `dbresilience_phase3_pitr_*` are retained and must not
-be reused or reinitialized.
+[Phase 3 archive](archive/phase3/README.md). The Stage C primary stopped cleanly (exit 0
+during a host poweroff); its container, network and image were removed on 2026-12-05. Its
+volumes `dbresilience_phase3_pitr_*` are retained and must not be reused or reinitialized.
 
 The Phase 3 controller `scripts/run_pitr.py` (Milestone 2, see
 [backup and PITR](backup-and-pitr.md#controller-milestone-2)) implements the specification's
@@ -242,7 +242,8 @@ hashes, historical snapshot scope and evidence-retention decisions. No evidence 
 
 Only `dbresilience_phase2_crash`, port 55434 and its derived volume/network are accepted.
 Phase 2 uses independent private credentials and a phase-2 database marker. The existing
-`dbresilience_lab` and `dbresilience_fresh_phase1_20261024` resources are protected. Container,
+`dbresilience_lab` and `dbresilience_fresh_phase1_20261024` resources are protected (the
+latter was removed on 2026-12-05; the guard still refuses that name). Container,
 service, project, experiment label, image digest, volume identity/creation time, exact mounts,
 loopback publication, network, health/state and enrolled immutable IDs are checked before
 faults. Extra matching containers and Docker failures are rejected. No name-based fallback

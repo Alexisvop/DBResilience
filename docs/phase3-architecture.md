@@ -6,7 +6,8 @@ As of 2026-12-05 the gated Phase 3B controller has been **retired**. Its code (b
 provisioning, transition, retirement, reconciliation, Recovery C, and the runtime, capacity
 and process helpers) was removed from the tree. It remains in the private development history,
 under the tag `phase3-gated-controller`. Its reports are indexed in the [Phase 3 archive](archive/phase3/README.md).
-The Stage C primary is stopped (clean exit 0); its volumes are retained untouched as evidence.
+The Stage C primary stopped cleanly (exit 0); its container, network and image were removed on
+2026-12-05, and its volumes are retained untouched as evidence.
 
 The new Compose project `dbresilience_pitr` is built and verified (healthy primary,
 authenticated SQL, real archive_command, clean shutdown); see [backup and PITR](backup-and-pitr.md).

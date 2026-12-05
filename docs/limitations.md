@@ -111,9 +111,9 @@ publication still requires it.
 
 Phase 5: the static portfolio is built in `portfolio/` and the repository is licensed under
 MIT. The public repository is a single-commit snapshot; the earlier development history,
-which includes a file with personal data, stays private. Still open: removal of old lab
-containers and volumes, and deployment of the portfolio site, which needs explicit
-authorization.
+which includes a file with personal data, stays private. On 2026-12-05 the fresh
+Phase 1 lab and the Stage C container, network and image were removed; the Stage C volumes
+remain. Still open: deployment of the portfolio site, which needs explicit authorization.
 
 The results JSON reproduces the documented verdicts; it does not add new measurements.
 
