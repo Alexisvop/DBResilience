@@ -83,4 +83,4 @@ suite was executed. Ruff reports no lint errors.
 Phase 3 continues with a simplified controller proportional to a local synthetic lab. It keeps
 the target-validation guards (labels, project, volumes, empty restore target, no backup
 deletion, operator confirmation) and drops the signed-permit/TTY-challenge machinery. See
-[the roadmap in the README](../../../README.md#roadmap-to-completion).
+[the status in the README](../../../README.md#status).
