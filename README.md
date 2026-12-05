@@ -21,7 +21,7 @@ recorded run, and anything unmeasured is marked **Not measured** or **NOT VERIFI
 | 2 — WAL and crash consistency | Implemented with bounded experimental evidence. The corrected crash/recovery path, sustained load at failure and a fresh corrected Phase 2 bootstrap remain NOT VERIFIED. See the [closure](docs/phase2-closure.md) and [audit remediation](docs/phase2-audit-remediation.md). |
 | 3 — Backup and PITR | Verified once each on 2026-12-05 in `dbresilience_pitr`: real WAL archiving, full backup + `verify`, BK-01, PITR-01, PITR-02 and a visible archive failure. See [backup and PITR](docs/backup-and-pitr.md). The first, gated controller was retired (tag `phase3-gated-controller`, [archive](docs/archive/phase3/README.md)). |
 | 4 — Replication and controlled failover | Verified once each on 2026-12-05 in the isolated `dbresilience_repl` lab: asynchronous streaming standby with measured byte lag (REPL-01), primary SIGKILL under load, then fencing, guarded promotion to timeline 2 and a single writer (REPL-02), and promotion refused while the primary is alive (REPL-03). See [replication and failover](docs/replication-and-failover.md) and the [evidence](docs/evidence/replication/README.md). |
-| 5 — Quality and showcase | In progress. CI runs unit tests, Ruff, the results check and gitleaks; results are normalized in [`results/`](results/). The static portfolio and its publication are pending and need explicit authorization. |
+| 5 — Quality and showcase | In progress. CI runs unit tests, Ruff, the results check and gitleaks; results are normalized in [`results/`](results/). The static portfolio is built in [`portfolio/`](portfolio/); deploying the site needs explicit authorization. |
 
 ## Results
 
@@ -223,8 +223,9 @@ private history; the hashed evidence files under `docs/evidence/` are unchanged.
 2. **Phase 5, in progress.**
    - Done: CI with gitleaks, normalized results, the documentation map, the static
      React/TypeScript/Vite portfolio in [`portfolio/`](portfolio/) and the MIT license.
-   - Before any publication, decide Git history privacy and the cleanup of old lab
-     resources. Publication itself needs explicit authorization.
+   - Done: the public single-commit repository and, on 2026-12-05, removal of the
+     validated fresh Phase 1 lab and of the retired Stage C container, network and image.
+   - Pending: deploying the portfolio site, which needs explicit authorization.
 
 Phase 3 control simplification: the signed-permit, TTY-challenge and multi-gate controller
 proved disproportionate for a local synthetic lab and stalled the backup work. The current

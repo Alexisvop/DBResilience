@@ -26,7 +26,8 @@ the specification's safety requirements:
 - dry-run by default and operator confirmation before destructive steps.
 
 It drops signed permits and TTY challenges. The Stage C volumes
-(`dbresilience_phase3_pitr_*`) are retained untouched as evidence.
+(`dbresilience_phase3_pitr_*`) are retained untouched as evidence; the Stage C container,
+network and image `dbresilience-phase3` were removed on 2026-12-05.
 
 ## Reports (chronological)
 
