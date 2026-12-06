@@ -7,6 +7,7 @@ const en = {
   nav: {
     label: "Sections",
     overview: "Overview",
+    plain: "In plain words",
     record: "The record",
     replay: "Recovery replay",
     labs: "Four labs",
@@ -142,6 +143,40 @@ const en = {
     proves: "What it tests",
     guard: "Guardrails",
   },
+  plain: {
+    title: "In plain words",
+    intro:
+      "Picture a corner shop that keeps its accounts in a notebook, using play money. This project tests that notebook against everything that can go wrong, and keeps a receipt for every result.",
+    items: [
+      {
+        topic: "Transactions",
+        title: "Charging correctly",
+        text: "Moving $100 from Ana to Beto subtracts on one side and adds on the other, or nothing happens at all; it is never left halfway. If the same ticket is paid twice by mistake, it is charged once. With two cashiers working at the same time, the till still balances.",
+      },
+      {
+        topic: "WAL and crashes",
+        title: "The power cut",
+        text: "Before writing anything in the notebook, the shopkeeper jots it in a scratch pad. If the lights go out mid-entry, they read the pad and finish what was pending. We pulled the plug on purpose: no confirmed sale was lost.",
+      },
+      {
+        topic: "Backup and PITR",
+        title: "Photocopies and a time machine",
+        text: "Every night the notebook is photocopied and the scratch pads are kept aside. If someone tears out pages at 3:05, the notebook can be rebuilt exactly as it was at 3:00. If a scratch-pad page is missing, the system says it cannot, instead of pretending it worked.",
+      },
+      {
+        topic: "Replication and failover",
+        title: "The second till",
+        text: "A second cashier copies every entry live. If the first one faints, the second takes over, but only after making sure the first has really stopped, so there are never two notebooks telling different stories. In the test, none of 140 confirmed sales was lost.",
+      },
+      {
+        topic: "Quality and showcase",
+        title: "Receipts and a shop window",
+        text: "Every claim keeps a tamper-evident receipt, and anything not proven says “not verified”. This site is the window: the record below links each claim to its receipts.",
+      },
+    ],
+    moral:
+      "It is not enough to say a system is reliable. You break it on purpose, under control, and keep proof of how it recovered.",
+  },
   method: {
     title: "What this does not prove",
     intro: "The limits are part of the result. Read them before quoting any number above.",
@@ -207,6 +242,7 @@ const es: Dict = {
   nav: {
     label: "Secciones",
     overview: "Resumen",
+    plain: "En palabras simples",
     record: "El registro",
     replay: "Recuperación paso a paso",
     labs: "Cuatro laboratorios",
@@ -341,6 +377,40 @@ const es: Dict = {
       "Cada fase corre como su propio proyecto de Docker Compose, con volúmenes propios, un puerto solo en loopback y etiquetas que los controladores revisan antes de actuar.",
     proves: "Qué prueba",
     guard: "Salvaguardas",
+  },
+  plain: {
+    title: "En palabras simples",
+    intro:
+      "Imagina la tiendita de la esquina que lleva sus cuentas en un cuaderno, con dinero de juguete. Este proyecto pone a prueba ese cuaderno contra todo lo que puede salir mal y guarda un recibo de cada resultado.",
+    items: [
+      {
+        topic: "Transacciones",
+        title: "Cobrar bien",
+        text: "Pasar $100 de Ana a Beto resta de un lado y suma del otro, o no pasa nada; nunca queda a medias. Si el mismo ticket se paga dos veces por error, se cobra una sola vez. Aunque dos cajeros atiendan al mismo tiempo, la caja siempre cuadra.",
+      },
+      {
+        topic: "WAL y caídas",
+        title: "El apagón",
+        text: "Antes de pasar algo en limpio al cuaderno, el tendero lo apunta en una libreta de borrador. Si se va la luz a mitad de la anotación, al volver lee el borrador y termina lo pendiente. Desenchufamos a propósito: ninguna venta confirmada se perdió.",
+      },
+      {
+        topic: "Respaldo y PITR",
+        title: "Fotocopias y una máquina del tiempo",
+        text: "Cada noche se fotocopia el cuaderno y los borradores se guardan aparte. Si alguien arranca hojas a las 3:05, el cuaderno se reconstruye exactamente como estaba a las 3:00. Si falta una hoja del borrador, el sistema avisa que no puede, en vez de fingir que lo logró.",
+      },
+      {
+        topic: "Replicación y failover",
+        title: "La segunda caja",
+        text: "Una segunda cajera copia en vivo cada anotación. Si la primera se desmaya, la segunda toma el control, pero solo después de asegurarse de que la primera ya no está cobrando, para que nunca haya dos cuadernos con historias distintas. En la prueba no se perdió ninguna de las 140 ventas confirmadas.",
+      },
+      {
+        topic: "Calidad y vitrina",
+        title: "Recibos y un escaparate",
+        text: "Cada afirmación guarda un recibo que no se puede alterar sin que se note, y lo que no se pudo probar dice «no verificado». Este sitio es el escaparate: el registro de abajo enlaza cada afirmación con sus recibos.",
+      },
+    ],
+    moral:
+      "No basta con decir que un sistema es confiable: hay que romperlo a propósito, de forma controlada, y guardar la prueba de cómo se recuperó.",
   },
   method: {
     title: "Lo que esto no demuestra",
