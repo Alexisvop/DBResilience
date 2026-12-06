@@ -4,7 +4,7 @@ import { Accession } from "./Accession";
 import { Stamp } from "./Stamp";
 import { useLang } from "../lang";
 
-const SECTIONS = ["overview", "record", "replay", "labs", "method"] as const;
+const SECTIONS = ["overview", "plain", "record", "replay", "labs", "method"] as const;
 
 export function Rail() {
   const { t } = useLang();

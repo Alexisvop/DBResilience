@@ -11,6 +11,34 @@ evidence; what was not measured is marked **NOT VERIFIED** or **Not measured**.
 **Portfolio site:** <https://dbresilience.pages.dev> (English and Spanish) presents the 17
 scenarios, their verdicts and a step-by-step recovery replay, linking to the evidence here.
 
+## In plain words
+
+Picture a corner shop that keeps its accounts in a notebook, using play money. This project
+tests that notebook against everything that can go wrong, and keeps a receipt for every
+result.
+
+1. **Charging correctly (transactions).** Moving $100 from Ana to Beto subtracts on one side
+   and adds on the other, or nothing happens at all; it is never left halfway. If the same
+   ticket is paid twice by mistake, it is charged once. With two cashiers working at the
+   same time, the till still balances.
+2. **The power cut (WAL and crashes).** Before writing anything in the notebook, the shopkeeper
+   jots it in a scratch pad. If the lights go out mid-entry, they read the pad and finish
+   what was pending. We pulled the plug on purpose: no confirmed sale was lost.
+3. **Photocopies and a time machine (backup and PITR).** Every night the notebook is
+   photocopied and the scratch pads are kept aside. If someone tears out pages at 3:05, the
+   notebook can be rebuilt exactly as it was at 3:00. If a scratch-pad page is missing, the
+   system says it cannot, instead of pretending it worked.
+4. **The second till (replication and failover).** A second cashier copies every entry live.
+   If the first one faints, the second takes over, but only after making sure the first has
+   really stopped, so there are never two notebooks telling different stories. In the test,
+   none of 140 confirmed sales was lost.
+5. **Receipts and a shop window (quality and showcase).** Every claim keeps a tamper-evident
+   receipt, anything not proven says "not verified", and the
+   [portfolio site](https://dbresilience.pages.dev) is the window where anyone can check them.
+
+The point: it is not enough to say a system is reliable. You break it on purpose, under
+control, and keep proof of how it recovered.
+
 ## What it demonstrates
 
 | Phase | Question | Scenarios | Verdict |

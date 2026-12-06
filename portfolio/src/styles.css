@@ -1799,6 +1799,55 @@ tspan.fig {
   max-width: 60ch;
 }
 
+/* ---------- In plain words ---------- */
+
+.plain-list {
+  list-style: none;
+  margin: var(--space-7) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.plain-item {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-areas: "phase text" "title text";
+  grid-template-rows: auto 1fr;
+  column-gap: var(--space-7);
+  row-gap: var(--space-1);
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.plain-phase {
+  grid-area: phase;
+  font-size: 1rem;
+}
+
+.plain-title {
+  grid-area: title;
+  font-size: 1.7rem;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.1;
+}
+
+.plain-text {
+  grid-area: text;
+  max-width: 62ch;
+  font-size: 1.08rem;
+}
+
+.plain-moral {
+  margin-top: var(--space-6);
+  max-width: 56ch;
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--red);
+  font-size: 1.3rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
 /* ---------- Method ---------- */
 
 .method-grid {
@@ -2038,6 +2087,13 @@ tspan.fig {
 }
 
 @media (max-width: 640px) {
+  .plain-item {
+    grid-template-columns: 1fr;
+    grid-template-areas: "phase" "title" "text";
+    grid-template-rows: auto;
+    row-gap: var(--space-2);
+  }
+
   .lang button,
   .gh,
   .events button {

@@ -1,6 +1,7 @@
 import { Rail } from "./components/Rail";
 import { TopBar } from "./components/TopBar";
 import { Hero } from "./components/Hero";
+import { Plain } from "./components/Plain";
 import { Record } from "./components/Record";
 import { Replay } from "./components/Replay";
 import { Labs } from "./components/Labs";
@@ -20,6 +21,7 @@ export function App() {
         <main className="main">
           <TopBar />
           <Hero />
+          <Plain />
           <Record />
           <Replay />
           <Labs />
